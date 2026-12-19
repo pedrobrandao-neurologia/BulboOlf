@@ -11,8 +11,10 @@ Aplicativo web progressivo (PWA) que roda **no navegador, sem enviar imagens a s
 4. Tabela de sujeitos (grupo AF/Controle, idade, sexo, escore olfativo, QC, notas) com exportação **CSV**,
    sessão em **JSON** e segmentações em **NIfTI**. Script R incluído (`R/analise_bulbo_olfatorio.R`).
 5. **Comparação com dados normativos**: volume esperado, escore z e percentil por **idade, sexo e tamanho da cabeça**
-   (volume intracraniano medido no próprio T2), a partir de exames públicos de adultos saudáveis processados por este
-   mesmo aplicativo — ver [`normativos/README.md`](normativos/README.md).
+   (volume intracraniano medido no próprio T2), a partir de exames públicos de 577 adultos saudáveis de 18 a 89 anos
+   (19 conjuntos do OpenNeuro) processados por este mesmo aplicativo. O exame só é comparado se foi medido como a
+   amostra normativa (12 modelos, correção de inclinação, CV entre os modelos até 0,25) — ver
+   [`normativos/README.md`](normativos/README.md), que traz também as limitações.
 
 ## Entrada exigida pelo método automático
 

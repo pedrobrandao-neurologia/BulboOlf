@@ -34,12 +34,13 @@ tab1 <- do.call(rbind, lapply(split(d, d$conjunto), function(x) data.frame(conju
   idade_min = min(x$idade), idade_mediana = median(x$idade), idade_max = max(x$idade), total_media = round(mean(x$total), 1),
   total_dp = round(sd(x$total), 1), vic_media = round(mean(x$vic_ml, na.rm = TRUE), 0))))
 mostra(tab1); write.csv(tab1, file.path(saida, "tabela_conjuntos.csv"), row.names = FALSE)
-diz(sprintf("Idade: %.1f ± %.1f (%.0f–%.0f); mulheres: %d (%.1f%%)", mean(d$idade), sd(d$idade), min(d$idade), max(d$idade), sum(d$sexo == "F"), 100 * mean(d$sexo == "F")))
+diz(sprintf("Idade: %.1f ± %.1f (%.1f–%.1f); mulheres: %d (%.1f%%)", mean(d$idade), sd(d$idade), min(d$idade), max(d$idade), sum(d$sexo == "F"), 100 * mean(d$sexo == "F")))
 desc <- function(x) sprintf("%.1f ± %.1f (mediana %.1f; %.1f–%.1f)", mean(x), sd(x), median(x), min(x), max(x))
 diz("Volume (mm³): esquerdo ", desc(d$esq), " | direito ", desc(d$dir), " | total ", desc(d$total))
 diz(sprintf("Assimetria direita − esquerda: %.2f mm³ (t pareado p = %.3g)", mean(d$dir - d$esq), t.test(d$dir, d$esq, paired = TRUE)$p.value))
 diz("VIC (mL) por sexo: F ", desc(d$vic_ml[d$sexo == "F" & !is.na(d$vic_ml)]), " | M ", desc(d$vic_ml[d$sexo == "M" & !is.na(d$vic_ml)]))
-d$faixa <- cut(d$idade, c(17, 29, 39, 49, 59, 69, 79, 120), labels = c("18-29", "30-39", "40-49", "50-59", "60-69", "70-79", "80+"))
+d$faixa <- cut(floor(d$idade), c(17, 29, 39, 49, 59, 69, 79, 120),  # idade em anos completos
+   labels = c("18-29", "30-39", "40-49", "50-59", "60-69", "70-79", "80+"))
 tabf <- aggregate(total ~ faixa + sexo, d, function(x) c(n = length(x), media = round(mean(x), 1), dp = round(sd(x), 1), p5 = round(quantile(x, .05), 1), mediana = round(median(x), 1)))
 tabf <- do.call(data.frame, tabf); names(tabf) <- c("faixa", "sexo", "n", "media", "dp", "p5_empirico", "mediana")
 diz("\nVolume total por faixa etária e sexo (valores brutos):"); mostra(tabf); write.csv(tabf, file.path(saida, "tabela_bruta_faixa_sexo.csv"), row.names = FALSE)
@@ -98,8 +99,8 @@ for (nm in names(medidas)) {
   modelos[[nm]] <- list(com_vic = ajusta(y, dv, TRUE, forma1), sem_vic = ajusta(y, d, FALSE, forma0))
   for (v in c("com_vic", "sem_vic")) {
     m <- modelos[[nm]][[v]]
-    diz(sprintf("\n-- %s, %s (n = %d) --", nm, v, m$n)); mostra(round(summary(m$mm)$coefficients, 4))
-    ci <- suppressMessages(confint(m$mm, method = "Wald")); mostra(round(ci[!grepl("sig", rownames(ci)), , drop = FALSE], 4))
+    diz(sprintf("\n-- %s, %s (n = %d) --", nm, v, m$n)); mostra(round(summary(m$mm)$coefficients, 6))
+    ci <- suppressMessages(confint(m$mm, method = "Wald")); mostra(round(ci[!grepl("sig", rownames(ci)), , drop = FALSE], 6))
     diz(sprintf("DP residual %.2f; DP entre conjuntos %.2f; DP total %.2f mm³ | modelo linear simples: DP %.2f, R² %.3f", m$dp_residual, m$dp_conjunto, m$dp_total, m$dp_lm, m$r2_lm))
   }
 }
@@ -113,7 +114,7 @@ diz(sprintf("Sem ajuste pela cabeça, a diferença M − F é %.2f mm³; com o a
 diz("\n== Diagnósticos do modelo do volume total com VIC ==")
 dv$esperado <- prev(mt$coef, dv$idade, dv$sexo, dv$vic_ml); dv$z <- (dv$total - dv$esperado) / mt$dp_total
 sw <- shapiro.test(dv$z); assim <- mean((dv$z - mean(dv$z))^3) / sd(dv$z)^3
-diz(sprintf("z na própria amostra: média %.3f, DP %.3f; assimetria %.2f; Shapiro-Wilk p = %.3g", mean(dv$z), sd(dv$z), assim, sw$p.value))
+diz(sprintf("z na própria amostra: média %.4f, DP %.4f; assimetria %.3f; Shapiro-Wilk p = %.3g", mean(dv$z), sd(dv$z), assim, sw$p.value))
 het <- summary(lm(abs(z) ~ idade + sexo, dv))$coefficients
 diz(sprintf("Heterocedasticidade: |z| ~ idade, inclinação %.4f por ano (p = %.3g); ~ sexo M %.3f (p = %.3g)", het["idade", 1], het["idade", 4], het["sexoM", 1], het["sexoM", 4]))
 diz(sprintf("Abaixo de z = -1,645 (esperado 5%%): %.1f%%; abaixo de -1,282 (esperado 10%%): %.1f%%; acima de +1,645: %.1f%%", 100 * mean(dv$z < -1.645), 100 * mean(dv$z < -1.282), 100 * mean(dv$z > 1.645)))
@@ -140,7 +141,7 @@ lodo <- do.call(rbind, lapply(levels(droplevels(dv$conjunto)), function(cj) {
 if (!is.null(lodo)) { diz("Validação deixando um conjunto de fora (z dos exames do conjunto retirado):"); mostra(lodo); write.csv(lodo, file.path(saida, "validacao_conjunto_fora.csv"), row.names = FALSE)
   diz(sprintf("Média ponderada de |z_media| entre conjuntos: %.2f", weighted.mean(abs(lodo$z_media), lodo$n)))
   # calibração: que fração dos exames de um conjunto que não participou do ajuste cai abaixo do P5, do P10 e acima do P95?
-  fxl <- cut(z_fora$idade, c(17, 30, 45, 60, 120), labels = c("18-30", "31-45", "46-60", "61+"))
+  fxl <- cut(floor(z_fora$idade), c(17, 30, 45, 60, 120), labels = c("18-30", "31-45", "46-60", "61+"))
   pct <- function(v) round(100 * c(mean(v), tapply(v, fxl, mean)), 1)
   cal <- data.frame(faixa = c("todas", levels(fxl)), n = c(nrow(z_fora), as.vector(table(fxl))), abaixo_p5 = pct(z_fora$z < -1.645),
     abaixo_p10 = pct(z_fora$z < -1.282), acima_p95 = pct(z_fora$z > 1.645))
@@ -164,13 +165,23 @@ if (forma1 == "linear" && !is.null(h_alt <- ajusta_het(dv))) {
 }
 # regressão quantílica como conferência não paramétrica do percentil 5
 rq5 <- tryCatch(rq(total ~ idc + sexo + vicc, tau = c(.05, .5, .95), data = dv), error = function(e) NULL)
-if (!is.null(rq5)) { diz("Regressão quantílica (5, 50 e 95):"); mostra(round(coef(rq5), 3)) }
+if (!is.null(rq5)) { diz("Regressão quantílica (5, 50 e 95):"); mostra(round(coef(rq5), 3))
+  set.seed(1); taus <- c(.05, .5, .95)
+  ep_q <- sapply(taus, function(t) tryCatch(summary(rq(total ~ idc + sexo + vicc, tau = t, data = dv), se = "boot", R = 2000)$coefficients["idc", 2], error = function(e) NA))
+  cj_q <- sapply(taus, function(t) tryCatch(suppressWarnings(coef(rq(total ~ idc + sexo + vicc + conjunto, tau = t, data = dv))["idc"]), error = function(e) NA))
+  diz(sprintf("Inclinação da idade nos quantis 5, 50 e 95, erro-padrão por bootstrap: %.3f, %.3f e %.3f; a mesma inclinação com indicadoras de conjunto no modelo: %.3f, %.3f e %.3f mm³/ano",
+    ep_q[1], ep_q[2], ep_q[3], cj_q[1], cj_q[2], cj_q[3]))
+}
+# idade só com comparações dentro de conjunto (conjunto como efeito fixo): quanto da inclinação vem de diferenças entre conjuntos
+m_fx <- summary(lm(total ~ idc + sexo + vicc + conjunto, dv))$coefficients
+diz(sprintf("Idade com o conjunto como efeito fixo (só comparações dentro de conjunto): %.4f mm³/ano (EP %.4f); VIC %.3f por 100 mL (EP %.3f)", m_fx["idc", 1], m_fx["idc", 2], m_fx["vicc", 1], m_fx["vicc", 2]))
 # sensibilidade: o que muda nos coeficientes quando se troca a amostra
 sens_tab <- NULL
 sens <- function(rot, sub) if (nrow(sub) > 40 && length(unique(sub$conjunto)) > 2) { a <- tryCatch(ajusta("total", sub, TRUE, forma1), error = function(e) NULL)
   if (is.null(a)) return(invisible(NULL))
-  sens_tab <<- rbind(sens_tab, data.frame(amostra = rot, n = nrow(sub), media_bruta = round(mean(sub$total), 2), b0 = round(a$coef$b0, 2), idade = round(a$coef$idade, 4), sexoM = round(a$coef$sexoM, 2),
-    vic_por_100mL = round(a$coef$vic_por_100mL, 3), dp_residual = round(a$dp_residual, 2), dp_entre_conjuntos = round(a$dp_conjunto, 2), dp_total = round(a$dp_total, 2))) }
+  sens_tab <<- rbind(sens_tab, data.frame(amostra = rot, n = nrow(sub), media_bruta = round(mean(sub$total), 3), b0 = round(a$coef$b0, 3), idade = round(a$coef$idade, 5),
+    idade_ep = round(sqrt(diag(as.matrix(vcov(a$mm))))[["idc"]], 5), sexoM = round(a$coef$sexoM, 3),
+    vic_por_100mL = round(a$coef$vic_por_100mL, 4), dp_residual = round(a$dp_residual, 3), dp_entre_conjuntos = round(a$dp_conjunto, 3), dp_total = round(a$dp_total, 3))) }
 sens("amostra das normas", dv)
 if ("qc_nota" %in% names(dv) && any(dv$qc_nota == "ok")) sens("leitura visual ok", subset(dv, qc_nota == "ok"))
 for (lim in c(0.20, 0.15, 0.10)) sens(sprintf("CV do ensemble <= %.2f", lim), subset(dv, OB_total_cv <= lim))
@@ -193,29 +204,38 @@ diz("Por conjunto (z pelo modelo com VIC):"); mostra(tabc); write.csv(tabc, file
 
 # ---------------- antes × depois da correção de inclinação ----------------
 # Os mesmos exames medidos pelo código original (primeira passada) e com a correção, por faixa da pose em que a
-# cabeça estava no aparelho. Entram todos os exames com as duas medidas, sem nenhuma exclusão.
+# cabeça estava no aparelho. Entram os exames com as duas medidas em que a inclinação foi corrigida na passada final;
+# nenhuma outra exclusão é aplicada.
 if (all(c("vol_total_sem_correcao_mm3", "pose_arfagem_graus", "pose_corrigida") %in% names(d0))) {
   a <- d0; for (k in c("vol_total_sem_correcao_mm3", "cv_sem_correcao", "pose_arfagem_graus", "OB_total_vol_mm3", "OB_total_cv")) a[[k]] <- suppressWarnings(as.numeric(a[[k]]))
+  n_duas <- sum(!is.na(a$vol_total_sem_correcao_mm3) & !is.na(a$OB_total_vol_mm3))
   a <- subset(a, !is.na(vol_total_sem_correcao_mm3) & !is.na(OB_total_vol_mm3) & !is.na(pose_arfagem_graus) & pose_corrigida %in% c(1, "1", "True", "true"))
   if (nrow(a) > 30) {
     lim <- if (is.null(crit$cv_max)) 0.25 else crit$cv_max
     resume <- function(x) data.frame(n = nrow(x), antes_mediana = round(median(x$vol_total_sem_correcao_mm3), 1), depois_mediana = round(median(x$OB_total_vol_mm3), 1),
-      antes_zero = sum(x$vol_total_sem_correcao_mm3 == 0), depois_zero = sum(x$OB_total_vol_mm3 == 0), antes_cv_mediano = round(median(x$cv_sem_correcao, na.rm = TRUE), 3),
-      depois_cv_mediano = round(median(x$OB_total_cv, na.rm = TRUE), 3), antes_pct_estavel = round(100 * mean(x$cv_sem_correcao <= lim, na.rm = TRUE), 0), depois_pct_estavel = round(100 * mean(x$OB_total_cv <= lim, na.rm = TRUE), 0))
+      antes_zero = sum(x$vol_total_sem_correcao_mm3 == 0), depois_zero = sum(x$OB_total_vol_mm3 == 0), antes_cv_mediano = round(median(x$cv_sem_correcao, na.rm = TRUE), 4),
+      depois_cv_mediano = round(median(x$OB_total_cv, na.rm = TRUE), 4), antes_pct_estavel = round(100 * mean(x$cv_sem_correcao <= lim, na.rm = TRUE), 0), depois_pct_estavel = round(100 * mean(x$OB_total_cv <= lim, na.rm = TRUE), 0))
     a$faixa_pose <- cut(a$pose_arfagem_graus, c(-Inf, 4, 8, 12, 16, 20, 24, 28, 32, Inf), labels = c("<4", "4-8", "8-12", "12-16", "16-20", "20-24", "24-28", "28-32", ">=32"), right = FALSE)
     tp <- do.call(rbind, lapply(split(a, droplevels(a$faixa_pose)), function(x) cbind(pose_no_aparelho_graus = as.character(x$faixa_pose[1]), resume(x))))
     tc <- do.call(rbind, lapply(split(a, a$conjunto), function(x) cbind(conjunto = x$conjunto[1], pose_mediana = round(median(x$pose_arfagem_graus), 1), resume(x))))
-    diz(sprintf("\n== Antes × depois da correção de inclinação (%d exames com as duas medidas; estável = CV entre os modelos <= %.2f) ==", nrow(a), lim))
+    diz(sprintf("\n== Antes × depois da correção de inclinação (%d exames com as duas medidas, dos quais %d com a inclinação corrigida, que são os analisados; estável = CV entre os modelos <= %.2f) ==", n_duas, nrow(a), lim))
     diz("Por pose da cabeça no aparelho (graus; a pose de referência é 26):"); mostra(tp); diz("Por conjunto:"); mostra(tc)
-    diz(sprintf("Correlação de Spearman entre a pose no aparelho e o volume total: %.3f antes, %.3f depois", cor(a$pose_arfagem_graus, a$vol_total_sem_correcao_mm3, method = "spearman"), cor(a$pose_arfagem_graus, a$OB_total_vol_mm3, method = "spearman")))
+    diz(sprintf("Correlação de Spearman entre a pose no aparelho e o volume total: %.4f antes, %.4f depois", cor(a$pose_arfagem_graus, a$vol_total_sem_correcao_mm3, method = "spearman"), cor(a$pose_arfagem_graus, a$OB_total_vol_mm3, method = "spearman")))
     # dentro de cada conjunto (pose e volume centrados na média do conjunto): tira da conta as diferenças entre conjuntos
     cen <- function(v) v - ave(v, a$conjunto); gr <- a$conjunto %in% names(which(table(a$conjunto) >= 8))
-    diz(sprintf("Dentro dos conjuntos (%d exames; pose e volume centrados na média do conjunto): %.3f antes, %.3f depois", sum(gr),
+    diz(sprintf("Dentro dos conjuntos (%d exames; pose e volume centrados na média do conjunto): %.4f antes, %.4f depois", sum(gr),
       cor(cen(a$pose_arfagem_graus)[gr], cen(a$vol_total_sem_correcao_mm3)[gr], method = "spearman"), cor(cen(a$pose_arfagem_graus)[gr], cen(a$OB_total_vol_mm3)[gr], method = "spearman")))
+    # o que resta da pose com conjunto (efeito fixo) e idade no modelo: inclinação por grau e a faixa de 28 a 32 graus
+    a$idade <- suppressWarnings(as.numeric(a$idade)); a$f2832 <- a$pose_arfagem_graus >= 28 & a$pose_arfagem_graus < 32
+    co <- function(y, termo, nome) { m <- lm(as.formula(paste(y, "~", termo, "+ idade + conjunto")), a); summary(m)$coefficients[nome, 1:2] }
+    g1 <- co("vol_total_sem_correcao_mm3", "pose_arfagem_graus", "pose_arfagem_graus"); g2 <- co("OB_total_vol_mm3", "pose_arfagem_graus", "pose_arfagem_graus")
+    b1 <- co("vol_total_sem_correcao_mm3", "f2832", "f2832TRUE"); b2 <- co("OB_total_vol_mm3", "f2832", "f2832TRUE")
+    diz(sprintf("Com conjunto (efeito fixo) e idade no modelo: %.2f mm³ por grau de pose antes (EP %.2f), %.2f depois (EP %.2f)", g1[1], g1[2], g2[1], g2[2]))
+    diz(sprintf("  exames adquiridos entre 28 e 32 graus (n = %d) em relação aos demais: %+.1f mm³ antes (EP %.1f), %+.1f mm³ depois (EP %.1f)", sum(a$f2832), b1[1], b1[2], b2[1], b2[2]))
     write.csv(tp, file.path(saida, "antes_depois_por_pose.csv"), row.names = FALSE); write.csv(tc, file.path(saida, "antes_depois_por_conjunto.csv"), row.names = FALSE)
     al <- rbind(data.frame(pose = a$pose_arfagem_graus, volume = a$vol_total_sem_correcao_mm3, passada = "Código original"), data.frame(pose = a$pose_arfagem_graus, volume = a$OB_total_vol_mm3, passada = "Com a correção de inclinação"))
     pa <- ggplot(al, aes(pose, volume)) + geom_point(alpha = .3, size = .9) + geom_smooth(method = "loess", se = TRUE, colour = "#b5482f", linewidth = .8, formula = y ~ x) + facet_wrap(~passada) +
-      labs(x = "Inclinação da cabeça no aparelho (graus)", y = "Volume total do bulbo olfatório (mm³)", title = "O volume medido deixava de depender da posição da cabeça?") + theme_minimal(base_size = 11)
+      labs(x = "Inclinação da cabeça no aparelho (graus)", y = "Volume total do bulbo olfatório (mm³)", title = "Volume medido e posição da cabeça no aparelho, antes e depois da correção") + theme_minimal(base_size = 11)
     ggsave(file.path(saida, "fig_antes_depois_pose.png"), pa, width = 8.5, height = 4.4, dpi = 160)
   }
 }
@@ -238,7 +258,12 @@ icc1 <- function(x, v) {
   x <- x[!is.na(x[[v]]), ]; x <- x[x$pessoa %in% names(which(table(x$pessoa) > 1)), ]
   if (length(unique(x$pessoa)) < 4) return(NULL)
   m <- lmer(as.formula(paste(v, "~ 1 + (1 | pessoa)")), x); vc <- as.data.frame(VarCorr(m)); sb <- vc$vcov[1]; swv <- vc$vcov[2]
-  c(icc = sb / (sb + swv), epm = sqrt(swv), dmd95 = 1.96 * sqrt(2) * sqrt(swv), cv_pct = 100 * sqrt(swv) / mean(x[[v]]), pessoas = length(unique(x$pessoa)), exames = nrow(x))
+  # intervalo de 95% aproximado do ICC pela razão F da ANOVA de um fator (k0 = número médio ajustado de exames por pessoa)
+  ni <- table(x$pessoa); n <- length(ni); N <- sum(ni); k0 <- (N - sum(ni^2) / N) / (n - 1)
+  av <- anova(lm(x[[v]] ~ factor(x$pessoa))); Fo <- av[1, "Mean Sq"] / av[2, "Mean Sq"]
+  Fl <- Fo / qf(.975, n - 1, N - n); Fu <- Fo * qf(.975, N - n, n - 1)
+  c(icc = sb / (sb + swv), icc_ic_inf = max(0, (Fl - 1) / (Fl + k0 - 1)), icc_ic_sup = (Fu - 1) / (Fu + k0 - 1), dp_entre_pessoas = sqrt(sb), epm = sqrt(swv), dmd95 = 1.96 * sqrt(2) * sqrt(swv),
+    cv_pct = 100 * sqrt(swv) / mean(x[[v]]), pessoas = length(unique(x$pessoa)), exames = nrow(x))
 }
 if (length(args) >= 3 && file.exists(args[3])) {
   r0 <- read.csv(args[3], stringsAsFactors = FALSE)
@@ -252,21 +277,33 @@ if (length(args) >= 3 && file.exists(args[3])) {
     for (nmv in names(vars)) {
       if (nmv == "vic_ml" && cr == "sem_limite_cv") next
       o <- tryCatch(icc1(r, vars[[nmv]]), error = function(e) NULL); if (is.null(o)) next
-      rep_tab <- rbind(rep_tab, data.frame(tipo = tp, criterio = cr, medida = nmv, t(round(o, 3))))
-      if (cr == "com_limite_cv") rep_out[[tp]][[nmv]] <- as.list(round(o, 3))
+      rep_tab <- rbind(rep_tab, data.frame(tipo = tp, criterio = cr, medida = nmv, t(round(o, 4))))
+      if (cr == "com_limite_cv") rep_out[[tp]][[nmv]] <- as.list(round(o[c("icc", "epm", "dmd95", "cv_pct", "pessoas", "exames")], 3))
     }
   }
   if (!is.null(rep_tab)) {
     diz("\n== Repetibilidade (pessoas com mais de um exame de T2) ==")
-    diz("icc = correlação intraclasse; epm = erro-padrão da medida; dmd95 = diferença mínima detectável (95%); cv_pct = CV intraindivíduo")
+    diz("icc = correlação intraclasse (ic_inf e ic_sup: intervalo de 95% aproximado, pela razão F); dp_entre_pessoas = raiz da variância entre pessoas;")
+    diz("epm = erro-padrão da medida; dmd95 = diferença mínima detectável (95%); cv_pct = CV intraindivíduo")
     mostra(rep_tab); write.csv(rep_tab, file.path(saida, "repetibilidade.csv"), row.names = FALSE)
   }
+  # o mesmo por conjunto (mesmo estudo, com o limite de CV): os conjuntos de reteste não repetem o exame do mesmo jeito
+  rc <- NULL
+  r <- subset(r0, tipo_reteste == "mesmo_estudo" & motivo_exclusao %in% ok_m); r$cj <- sub("_.*$", "", r$pessoa)
+  for (cj in unique(r$cj)) { o <- tryCatch(icc1(r[r$cj == cj, ], "OB_total_vol_mm3"), error = function(e) NULL); if (is.null(o)) next
+    x <- r[r$cj == cj & !is.na(r$pose_arfagem_graus), ]; am <- tapply(x$pose_arfagem_graus, x$pessoa, function(v) diff(range(v)))
+    rc <- rbind(rc, data.frame(conjunto = cj, t(round(o, 4)), amplitude_pose_mediana_graus = round(median(am), 1))) }
+  if (!is.null(rc)) { diz("Volume total, mesmo estudo, com o limite de CV, por conjunto (amplitude_pose = diferença de pose entre os exames da mesma pessoa):"); mostra(rc)
+    write.csv(rc, file.path(saida, "repetibilidade_por_conjunto.csv"), row.names = FALSE) }
+  rt <- subset(r0, tipo_reteste == "mesmo_estudo")
+  diz(sprintf("Exames de reteste no mesmo estudo: %d, de %d pessoas; fora do cálculo com o limite de CV: %d exames (%d por medida instável); pessoas com ao menos um exame instável: %d",
+    nrow(rt), length(unique(rt$pessoa)), sum(!rt$motivo_exclusao %in% ok_m), sum(rt$motivo_exclusao == "medida_instavel"), length(unique(rt$pessoa[rt$motivo_exclusao == "medida_instavel"]))))
   # repetibilidade do volume total conforme o limite de CV (mesmo estudo): é o que sustenta a escolha do limite
   rl <- NULL
   for (lim in c(0.10, 0.15, 0.20, 0.25, 0.30, 0.40, Inf)) {
     r <- subset(r0, tipo_reteste == "mesmo_estudo" & motivo_exclusao %in% c(ok_m, "medida_instavel") & OB_total_cv <= lim)
     o <- tryCatch(icc1(r, "OB_total_vol_mm3"), error = function(e) NULL); if (is.null(o)) next
-    rl <- rbind(rl, data.frame(limite_cv = if (is.finite(lim)) sprintf("%.2f", lim) else "sem limite", t(round(o, 3))))
+    rl <- rbind(rl, data.frame(limite_cv = if (is.finite(lim)) sprintf("%.2f", lim) else "sem limite", t(round(o, 4))))
   }
   if (!is.null(rl)) { diz("Volume total, mesmo estudo, conforme o limite de CV entre os modelos:"); mostra(rl); write.csv(rl, file.path(saida, "repetibilidade_por_limite_cv.csv"), row.names = FALSE) }
   write.csv(r0[, intersect(c("pessoa", "tipo_reteste", "id", "OB_E_vol_mm3", "OB_D_vol_mm3", "OB_total_vol_mm3", "OB_total_cv", "vic_ml", "qc_nota", "motivo_exclusao", "pose_arfagem_graus", "vol_total_sem_correcao_mm3"), names(r0))], file.path(saida, "reteste_exames.csv"), row.names = FALSE)
@@ -274,7 +311,7 @@ if (length(args) >= 3 && file.exists(args[3])) {
   if ("vol_total_sem_correcao_mm3" %in% names(r0)) {
     rr <- subset(r0, tipo_reteste == "mesmo_estudo" & !is.na(vol_total_sem_correcao_mm3) & !is.na(OB_total_vol_mm3))
     a1 <- tryCatch(icc1(rr, "vol_total_sem_correcao_mm3"), error = function(e) NULL); a2 <- tryCatch(icc1(rr, "OB_total_vol_mm3"), error = function(e) NULL)
-    if (!is.null(a1) && !is.null(a2)) diz(sprintf("Mesmos exames (mesmo_estudo, sem nenhuma exclusão, %d pessoas, %d exames): ICC %.3f sem a correção de inclinação, %.3f com ela; erro-padrão da medida %.2f e %.2f mm³",
+    if (!is.null(a1) && !is.null(a2)) diz(sprintf("Mesmos exames (mesmo_estudo, sem nenhuma exclusão, %d pessoas, %d exames): ICC %.4f sem a correção de inclinação, %.4f com ela; erro-padrão da medida %.3f e %.3f mm³",
       a2["pessoas"], a2["exames"], a1["icc"], a2["icc"], a1["epm"], a2["epm"]))
   }
 }

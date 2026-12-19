@@ -19,7 +19,7 @@ Uso: python3 monta_dados.py <pasta_resultados> <pasta_saida> [manifesto1.csv,man
   não tem resultado neles sai como erro_localizacao, erro_pipeline ou nao_processado, mesmo que a primeira passada
   tenha dado um volume (que fica só nas colunas *_sem_correcao).
 Saída em <pasta_saida>:
-  bulbo_normativo.csv  um exame por pessoa (manifesto principal), com a coluna incluir (1/0) e motivo_exclusao
+  bulbo_normativo.csv  um exame por participante de cada conjunto (manifesto principal), com a coluna incluir (1/0) e motivo_exclusao
   reteste.csv          todos os exames das pessoas com mais de um T2 (inclui o exame principal de cada uma)
   exclusoes.csv        contagem por motivo
 
