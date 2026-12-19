@@ -20,3 +20,8 @@ ds005595_152,ok,ok,ok,ok,ok,
 ds005595_188,ok,ok,ok,ok,ok,
 ds007182_018,ok,ok,ok,ok,ok,
 ds007862_pnr947,ok,duvida,duvida,ok,parcial,contorno direito quase ausente (um ponto) e esquerdo fino; bulbo direito pouco definido na imagem
+ds001740_05,ok,ok,ok,ok,ok,
+ds004285_04,ok,ok,duvida,ok,parcial,contorno direito reduzido a pontos isolados nos coronais
+ds008826_PinkLug,ok,duvida,duvida,ok,parcial,contorno esquerdo de um ponto só e direito pequeno; bulbos pouco definidos; bloco zerado logo abaixo mas sem alcançar a fossa
+ds008826_AzoAgon,ok,duvida,duvida,ok,parcial,contornos de poucos pontos dos dois lados; bulbos pouco definidos na imagem
+ds000224_MSC10_struct01-run02,ok,duvida,ok,ruido,parcial,imagem ruidosa; contorno esquerdo fragmentado
