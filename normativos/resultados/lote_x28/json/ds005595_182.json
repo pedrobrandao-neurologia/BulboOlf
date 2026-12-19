@@ -1,0 +1,110 @@
+{
+ "arquivo": "t2.nii.gz",
+ "dims_entrada": [
+  208,
+  300,
+  320
+ ],
+ "voxel_entrada_mm": [
+  0.8,
+  0.8,
+  0.8
+ ],
+ "reamostrado": false,
+ "dims_08": [
+  208,
+  300,
+  320
+ ],
+ "eixos_grade": "LAS",
+ "n_modelos": 12,
+ "modo": "all",
+ "OB_E_vol_mm3": 6.656,
+ "OB_D_vol_mm3": 9.216,
+ "OB_total_vol_mm3": 15.872,
+ "OB_E_nvox": 13,
+ "OB_D_nvox": 18,
+ "OB_E_int": 120.2037,
+ "OB_D_int": 99.2572,
+ "OB_E_entropia": 0.0645,
+ "OB_D_entropia": 0.0678,
+ "OB_total_entropia": 0.072,
+ "OB_E_cv": 0.8395,
+ "OB_D_cv": 0.5856,
+ "OB_total_cv": 0.6914,
+ "OB_total_vol_por_modelo": [
+  7.68,
+  14.848,
+  3.072,
+  5.12,
+  39.4241,
+  41.9841,
+  32.7681,
+  31.2321,
+  2.56,
+  34.8161,
+  14.336,
+  17.408
+ ],
+ "dist_loc_seg": 4,
+ "alerta": "",
+ "loc_xyz_08": [
+  104,
+  206,
+  110
+ ],
+ "loc_ras": [
+  -3.32,
+  61.49,
+  -15.43
+ ],
+ "loc_roi_nvox": 17244,
+ "recorte_fora_fov_nvox": 0,
+ "recorte_frac_zero": 0.0096,
+ "bulbo_viz_frac_zero": 0.02227,
+ "bulbo_dist_bloco_zero_mm": null,
+ "bulbo_toca_borda": false,
+ "loc_dist_bloco_zero_mm": null,
+ "loc_zero_abaixo_frac": 0.0284,
+ "pose_arfagem_graus": 48.9,
+ "pose_giro_graus": 0,
+ "pose_corrigida": false,
+ "pose_motivo": "máscara da cavidade craniana instável",
+ "pose_alvo_graus": 26,
+ "pose_versao": 2,
+ "cabeca": {
+  "vic_ml": 2065,
+  "limiar": 38.4,
+  "limiar_1a_passada": 27.5,
+  "otsu": 55,
+  "p5_encefalo": 64,
+  "raio_vox": 5,
+  "arfagem_cavidade_graus": 48.9,
+  "razao_eixos_sagital": 1.52,
+  "centro_cavidade_vox": [
+   105,
+   131,
+   132
+  ],
+  "largura_mm": 166.4,
+  "comprimento_mm": 204,
+  "altura_mm": 188.8,
+  "corte_k": 4,
+  "centro_k": 146,
+  "nucleo_ml": 1228.6,
+  "queda_limiar_pct": 33.09,
+  "vic_limiar_alto_ml": 1381.7,
+  "alertas": [
+   "medida instável: o volume cai 33,1% quando o limiar sobe 25% (máscara vazando para fora do crânio, ou imagem com movimento ou ruído)",
+   "cavidade craniana encosta na borda do campo de visão (lateral, posterior)",
+   "VIC fora da faixa plausível de adultos (1000–2000 mL): conferir a máscara"
+  ],
+  "versao": 2
+ },
+ "tempos": {
+  "pre": 14.8,
+  "loc": 135.3,
+  "seg": 420.4
+ },
+ "segundos": 571.4
+}
