@@ -145,6 +145,31 @@ tabc <- do.call(rbind, lapply(split(dv, droplevels(dv$conjunto)), function(x) da
   total_media = round(mean(x$total), 1), total_dp = round(sd(x$total), 1), z_media = round(mean(x$z), 2), z_dp = round(sd(x$z), 2), cv_mediano = round(median(x$OB_total_cv), 3))))
 diz("Por conjunto (z pelo modelo com VIC):"); mostra(tabc); write.csv(tabc, file.path(saida, "tabela_conjuntos_z.csv"), row.names = FALSE)
 
+# ---------------- antes × depois da correção de inclinação ----------------
+# Os mesmos exames medidos pelo código original (primeira passada) e com a correção, por faixa da pose em que a
+# cabeça estava no aparelho. Entram todos os exames com as duas medidas, sem nenhuma exclusão.
+if (all(c("vol_total_sem_correcao_mm3", "pose_arfagem_graus", "pose_corrigida") %in% names(d0))) {
+  a <- d0; for (k in c("vol_total_sem_correcao_mm3", "cv_sem_correcao", "pose_arfagem_graus", "OB_total_vol_mm3", "OB_total_cv")) a[[k]] <- suppressWarnings(as.numeric(a[[k]]))
+  a <- subset(a, !is.na(vol_total_sem_correcao_mm3) & !is.na(OB_total_vol_mm3) & !is.na(pose_arfagem_graus) & pose_corrigida %in% c(1, "1", "True", "true"))
+  if (nrow(a) > 30) {
+    lim <- if (is.null(crit$cv_max)) 0.25 else crit$cv_max
+    resume <- function(x) data.frame(n = nrow(x), antes_mediana = round(median(x$vol_total_sem_correcao_mm3), 1), depois_mediana = round(median(x$OB_total_vol_mm3), 1),
+      antes_zero = sum(x$vol_total_sem_correcao_mm3 == 0), depois_zero = sum(x$OB_total_vol_mm3 == 0), antes_cv_mediano = round(median(x$cv_sem_correcao, na.rm = TRUE), 3),
+      depois_cv_mediano = round(median(x$OB_total_cv, na.rm = TRUE), 3), antes_pct_estavel = round(100 * mean(x$cv_sem_correcao <= lim, na.rm = TRUE), 0), depois_pct_estavel = round(100 * mean(x$OB_total_cv <= lim, na.rm = TRUE), 0))
+    a$faixa_pose <- cut(a$pose_arfagem_graus, c(-Inf, 4, 8, 12, 16, 20, 24, 28, 32, Inf), labels = c("<4", "4-8", "8-12", "12-16", "16-20", "20-24", "24-28", "28-32", ">=32"), right = FALSE)
+    tp <- do.call(rbind, lapply(split(a, droplevels(a$faixa_pose)), function(x) cbind(pose_no_aparelho_graus = as.character(x$faixa_pose[1]), resume(x))))
+    tc <- do.call(rbind, lapply(split(a, a$conjunto), function(x) cbind(conjunto = x$conjunto[1], pose_mediana = round(median(x$pose_arfagem_graus), 1), resume(x))))
+    diz(sprintf("\n== Antes × depois da correção de inclinação (%d exames com as duas medidas; estável = CV entre os modelos <= %.2f) ==", nrow(a), lim))
+    diz("Por pose da cabeça no aparelho (graus; a pose de referência é 26):"); mostra(tp); diz("Por conjunto:"); mostra(tc)
+    diz(sprintf("Correlação de Spearman entre a pose no aparelho e o volume total: %.3f antes, %.3f depois", cor(a$pose_arfagem_graus, a$vol_total_sem_correcao_mm3, method = "spearman"), cor(a$pose_arfagem_graus, a$OB_total_vol_mm3, method = "spearman")))
+    write.csv(tp, file.path(saida, "antes_depois_por_pose.csv"), row.names = FALSE); write.csv(tc, file.path(saida, "antes_depois_por_conjunto.csv"), row.names = FALSE)
+    al <- rbind(data.frame(pose = a$pose_arfagem_graus, volume = a$vol_total_sem_correcao_mm3, passada = "Código original"), data.frame(pose = a$pose_arfagem_graus, volume = a$OB_total_vol_mm3, passada = "Com a correção de inclinação"))
+    pa <- ggplot(al, aes(pose, volume)) + geom_point(alpha = .3, size = .9) + geom_smooth(method = "loess", se = TRUE, colour = "#b5482f", linewidth = .8, formula = y ~ x) + facet_wrap(~passada) +
+      labs(x = "Inclinação da cabeça no aparelho (graus)", y = "Volume total do bulbo olfatório (mm³)", title = "O volume medido deixava de depender da posição da cabeça?") + theme_minimal(base_size = 11)
+    ggsave(file.path(saida, "fig_antes_depois_pose.png"), pa, width = 8.5, height = 4.4, dpi = 160)
+  }
+}
+
 # ---------------- tabela de percentis ----------------
 vic_sexo <- tapply(dv$vic_ml, dv$sexo, mean)
 grade <- expand.grid(idade = seq(20, 85, 5), sexo = c("F", "M"), stringsAsFactors = FALSE)
@@ -186,6 +211,14 @@ if (length(args) >= 3 && file.exists(args[3])) {
     diz("icc = correlação intraclasse; epm = erro-padrão da medida; dmd95 = diferença mínima detectável (95%); cv_pct = CV intraindivíduo")
     mostra(rep_tab); write.csv(rep_tab, file.path(saida, "repetibilidade.csv"), row.names = FALSE)
   }
+  # repetibilidade do volume total conforme o limite de CV (mesmo estudo): é o que sustenta a escolha do limite
+  rl <- NULL
+  for (lim in c(0.10, 0.15, 0.20, 0.25, 0.30, 0.40, Inf)) {
+    r <- subset(r0, tipo_reteste == "mesmo_estudo" & motivo_exclusao %in% c(ok_m, "medida_instavel") & OB_total_cv <= lim)
+    o <- tryCatch(icc1(r, "OB_total_vol_mm3"), error = function(e) NULL); if (is.null(o)) next
+    rl <- rbind(rl, data.frame(limite_cv = if (is.finite(lim)) sprintf("%.2f", lim) else "sem limite", t(round(o, 3))))
+  }
+  if (!is.null(rl)) { diz("Volume total, mesmo estudo, conforme o limite de CV entre os modelos:"); mostra(rl); write.csv(rl, file.path(saida, "repetibilidade_por_limite_cv.csv"), row.names = FALSE) }
   write.csv(r0[, intersect(c("pessoa", "tipo_reteste", "id", "OB_E_vol_mm3", "OB_D_vol_mm3", "OB_total_vol_mm3", "OB_total_cv", "vic_ml", "qc_nota", "motivo_exclusao", "pose_arfagem_graus", "vol_total_sem_correcao_mm3"), names(r0))], file.path(saida, "reteste_exames.csv"), row.names = FALSE)
   # o que a correção de inclinação fez com a repetibilidade: os mesmos exames antes (primeira passada) e depois
   if ("vol_total_sem_correcao_mm3" %in% names(r0)) {
