@@ -1,5 +1,5 @@
 id,local,bulbo_E,bulbo_D,imagem,nota,obs
-ds000224_MSC02_struct02-run01,ok,ok,duvida,ok,parcial,contorno direito fragmentado em dois pedaços nos cortes coronais e no sagital
+ds000224_MSC02_struct02-run01,ok,ok,duvida,ruido,parcial,imagem ruidosa; contorno direito fragmentado em dois pedaços nos cortes coronais e no sagital
 ds001740_09,ok,ok,ok,ok,ok,
 ds001771_19,ok,duvida,duvida,desfigurada,falha,região zerada logo à frente da fossa olfatória (axial e sagital); contornos de 1 a 2 voxels
 ds002382_18,ok,ok,duvida,ok,parcial,contorno direito fragmentado em pontos ao longo do sulco
