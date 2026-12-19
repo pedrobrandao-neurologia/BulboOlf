@@ -1,0 +1,27 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC09_struct02-run01,ok,ok,duvida,ok,parcial,contorno direito em fragmentos pequenos; região zerada próxima mas sem alcançar os bulbos
+ds001740_24,ok,duvida,ok,ok,parcial,contorno esquerdo parece subir para o líquor nos cortes anteriores
+ds002382_35,ok,ok,ok,ok,ok,
+ds002382_38,ok,ok,ok,ok,ok,
+ds002382_59,ok,ok,ok,ok,ok,
+ds003404_C39,ok,ok,ok,ok,ok,
+ds003653_719312,ok,duvida,ausente,outro,falha,contraste atípico (líquor escuro); só rótulo esquerdo e parte dele do lado direito da linha média
+ds003653_720311,ok,duvida,duvida,ok,parcial,contornos pequenos e fragmentados; bulbos mal definidos e um bloco esquerdo isolado abaixo do líquor
+ds003653_720312,ok,ok,ok,ok,ok,
+ds003701_053,ok,duvida,ok,ok,parcial,contorno esquerdo alto e oblíquo nos cortes médios; emenda de imagem abaixo da fossa sem alcançar os bulbos
+ds003701_066,ok,ok,ok,ok,ok,
+ds003701_069,ok,ok,ok,ok,ok,
+ds003717_11,ok,duvida,duvida,ok,parcial,contornos mínimos e fragmentados dos dois lados
+ds003717_14,ok,ausente,duvida,ok,falha,lado esquerdo sem contorno; contorno direito junto à linha média em cabeça inclinada lateralmente
+ds004285_01,ok,ok,ok,ok,ok,
+ds004285_11,ok,ok,ok,ok,ok,
+ds004285_30,ok,ok,ok,ok,ok,
+ds005595_006,ok,ok,ok,ok,ok,
+ds005595_022,ok,ok,ok,ok,ok,
+ds005595_025,ok,ok,ok,ok,ok,
+ds005595_051,ok,ok,ok,ok,ok,
+ds005595_094,ok,ok,ok,ok,ok,
+ds005595_198,ok,duvida,duvida,ok,parcial,contornos de poucos voxels dos dois lados; bulbos não distinguíveis com segurança
+ds007182_046,ok,ok,ok,ok,ok,
+ds008826_CampHum,ok,duvida,duvida,ok,parcial,contorno esquerdo de um ponto e direito fino; imagem assimétrica (cabeça inclinada lateralmente)
+ds008826_FitHame,ok,ok,ok,ok,ok,

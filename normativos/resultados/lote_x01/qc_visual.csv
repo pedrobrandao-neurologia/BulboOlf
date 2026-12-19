@@ -1,0 +1,29 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_09,ok,ok,ok,ok,ok,
+ds000224_MSC02_struct02-run02,ok,duvida,ok,ruido,parcial,imagem muito ruidosa; lado esquerdo so com pontos soltos
+ds002382_32,ok,ok,ok,ok,ok,
+ds003465_f1550bc,ok,ok,ok,ok,ok,
+ds003653_718322,ok,duvida,duvida,outro,parcial,cabeca muito inclinada no recorte; um ponto a esquerda e contorno curto a direita em cortes distantes; bulbos nao identificaveis com seguranca
+ds003653_719370,ok,ok,ok,ok,ok,
+ds003701_028,ok,duvida,duvida,ok,parcial,quase sem rotulo: pontos isolados dos dois lados; bulbos nao identificaveis com seguranca
+ds003701_040,ok,ok,ok,ok,ok,
+ds003701_102,ok,ok,ok,ok,ok,
+ds003717_44,ok,ok,sub,ok,parcial,lado direito so com um ponto; faixa do bulbo direito visivel no axial fica fora do contorno
+ds003717_51,ok,ok,ok,ok,ok,
+ds003814_ident03_run02,ok,ok,duvida,ok,parcial,contorno direito sobe ate a borda do giro em um corte e a anatomia e assimetrica
+ds004078_01,ok,ok,ok,ok,ok,
+ds004285_28,ok,ok,ok,ok,ok,
+ds004285_54,ok,duvida,duvida,ruido,parcial,imagem ruidosa e pouco nitida; pontos a esquerda e contorno curto a direita em cortes distantes
+ds004285_61,ok,sub,ok,ok,parcial,lado esquerdo so com pontos soltos ao longo de uma faixa visivel no axial
+ds005595_052,ok,ok,duvida,ok,parcial,contorno direito fragmentado no coronal e no sagital
+ds005595_057,ok,ok,duvida,ok,parcial,contorno direito interrompido no meio (dois pedacos no axial e no sagital)
+ds005595_074,ok,ok,ok,ok,ok,
+ds005595_103,ok,ok,ok,ok,ok,
+ds005595_125,ok,ok,ok,ok,ok,
+ds005595_153,ok,duvida,ok,ok,parcial,contorno esquerdo reduzido a pontos soltos em dois cortes centrais
+ds005595_179,ok,duvida,ok,ok,parcial,contorno esquerdo em pontos soltos em parte dos cortes
+ds005595_191,ok,ok,ok,ok,ok,
+ds005595_195,ok,ok,duvida,ok,parcial,contorno direito pequeno e fragmentado em relacao ao esquerdo
+ds007862_pnr102,ok,duvida,duvida,ok,parcial,direito em contas soltas no sagital; esquerdo em dois pedacos afastados
+ds008826_LessRim,ok,duvida,ok,ok,parcial,contorno esquerdo em dois pedacos e curto no axial
+ds008826_SameDad,errado,duvida,ausente,ok,falha,unico contorno fica na linha media sobre tecido escuro abaixo do giro reto e nao em um bulbo cercado de liquor; sem contorno a direita

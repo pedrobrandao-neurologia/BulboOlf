@@ -1,0 +1,27 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC09,ok,ok,duvida,ruido,parcial,contorno direito fragmentado em dois pedaços; imagem granulada
+ds000224_MSC09_struct02-run02,ok,duvida,ok,ruido,parcial,contorno esquerdo em três fragmentos pequenos no sagital; imagem granulada
+ds001740_01,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado (coronal e axial)
+ds002382_01,ok,duvida,ok,ok,parcial,contorno esquerdo em vários fragmentos pequenos
+ds002382_31,ok,duvida,ok,ok,parcial,contorno esquerdo fino e em pontos nos cortes coronais
+ds003465_f5635rv,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado no coronal e com forma irregular no axial
+ds003653_719318,ok,ok,ok,ok,ok,
+ds003653_719339,ok,ok,duvida,ok,parcial,contorno direito fino e em dois fragmentos
+ds003701_016,ok,duvida,ok,ok,parcial,contorno esquerdo em fragmentos no sagital
+ds003701_076,ok,ok,ok,ok,ok,
+ds004285_24,ok,ok,ok,ok,ok,
+ds004285_52,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado (dois pedaços no sagital e pequeno no axial)
+ds004285_56,ok,ok,ok,ok,ok,
+ds004466_CISC30353,ok,ok,ok,ok,ok,
+ds004466_CISC31039,ok,duvida,ok,ok,parcial,contorno esquerdo em dois pedaços separados no sagital e pontos no coronal
+ds004466_CISC31469,ok,ok,duvida,ok,parcial,contorno direito largo e com falhas internas no axial; possível excesso medial
+ds005595_008,ok,duvida,duvida,ok,parcial,contornos reduzidos a pontos dos dois lados; possível subsegmentação de bulbo fino
+ds005595_078,ok,duvida,duvida,outro,parcial,contornos mínimos dos dois lados; anatomia atípica (tecido heterogêneo volumoso na região nasal/orbitária à direita do sujeito) e bulbos não identificáveis com segurança
+ds005595_096,ok,ok,ok,ok,ok,
+ds005595_110,ok,duvida,duvida,ok,parcial,contornos finos e fragmentados dos dois lados (direito em três pontos no axial)
+ds005595_127,ok,duvida,duvida,ok,parcial,contornos fragmentados dos dois lados
+ds005595_141,ok,ok,ok,ok,ok,
+ds005595_167,ok,ok,duvida,ok,parcial,contorno direito em pontos separados (axial e sagital)
+ds005595_183,ok,ok,ok,ok,ok,
+ds008826_AgoHake,ok,duvida,duvida,ok,parcial,contornos reduzidos a pontos dos dois lados; possível subsegmentação
+ds008826_AridWar,ok,ok,duvida,ok,parcial,contorno direito em fragmentos (axial e sagital)

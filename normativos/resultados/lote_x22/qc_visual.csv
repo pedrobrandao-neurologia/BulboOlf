@@ -1,0 +1,28 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC09_struct01-run02,ok,ok,duvida,ok,parcial,contorno direito fragmentado em pontos pequenos; resolução aparente baixa
+ds001740_10,ok,ok,ok,ok,ok,
+ds002382_13,ok,ok,duvida,ok,parcial,contorno direito em fragmentos pequenos e bulbos pouco nítidos
+ds002382_20,ok,duvida,ok,ok,parcial,contorno esquerdo em três fragmentos separados no sagital
+ds002382_22,ok,duvida,ok,ok,parcial,contorno esquerdo em fragmentos separados no sagital
+ds002382_26,ok,ok,ok,ok,ok,
+ds002382_29,ok,duvida,ok,ok,parcial,contorno esquerdo em dois fragmentos; parte do bulbo pode ter ficado fora
+ds002382_41,ok,ok,ok,ok,ok,
+ds002382_47,ok,duvida,duvida,ok,parcial,contorno direito reduzido a pontos e esquerdo fragmentado; bulbos pouco nítidos
+ds003465_f5416zj,ok,ok,ok,ok,ok,
+ds003701_045,ok,duvida,ok,ok,parcial,contorno esquerdo curto e bem menor que o direito
+ds003701_055,ok,ok,duvida,ok,parcial,contorno direito fragmentado no axial
+ds003701_094,ok,ok,ok,ok,ok,
+ds003717_25,ok,duvida,duvida,ok,parcial,contornos pequenos e fragmentados dos dois lados; bulbos pouco nítidos
+ds003717_32,ok,duvida,ok,ok,parcial,contorno esquerdo curto; região preta abaixo parece seio aerado
+ds004285_03,ok,ok,ok,ok,ok,
+ds004285_06,ok,ok,duvida,ok,parcial,contorno direito em fragmentos pequenos
+ds004285_75,ok,ok,duvida,ok,parcial,contorno direito curto e bem menor que o esquerdo
+ds004466_CISC31734,ok,ok,ok,outro,parcial,faixa zerada horizontal logo abaixo da fossa olfatória sem alcançar os bulbos; anatomia assimétrica
+ds005595_081,ok,ok,duvida,ok,parcial,contorno direito pequeno e em dois fragmentos
+ds005595_095,ok,ok,ok,ok,ok,
+ds005595_148,ok,ok,ok,ok,ok,
+ds005595_163,ok,ok,ok,ok,ok,
+ds005595_171,ok,ok,duvida,ok,parcial,contorno direito em pontos fragmentados e bem menor que o esquerdo
+ds005595_176,ok,ok,ok,ok,ok,
+ds008826_BossRip,ok,ok,duvida,ok,parcial,contorno direito pequeno e em dois fragmentos
+ds008826_LeanMud,ok,duvida,duvida,ok,parcial,contornos fragmentados dos dois lados

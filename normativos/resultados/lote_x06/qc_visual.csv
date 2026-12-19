@@ -1,0 +1,29 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_04,ok,duvida,ok,ok,parcial,contorno esquerdo pequeno e em fragmentos
+ds000113_18,ok,ok,ok,ok,ok,
+ds000224_MSC04_struct02-run01,ok,ok,duvida,ok,parcial,contorno direito fragmentado em pontos
+ds001740_17,ok,ok,ok,ok,ok,
+ds001771_04,ok,ok,ok,ok,ok,
+ds001771_10,ok,ok,ok,ok,ok,
+ds001771_13,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado em vários pontos
+ds001771_15,ok,ok,ok,ok,ok,
+ds002382_23,ok,ok,duvida,ok,parcial,contornos finos; direito reduzido a pontos nos cortes posteriores
+ds002382_25,ok,duvida,duvida,ok,parcial,contornos fragmentados nos dois lados; direito em pontos
+ds003404_C50,ok,ok,ok,ok,ok,
+ds003465_f4354bs,ok,ok,ok,ok,ok,
+ds003653_718323,ok,duvida,duvida,ok,parcial,direito com apenas dois pontos; esquerdo fino
+ds003653_719316,ok,duvida,ok,ok,parcial,contorno esquerdo em pontos em parte dos cortes
+ds003701_098,ok,duvida,ok,ok,parcial,cabeça inclinada; contorno esquerdo em pontos
+ds003701_099,ok,duvida,ausente,ruido,falha,lado direito sem contorno e esquerdo em pontos; imagem ruidosa e bulbos não identificáveis com segurança
+ds003701_140,ok,ok,ok,ok,ok,
+ds003814_ident05_run03,ok,ok,ok,ok,ok,
+ds004285_36,ok,ok,ok,ok,ok,
+ds004285_69,ok,ok,ok,ok,ok,
+ds004466_CISC30130,ok,ok,duvida,ok,parcial,contorno direito fragmentado em pontos
+ds005595_020,ok,ok,ok,ok,ok,
+ds005595_038,ok,ok,ok,ok,ok,
+ds005595_099,ok,ok,ok,ok,ok,
+ds005595_142,ok,duvida,ausente,ok,falha,lado direito sem contorno e esquerdo em pontos; cabeça inclinada e bulbo direito não identificável com segurança
+ds005595_178,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado
+ds008826_ManyPug,ok,duvida,duvida,ruido,parcial,imagem pouco nítida; contornos puntiformes nos dois lados
+ds008826_OticNip,ok,ok,duvida,ok,parcial,contorno direito fragmentado

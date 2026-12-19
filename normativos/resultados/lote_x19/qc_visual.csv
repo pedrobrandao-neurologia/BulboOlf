@@ -1,0 +1,27 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_11,ok,duvida,ok,ok,parcial,contorno esquerdo aparece em um só corte coronal; resolução baixa
+ds001771_26,ok,duvida,ok,desfigurada,falha,região zerada da desfiguração chega logo abaixo dos bulbos nos cortes anteriores
+ds001771_29,ok,duvida,duvida,ruido,parcial,imagem ruidosa; no sagital os contornos acompanham a borda da faixa clara de líquor
+ds001771_30,ok,ok,ok,ok,ok,
+ds002382_06,ok,ok,ok,ok,ok,
+ds002382_37,ok,ok,ok,ok,ok,
+ds002382_50,ok,ok,ok,ok,ok,
+ds003653_720318,ok,ok,ok,ok,ok,
+ds003701_063,ok,ok,ok,ok,ok,
+ds003701_110,ok,ok,ok,ok,ok,
+ds003701_114,ok,ok,ok,ok,ok,
+ds003701_128,ok,ok,ok,ok,ok,
+ds003717_03,ok,ok,ok,ok,ok,
+ds003717_45,ok,ok,ok,ok,ok,
+ds004285_38,ok,ok,ok,ok,ok,
+ds004285_50,ok,ok,ok,ok,ok,
+ds004285_59,ok,duvida,duvida,ok,parcial,bulbos pouco distintos do líquor; bloco zerado próximo mas abaixo da fossa
+ds005595_007,ok,ok,ok,ok,ok,
+ds005595_035,ok,ok,ok,ok,ok,
+ds005595_100,ok,ok,duvida,ok,parcial,contorno direito fino e fragmentado
+ds005595_133,ok,ok,ok,ok,ok,
+ds007182_036,ok,ok,ok,ok,ok,
+ds007182_054,ok,ok,ok,ok,ok,
+ds008826_FarTube,ok,ok,ok,ok,ok,
+ds008826_LessGob,ok,ok,duvida,ok,parcial,contornos fragmentados sobretudo à direita
+ds000224_MSC08_struct01-run02,ok,ok,duvida,ruido,parcial,imagem ruidosa; contorno direito pequeno em dois cortes coronais

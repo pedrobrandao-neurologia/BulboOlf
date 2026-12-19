@@ -1,0 +1,27 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC01_struct01-run02,ok,duvida,sub,ruido,parcial,imagem ruidosa; contorno direito é só um ponto num corte e o esquerdo é fino e fragmentado
+ds000224_MSC10_struct02-run02,ok,duvida,ok,ruido,parcial,imagem ruidosa; contorno esquerdo fragmentado em pedaços pequenos
+ds002382_36,ok,duvida,duvida,ok,parcial,contornos mínimos (pontos) dos dois lados; bulbos pouco distintos na imagem
+ds003404_C29,ok,ok,ok,ok,ok,
+ds003465_f3387yq,ok,ok,ok,ok,ok,
+ds003653_719326,ok,ok,ok,ok,ok,
+ds003653_719341,ok,duvida,ok,ok,parcial,contorno esquerdo alto e lateral sobre região clara; pode pegar líquor ou base do giro reto
+ds003653_719348,ok,ok,ok,ok,ok,
+ds003701_092,ok,ok,ok,ok,ok,
+ds003701_121,ok,ok,ok,ok,ok,
+ds003717_12,ok,ok,ok,ok,ok,
+ds003717_34,ok,ok,duvida,ok,parcial,contorno direito em três pedaços pequenos separados
+ds003814_ident07,ok,ok,ok,ok,ok,
+ds004285_46,ok,ok,ok,ok,ok,
+ds004285_51,ok,ok,ok,ok,ok,
+ds004285_53,ok,ok,ok,ok,ok,
+ds004285_76,ok,ok,ok,ok,ok,
+ds005595_043,ok,ok,ok,ok,ok,
+ds005595_059,ok,duvida,duvida,ok,parcial,contornos fragmentados dos dois lados; o direito são poucos pontos
+ds005595_060,ok,ok,ok,ok,ok,
+ds005595_061,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado em vários pedaços
+ds005595_090,ok,ok,ok,ok,ok,
+ds005595_151,ok,ok,ok,ok,ok,
+ds005595_180,ok,ok,ok,ok,ok,
+ds007862_pnr495,ok,ok,ok,ok,ok,
+ds008826_BoneSip,ok,ok,ok,ok,ok,
