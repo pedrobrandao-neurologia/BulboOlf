@@ -11,7 +11,8 @@ import sys
 
 CAMPOS = ['OB_E_vol_mm3', 'OB_D_vol_mm3', 'OB_total_vol_mm3', 'OB_E_cv', 'OB_D_cv', 'OB_total_cv', 'OB_E_entropia', 'OB_D_entropia',
           'OB_total_entropia', 'OB_E_int', 'OB_D_int', 'dist_loc_seg', 'alerta', 'reamostrado', 'recorte_fora_fov_nvox', 'recorte_frac_zero',
-          'bulbo_viz_frac_zero', 'bulbo_dist_bloco_zero_mm', 'bulbo_toca_borda', 'segundos']
+          'bulbo_viz_frac_zero', 'bulbo_dist_bloco_zero_mm', 'bulbo_toca_borda', 'segundos',
+          'pose_arfagem_graus', 'pose_giro_graus', 'pose_corrigida', 'pose_motivo', 'pose_versao', 'loc_dist_bloco_zero_mm', 'loc_zero_abaixo_frac']
 CABECA = ['vic_ml', 'largura_mm', 'comprimento_mm', 'altura_mm', 'limiar', 'otsu', 'nucleo_ml', 'queda_limiar_pct']
 
 
