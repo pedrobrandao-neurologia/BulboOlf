@@ -11,8 +11,22 @@
 //   [OBNet.run_segmentation] ensemble de AttFastSurferCNN (12 ou 3 modelos)
 //   [image_utils.clean_seg] componentes conexos -> bulbo esquerdo (1) / direito (2)
 //   [stats.calculate_stats] volumes, intensidades, entropia e CV entre modelos
+//
+// Uma etapa NÃO existe no código original: a correção da inclinação da cabeça (ver POSE_PARAMS e matrizPose).
+// Sem ela (opts.corrigirPose = false) o resultado é idêntico ao do código original.
 
 import { zoomsFromAffine } from './nifti.js';
+import { medeCabeca } from './cabeca.js';
+
+// Inclinação da cabeça (arfagem). A rede foi treinada com a cabeça numa faixa de inclinação e falha fora dela: o
+// mesmo exame, girado 20 graus com a frente para baixo, teve o volume medido reduzido de 60 para 6 mm³ (modelos
+// sagitais zerados); girado 20 graus com a frente para cima, não mudou. O código original só realinha a imagem aos
+// eixos do aparelho quando precisa mudar a resolução; um exame que já vem em 0,8 mm entra na rede na grade em que foi
+// adquirido, e protocolos com a grade inclinada (ou cabeças muito fletidas) caem fora da faixa.
+// A pose é medida pela arfagem do eixo maior da cavidade craniana (cabeca.js, poseCavidade). Se estiver fora de
+// [minGraus, maxGraus], a imagem é reamostrada uma única vez, a partir dos dados originais, numa grade em que a pose
+// vale alvoGraus. Os limites vêm dos exames públicos usados nas normas (normativos/README.md).
+export const POSE_PARAMS = { alvoGraus: 20, minGraus: 10, maxGraus: 32, versao: 1 };
 
 export const LOC_MODELS = [
   { name: 'v1_split_4_FastSurferCNN_axial', plane: 'axial' },
@@ -188,6 +202,21 @@ export function resampleToOutput(vol, vox) {
     }
   }
   return { dims: outDims, affine: outAff, data: out };
+}
+
+// Matriz 4x4 que leva o mundo do aparelho a um "mundo virtual" em que o conteúdo aparece girado de giroGraus em
+// arfagem (positivo = frente para cima), em torno do centro da cavidade craniana. Os eixos do mundo virtual são os
+// da grade em que a pose foi medida (gridAffine), com o primeiro eixo apontando para a direita: reamostrar a imagem
+// nesse mundo com resampleToOutput dá uma grade RAS+ como a de qualquer exame reamostrado pelo código original.
+export function matrizPose(gridAffine, centroVox, giroGraus) {
+  const z = zoomsFromAffine(gridAffine);
+  const S = [[z[0], 0, 0, 0], [0, z[1], 0, 0], [0, 0, z[2], 0], [0, 0, 0, 1]];
+  const cj = centroVox[1] * z[1], ck = centroVox[2] * z[2];
+  const t = giroGraus * Math.PI / 180, co = Math.cos(t), si = Math.sin(t);
+  const R = [[1, 0, 0, 0], [0, co, -si, cj - co * cj + si * ck], [0, si, co, ck - si * cj - co * ck], [0, 0, 0, 1]];
+  const f = axCodes(gridAffine)[0] === 'L' ? -1 : 1;
+  const F = [[f, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]];
+  return matMul(F, matMul(R, matMul(S, matInv(gridAffine))));
 }
 
 export function needsResample(affine, target = 0.8) { // np.allclose(zooms, 0.8, rtol=0.05)
@@ -374,7 +403,9 @@ export function computeStats({ labels, crop, cropDims, cropAffine, perModel, cmR
 
 /**
  * Pipeline completo.
- * opts: { mode: 'all'|1..4, localization: 'auto'|{ ras:[x,y,z] }, runner, batchLoc, batchSeg, onProgress, signal }
+ * opts: { mode: 'all'|1..4, localization: 'auto'|{ ras:[x,y,z] }, runner, batchLoc, batchSeg, onProgress, signal,
+ *         cabeca: false para não medir a cabeça (e, com isso, não corrigir a pose),
+ *         corrigirPose: false para não corrigir a inclinação da cabeça (comportamento do código original) }
  */
 export async function runPipeline(native, opts) {
   const P = (stage, frac, msg) => opts.onProgress?.({ stage, frac, msg });
@@ -387,6 +418,23 @@ export async function runPipeline(native, opts) {
   const inputZooms = zoomsFromAffine(conf.affine);
   let t2 = conf, resampled = false;
   if (needsResample(conf.affine)) { P('pre', 0.5, 'Reamostrando para 0,8 mm isotrópico'); t2 = resampleToOutput(conf, [0.8, 0.8, 0.8]); resampled = true; }
+  // 2b) tamanho da cabeça e pose, medidos na grade que a rede veria; correção da inclinação se estiver fora da faixa
+  let cabeca = null, V = null;
+  const PP = { ...POSE_PARAMS, ...(opts.pose || {}) }; // opts.pose só é usado nos experimentos de calibração
+  const pose = { arfagem_graus: null, giro_graus: 0, corrigida: false, faixa: [PP.minGraus, PP.maxGraus], alvo_graus: PP.alvoGraus, versao: PP.versao };
+  if (opts.cabeca !== false) {
+    P('pre', 0.6, 'Medindo a cabeça');
+    try { cabeca = medeCabeca(t2); } catch (e) { cabeca = { erro: e.message || String(e), alertas: [] }; }
+    if (typeof cabeca.arfagem_cavidade_graus === 'number') pose.arfagem_graus = cabeca.arfagem_cavidade_graus;
+  }
+  if (opts.corrigirPose !== false && pose.arfagem_graus !== null && (pose.arfagem_graus < PP.minGraus || pose.arfagem_graus > PP.maxGraus)) {
+    P('pre', 0.8, 'Corrigindo a inclinação da cabeça');
+    pose.giro_graus = Math.round((PP.alvoGraus - pose.arfagem_graus) * 10) / 10;
+    V = matrizPose(t2.affine, cabeca.centro_cavidade_vox, pose.giro_graus);
+    t2 = resampleToOutput({ dims: conf.dims, affine: matMul(V, conf.affine), data: conf.data }, [0.8, 0.8, 0.8]);
+    resampled = true; pose.corrigida = true;
+  }
+  // (daqui até o fim, se houve correção, t2.affine está no mundo virtual; as saídas voltam ao mundo do aparelho no final)
   // 3) localização
   let xyz, cmRas, locInfo = {};
   if (opts.localization === 'auto') {
@@ -414,7 +462,7 @@ export async function runPipeline(native, opts) {
     locInfo = { locCm: cm, roiNVoxels: roi, locDims: loc.dims, locAffine: loc.affine, heat };
   } else {
     const ras = opts.localization.ras;
-    cmRas = [ras[0], ras[1], ras[2], 1];
+    cmRas = V ? matVec(V, [ras[0], ras[1], ras[2], 1]) : [ras[0], ras[1], ras[2], 1];
     xyz = matVec(matInv(t2.affine), cmRas).slice(0, 3).map(Math.trunc);
   }
   // 4) recorte 96³
@@ -447,8 +495,15 @@ export async function runPipeline(native, opts) {
   const { labels } = cleanSeg(mask, [S, S, S], cropAffine, cmRas);
   const stats = computeStats({ labels, crop, cropDims: [S, S, S], cropAffine, perModel, cmRas, zeroXYZ, locXYZ: xyz });
   P('done', 1, 'Concluído');
+  // de volta ao mundo do aparelho: os affines de saída ficam oblíquos, mas a máscara cai no lugar certo sobre o exame
+  let cropAffineOut = cropAffine, t2Out = t2, cmRasOut = cmRas;
+  if (V) {
+    const Vi = matInv(V);
+    cropAffineOut = matMul(Vi, cropAffine); t2Out = { dims: t2.dims, affine: matMul(Vi, t2.affine), data: t2.data }; cmRasOut = matVec(Vi, cmRas);
+    if (locInfo.locAffine) locInfo.locAffine = matMul(Vi, locInfo.locAffine);
+  }
   return {
-    labels, cropAffine, cropDims: [S, S, S], crop, t2, resampled, inputZooms, xyz, zeroXYZ, cmRas, outsideVoxels: outside,
-    stats, locInfo, mode: opts.mode, nModels: models.length, seconds: (performance.now() - t0) / 1000,
+    labels, cropAffine: cropAffineOut, cropDims: [S, S, S], crop, t2: t2Out, resampled, inputZooms, xyz, zeroXYZ, cmRas: cmRasOut, outsideVoxels: outside,
+    stats, locInfo, cabeca, pose, mode: opts.mode, nModels: models.length, seconds: (performance.now() - t0) / 1000,
   };
 }
