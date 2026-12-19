@@ -40,8 +40,10 @@ async function runner(name, input, n) {
 // --pose-alvo G: experimento de calibração — leva a cabeça à pose G (graus), seja qual for a pose de origem
 const alvoExp = opt('--pose-alvo', null);
 const ordemExp = opt('--pose-ordem', null); // 1 = trilinear, 3 = cúbica (só na reamostragem da correção de inclinação)
-const poseExp = alvoExp === null && ordemExp === null ? undefined
-  : { ...(alvoExp === null ? {} : { alvoGraus: Number(alvoExp), minGraus: Number(alvoExp), maxGraus: Number(alvoExp) }), ...(ordemExp === null ? {} : { ordem: Number(ordemExp) }) };
+const gradeExp = opt('--pose-grade', null); // LAS ou RAS: orientação da grade depois da correção de inclinação
+const poseExp = alvoExp === null && ordemExp === null && gradeExp === null ? undefined
+  : { ...(alvoExp === null ? {} : { alvoGraus: Number(alvoExp), minGraus: Number(alvoExp), maxGraus: Number(alvoExp) }), ...(ordemExp === null ? {} : { ordem: Number(ordemExp) }),
+    ...(gradeExp === null ? {} : { grade: gradeExp }) };
 const t0 = Date.now();
 const raw = fs.readFileSync(img);
 const buf = await gunzipIfNeeded(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));

@@ -471,6 +471,7 @@ export function preparaT2(native, opts = {}, P = () => {}) {
     P('pre', 0.8, 'Corrigindo a inclinação da cabeça');
     V = matrizPose(t2.affine, pose.centro_vox, pose.giro_graus);
     t2 = resampleToOutput({ dims: conf.dims, affine: matMul(V, conf.affine), data: conf.data }, [0.8, 0.8, 0.8], PP.ordem || 1);
+    if (PP.grade === 'LAS') t2 = reorientLAS(t2); // a mesma orientação de grade dos exames nativos de 0,8 mm
     resampled = true; pose.corrigida = true;
   } else pose.giro_graus = 0;
   return { t2, resampled, inputZooms, cabeca, pose, V };

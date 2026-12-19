@@ -7,7 +7,8 @@ Uso:
   python3 exp_pose.py <manifesto1.csv,manifesto2.csv> <id1,id2,...> <alvos, ex.: 8,14,20,26,32,38> <pasta_saida>
                       --modelos <pasta dos modelos otimizados> [--threads 4] [--figura 26]
 Cada alvo é a pose final em graus (arfagem do eixo maior da cavidade craniana); "nativo" roda sem correção.
-Um alvo seguido de "c" (ex.: 26c) usa a reamostragem cúbica em vez da trilinear.
+Um alvo seguido de "c" (ex.: 26c) usa a reamostragem cúbica em vez da trilinear; seguido de "l" (26l, 26cl), deixa a
+grade corrigida na orientação LAS (a dos exames nativos de 0,8 mm) em vez de RAS.
 Saída: <pasta_saida>/exp_<id>.csv (uma linha por alvo) e, com --figura G, <pasta_saida>/qc/<id>__alvoG.jpg.
 A imagem baixada é apagada no fim. Pode ser interrompido e retomado (pula as linhas já gravadas).
 """
@@ -59,7 +60,9 @@ def main():
                 jp = os.path.join(tmp, nome + '.json')
                 cmd = ['node', os.path.join(AQUI, 'roda_sujeito.mjs'), f, jp, '--models', a.modelos, '--threads', a.threads]
                 # "26" = reamostragem trilinear; "26c" = cúbica (Catmull-Rom)
-                cmd += ['--sem-pose'] if g == 'nativo' else ['--pose-alvo', g.rstrip('c'), '--pose-ordem', '3' if g.endswith('c') else '1']
+                suf = g.lstrip('-0123456789.')
+                cmd += ['--sem-pose'] if g == 'nativo' else ['--pose-alvo', g[:len(g) - len(suf)], '--pose-ordem', '3' if 'c' in suf else '1',
+                                                             '--pose-grade', 'LAS' if 'l' in suf else 'RAS']
                 fig = a.figura is not None and g == a.figura
                 if fig:
                     cmd += ['--qc', os.path.join(tmp, 'qc_raw')]
