@@ -1,0 +1,20 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds008826_ArcoWeb,ok,duvida,duvida,ok,parcial,contornos de 1-2 voxels no fundo do sulco; bulbos não se distinguem com clareza; bloco zerado fica abaixo da fossa sem tocá-la
+ds008826_AzoAgon,ok,duvida,ausente,ok,parcial,direito sem contorno e esquerdo só com pontos; não se vê bulbo nítido em nenhum lado; bloco zerado abaixo da fossa sem tocá-la
+ds008826_CampHum,ok,duvida,ok,ok,parcial,esquerdo em pontos soltos e mais alto que o direito (cabeça inclinada)
+ds008826_EvenBox,ok,ok,ok,ok,ok,
+ds008826_FarTube,ok,ok,ok,ok,ok,
+ds008826_FeyHeat,ok,ok,duvida,ok,parcial,contorno direito fragmentado em três partes ao longo do bulbo no sagital
+ds008826_FirmPhi,ok,ok,ok,ok,ok,
+ds008826_HeldSou,ok,ok,duvida,ok,parcial,contorno direito fragmentado em pontos; bloco zerado abaixo da fossa sem tocá-la
+ds008826_HepViol,ok,ok,ok,ok,ok,
+ds008826_LeanMud,ok,duvida,ok,ok,parcial,contorno esquerdo em três fragmentos separados no sagital e no axial
+ds008826_LessRim,ok,duvida,ok,ok,parcial,esquerdo em fragmentos pequenos e quase sem contorno no axial
+ds008826_ManyAba,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado em três partes no sagital
+ds008826_RareNit,ok,duvida,ok,ok,parcial,contorno esquerdo lateral e alto em y=49-52 e pode pegar córtex vizinho; direito em pontos em y=55
+ds008826_SafeOar,ok,duvida,ok,ok,parcial,esquerdo só com pontos isolados dentro do líquor; não se vê bulbo esquerdo nítido
+ds008826_SageSir,ok,ok,ok,ok,ok,
+ds008826_ShyStag,ok,ok,ok,ok,ok,
+ds008826_WanYogi,sem_rotulo,ausente,ausente,movimento,falha,imagem granulada e borrada em todos os cortes; nenhum contorno e bulbos não identificáveis
+ds008826_WavyErg,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado em três partes; bloco zerado abaixo da fossa sem tocá-la
+ds008826_ZeroBud,ok,duvida,duvida,ruido,parcial,imagem granulada; contornos curtos e finos no lugar certo mas difícil delimitar os bulbos
