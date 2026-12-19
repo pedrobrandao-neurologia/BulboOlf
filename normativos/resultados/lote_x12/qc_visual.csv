@@ -1,0 +1,27 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_08,ok,ok,ok,ok,ok,
+ds000224_MSC01,ok,sub,ok,ruido,parcial,Contorno esquerdo fino e fragmentado; direito em pedaços no corte posterior; imagem ruidosa.
+ds000224_MSC06_struct01-run03,ok,ok,sub,ok,parcial,Contorno direito reduzido a pontos soltos em vários cortes.
+ds001740_06,ok,duvida,duvida,ruido,falha,Só pontos isolados; bulbos não se distinguem com segurança na imagem ruidosa.
+ds001771_39,ok,ok,ok,ok,ok,
+ds002382_40,ok,ok,ok,ok,ok,
+ds003452_f1951tt,ok,ok,ok,desfigurada,parcial,Bloco zerado da desfiguração logo abaixo da fossa olfatória; contornos plausíveis.
+ds003653_719334,ok,ok,ok,ok,ok,
+ds003701_024,ok,ok,ok,desfigurada,parcial,Bloco zerado da desfiguração logo abaixo e à frente da fossa olfatória; contornos plausíveis.
+ds003701_086,ok,ok,ok,ok,ok,
+ds003717_20,ok,ok,ok,ok,ok,
+ds003717_35,ok,ok,ok,ok,ok,
+ds003814_ident08_run03,ok,sub,ok,ok,parcial,Contorno esquerdo pequeno e fragmentado com um pedaço solto abaixo do bulbo.
+ds004078_06,ok,ok,ok,ok,ok,
+ds004285_60,ok,ok,ok,ok,ok,
+ds004285_78,ok,ok,ok,ok,ok,
+ds005595_002,ok,sub,sub,ok,parcial,Contornos dos dois lados fragmentados em pontos nos cortes posteriores.
+ds005595_031,ok,ok,ok,ok,ok,
+ds005595_070,ok,ok,sub,ok,parcial,Contorno direito pequeno e fragmentado.
+ds005595_087,ok,ok,ok,ok,ok,
+ds005595_098,ok,duvida,ausente,ok,falha,Um único ponto à esquerda e nada à direita; bulbos não se distinguem com segurança nos cortes.
+ds005595_149,ok,ok,ok,ok,ok,
+ds005595_172,ok,sub,ok,ok,parcial,Contorno esquerdo fragmentado em pontos.
+ds007182_045,ok,ok,sub,ok,parcial,Contorno direito reduzido a pontos em quase todos os cortes.
+ds008826_DrySolo,ok,sub,sub,ok,parcial,Contornos fragmentados em pontos dos dois lados; sobretudo o esquerdo.
+ds008826_ModCurd,ok,duvida,ok,ok,parcial,À esquerda só dois pontos; anatomia assimétrica junto ao seio e bulbo esquerdo não se distingue bem.
