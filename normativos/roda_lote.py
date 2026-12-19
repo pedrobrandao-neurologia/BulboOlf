@@ -4,10 +4,11 @@ BulboOlf (roda_sujeito.mjs), gera a figura de controle de qualidade e apaga a im
 
 Uso:
   python3 roda_lote.py <manifesto.csv> <pasta_saida> --modelos <pasta dos modelos otimizados>
-                       [--paralelo 1] [--threads 4] [--fatia i/n] [--limite N] [--todos]
+                       [--paralelo 1] [--threads 4] [--fatia i/n] [--subfatia j/m] [--limite N] [--todos]
                        [--pose cabeca.csv --so-fora | --so-dentro]
 --so-fora processa só os exames cuja pose (inclinação da cabeça) está fora da faixa de POSE_PARAMS, isto é, os que a
 correção de inclinação do pipeline altera; --so-dentro, só os demais. O filtro vem depois da fatia.
+--subfatia j/m divide a fatia em m partes e processa a parte j (para repartir uma fatia entre máquinas).
 Por padrão só processa linhas com ok_protocolo=1; com --todos, processa todas as linhas.
 Saída: <pasta_saida>/json/<id>.json, labels/<id>_labels.nii.gz, qc/<id>.jpg, erros/<id>.txt
 """
@@ -93,6 +94,7 @@ def main():
     ap.add_argument('--paralelo', type=int, default=1)
     ap.add_argument('--threads', type=int, default=4)
     ap.add_argument('--fatia', default='0/1')
+    ap.add_argument('--subfatia', default='0/1', help='parte j de m da fatia (j/m)')
     ap.add_argument('--limite', type=int, default=0)
     ap.add_argument('--todos', action='store_true')
     ap.add_argument('--guarda-recorte', dest='guarda_recorte', action='store_true', help='mantém os recortes 96³ crus (0,9 MB por sujeito)')
@@ -107,6 +109,8 @@ def main():
         rows = [r for r in rows if str(r.get('ok_protocolo', '1')) == '1']
     i, n = (int(x) for x in a.fatia.split('/'))
     rows = [r for k, r in enumerate(rows) if k % n == i]
+    j, m = (int(x) for x in a.subfatia.split('/'))
+    rows = [r for k, r in enumerate(rows) if k % m == j]
     if a.so_fora or a.so_dentro:  # filtro aplicado depois da fatia, para que as fatias sejam as mesmas da primeira passada
         lo, hi = faixa_pose()
         pose = {r['id']: r.get('arfagem_cavidade_graus', '') for r in csv.DictReader(open(a.pose, newline=''))}

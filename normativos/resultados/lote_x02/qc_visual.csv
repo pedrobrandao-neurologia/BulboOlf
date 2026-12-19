@@ -1,0 +1,29 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_03,ok,ok,ok,ok,ok,
+ds000224_MSC03_struct01-run02,ok,ok,ok,ok,ok,
+ds001740_25,ok,ok,ok,ok,ok,
+ds001771_20,ok,ok,ok,ok,ok,
+ds002382_16,ok,ok,duvida,ok,parcial,contorno D em pontos isolados em vários cortes coronais
+ds003465_f8298ds,ok,ok,ok,ok,ok,
+ds003653_719349,ok,ok,ok,ok,ok,
+ds003653_719350,ok,ok,ok,ok,ok,
+ds003701_117,ok,duvida,ok,ok,parcial,contorno E fragmentado nos cortes anteriores; bloco zerado a cerca de 6 mm abaixo dos bulbos
+ds003701_132,ok,ok,duvida,ok,parcial,contorno D pequeno e fragmentado
+ds003701_141,ok,ok,duvida,ok,parcial,contorno D reduzido a pontos isolados; sulcos estreitos
+ds003717_07,ok,duvida,ausente,ok,parcial,D sem contorno e E com pontos isolados; bulbos não distinguíveis com clareza na imagem
+ds003717_16,ok,ok,ok,ok,ok,
+ds003717_36,ok,duvida,ausente,desfigurada,falha,região zerada encosta no assoalho da fossa olfatória na altura dos bulbos; D sem contorno e E em pontos
+ds003717_38,ok,ok,ok,ok,ok,
+ds003814_ident02,ok,ok,ok,ok,ok,
+ds003814_ident03_run03,ok,ok,duvida,ok,parcial,contorno D fragmentado e em pontos nos cortes anteriores
+ds003814_ident09,ok,duvida,duvida,ruido,parcial,imagem ruidosa e borrada; só pontos isolados nos dois lados
+ds004078_03,ok,ok,ok,ok,ok,
+ds004285_37,ok,ok,ok,ok,ok,
+ds004285_49,ok,ok,duvida,ok,parcial,contorno D pequeno e em pontos isolados
+ds004466_CISC30922,ok,duvida,ok,ok,parcial,contorno E pequeno e fragmentado
+ds005595_024,ok,ok,duvida,ok,parcial,contorno D em cadeia de pontos no sagital
+ds005595_065,ok,duvida,duvida,ok,parcial,contornos finos e fragmentados nos dois lados
+ds005595_082,ok,ok,ok,ok,ok,
+ds007182_035,ok,ok,ok,ok,ok,
+ds008826_FivePly,ok,duvida,duvida,desfigurada,falha,bloco zerado logo abaixo da fossa olfatória (cerca de 4 mm) na altura dos bulbos; só pontos isolados
+ds008826_HepViol,ok,duvida,duvida,ok,parcial,contornos finos e em pontos nos cortes coronais
