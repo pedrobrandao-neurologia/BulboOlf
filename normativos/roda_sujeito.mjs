@@ -40,8 +40,10 @@ async function runner(name, input, n) {
 // --pose-alvo G: experimento de calibração — leva a cabeça à pose G (graus), seja qual for a pose de origem
 const alvoExp = opt('--pose-alvo', null);
 const ordemExp = opt('--pose-ordem', null); // 1 = trilinear, 3 = cúbica (só na reamostragem da correção de inclinação)
-const poseExp = alvoExp === null && ordemExp === null ? undefined
-  : { ...(alvoExp === null ? {} : { alvoGraus: Number(alvoExp), minGraus: Number(alvoExp), maxGraus: Number(alvoExp) }), ...(ordemExp === null ? {} : { ordem: Number(ordemExp) }) };
+const gradeExp = opt('--pose-grade', null); // LAS ou RAS: orientação da grade depois da correção de inclinação
+const poseExp = alvoExp === null && ordemExp === null && gradeExp === null ? undefined
+  : { ...(alvoExp === null ? {} : { alvoGraus: Number(alvoExp), minGraus: Number(alvoExp), maxGraus: Number(alvoExp) }), ...(ordemExp === null ? {} : { ordem: Number(ordemExp) }),
+    ...(gradeExp === null ? {} : { grade: gradeExp }) };
 const t0 = Date.now();
 const raw = fs.readFileSync(img);
 const buf = await gunzipIfNeeded(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
@@ -117,7 +119,7 @@ const out = {
   recorte_fora_fov_nvox: res.outsideVoxels, recorte_frac_zero: +(zeroCrop / crop.length).toFixed(5),
   bulbo_viz_frac_zero: zeroNear === null ? null : +zeroNear.toFixed(5), bulbo_dist_bloco_zero_mm: distZero === null ? null : +distZero.toFixed(2), bulbo_toca_borda: toca,
   loc_dist_bloco_zero_mm: locDistZero, loc_zero_abaixo_frac: locZeroAbaixo,
-  pose_arfagem_graus: res.pose.arfagem_graus, pose_giro_graus: res.pose.giro_graus, pose_corrigida: res.pose.corrigida, pose_versao: res.pose.versao,
+  pose_arfagem_graus: res.pose.arfagem_graus, pose_giro_graus: res.pose.giro_graus, pose_corrigida: res.pose.corrigida, pose_motivo: res.pose.motivo || '', pose_alvo_graus: res.pose.alvo_graus, pose_versao: res.pose.versao,
   cabeca, tempos, segundos: +((Date.now() - t0) / 1000).toFixed(1),
 };
 fs.writeFileSync(outJson, JSON.stringify(out, null, 1));
