@@ -229,7 +229,8 @@ function norma(s) {
   const a = s.auto, R = a?.stats.rows;
   if (!R) return null;
   return comparaComNormas(state.normas, { idade: s.age, sexo: s.sex, vic_ml: vicValido(a),
-    volumes: { total: R.Total_OB.Volume_mm3, esquerdo: R.Left_OB.Volume_mm3, direito: R.Right_OB.Volume_mm3 } });
+    volumes: { total: R.Total_OB.Volume_mm3, esquerdo: R.Left_OB.Volume_mm3, direito: R.Right_OB.Volume_mm3 },
+    qualidade: { n_modelos: a.nModels, pose_corrigida: !!a.pose?.corrigida, pose_versao: a.pose?.versao, cv_total: R.Total_OB.CV } });
 }
 function normaHtml(s) {
   const a = s.auto, c = a.cabeca, N = state.normas;
@@ -245,7 +246,7 @@ function normaHtml(s) {
   }
   if (!N) return h + '<p class="muted">Arquivo de dados normativos não carregado.</p>';
   const r = norma(s);
-  if (!r.ok) return h + `<p class="muted">${esc(r.motivo)}</p>`;
+  if (!r.ok) return h + (r.nao_comparavel ? `<div class="flag bad">${esc(r.motivo)}</div>` : `<p class="muted">${esc(r.motivo)}</p>`);
   const linha = (rot, m) => (m ? `<tr><td>${rot}</td><td>${fmt(m.esperado)}</td><td>${fmt(m.p5)}</td><td>${fmt(m.z, 2)}</td><td>${textoPercentil(m.percentil)}</td></tr>` : '');
   h += `<table class="res-table"><thead><tr><th></th><th>Esperado</th><th>P5</th><th>z</th><th>Percentil</th></tr></thead><tbody>
     ${linha('<span class="dot l"></span>Esquerdo', r.medidas.esquerdo)}${linha('<span class="dot r"></span>Direito', r.medidas.direito)}${linha('<b>Total</b>', r.medidas.total)}
@@ -253,7 +254,6 @@ function normaHtml(s) {
   <p class="muted" style="font-size:11.5px;margin:0 0 6px">Esperado e percentil 5 (P5) em mm³, para ${esc(s.sex === 'F' ? 'mulher' : 'homem')} de ${esc(s.age)} anos${r.modelo === 'com_vic' ? ` com volume intracraniano de ${fmt(a.cabeca.vic_ml, 0)} mL` : ' (sem ajuste pelo tamanho da cabeça)'}.
     Amostra normativa: ${N.amostra.n} adultos saudáveis de ${N.validade.idade[0]} a ${N.validade.idade[1]} anos, exames públicos de T2 3D de 0,7–0,8 mm medidos por este mesmo método. Uso em pesquisa: não é critério diagnóstico.</p>`;
   r.avisos.forEach((w) => { h += `<div class="flag">${esc(w)}</div>`; });
-  if (a.nModels !== 12) h += '<div class="flag">As normas foram geradas com o ensemble de 12 modelos; com menos modelos a comparação é aproximada.</div>';
   if (r.medidas.total && r.medidas.total.z < -1.645) h += '<div class="flag">Volume total abaixo do percentil 5 para idade, sexo' + (r.modelo === 'com_vic' ? ' e tamanho da cabeça' : '') + '. Confira a segmentação antes de interpretar.</div>';
   return h;
 }

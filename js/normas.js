@@ -33,7 +33,29 @@ export function esperado(co, centro, idade, sexo, vic) {
 }
 
 /**
- * normas: objeto do JSON. entrada: { idade, sexo ('F'|'M'), vic_ml (ou null), volumes: { total, esquerdo, direito } em mm³ }.
+ * As normas valem para medidas feitas como as da amostra normativa (normas.criterio): 12 modelos, correção da
+ * inclinação da cabeça na mesma versão e concordância entre os modelos (CV do volume total) até cv_max.
+ * q: { n_modelos, pose_corrigida, pose_versao, cv_total }. Devolve '' se a medida é comparável, ou o motivo.
+ */
+export function medidaNaoComparavel(normas, q) {
+  const c = normas?.criterio;
+  if (!c || !q) return '';
+  if (Number.isFinite(c.modelos) && Number.isFinite(q.n_modelos) && q.n_modelos !== c.modelos) {
+    return `As normas foram feitas com o ensemble de ${c.modelos} modelos; este exame foi processado com ${q.n_modelos}.`;
+  }
+  if (Number.isFinite(c.pose_versao)) {
+    if (!q.pose_corrigida) return 'As normas valem para exames processados com a correção da inclinação da cabeça; este exame foi segmentado sem ela.';
+    if (q.pose_versao !== c.pose_versao) return 'Este exame foi processado com outra versão da correção de inclinação; reprocesse-o para comparar com as normas.';
+  }
+  if (Number.isFinite(c.cv_max) && Number.isFinite(q.cv_total) && q.cv_total > c.cv_max) {
+    return `Os modelos do ensemble discordam demais neste exame (CV ${q.cv_total.toFixed(2).replace('.', ',')}; limite ${String(c.cv_max).replace('.', ',')}): a medida não é confiável e não é comparada com as normas. Revise a segmentação.`;
+  }
+  return '';
+}
+
+/**
+ * normas: objeto do JSON. entrada: { idade, sexo ('F'|'M'), vic_ml (ou null), volumes: { total, esquerdo, direito } em mm³,
+ *   qualidade: { n_modelos, pose_corrigida, pose_versao, cv_total } (opcional; ver medidaNaoComparavel) }.
  * Devolve { ok:false, motivo } ou
  * { ok:true, modelo:'com_vic'|'sem_vic', medidas:{ total|esquerdo|direito: { medido, esperado, dp, z, percentil, p5, ajustado_vic } }, avisos:[...] }.
  * ajustado_vic = volume levado ao tamanho de cabeça médio da amostra (para comparar grupos); null sem VIC.
@@ -44,6 +66,8 @@ export function comparaComNormas(normas, entrada) {
   if (entrada.idade === '' || entrada.idade == null || !Number.isFinite(idade) || idade <= 0 || (sexo !== 'F' && sexo !== 'M')) {
     return { ok: false, motivo: 'Preencha idade e sexo para comparar com os dados normativos.' };
   }
+  const nc = medidaNaoComparavel(normas, entrada.qualidade);
+  if (nc) return { ok: false, motivo: nc, nao_comparavel: true };
   const vic = Number(entrada.vic_ml);
   const usaVic = entrada.vic_ml != null && entrada.vic_ml !== '' && Number.isFinite(vic) && vic > 0;
   const chave = usaVic ? 'com_vic' : 'sem_vic';

@@ -11,6 +11,7 @@
 # Termos extras (idade², idade×sexo) só entram se melhorarem o BIC do modelo linear.
 
 suppressPackageStartupMessages({ library(lme4); library(mgcv); library(quantreg); library(ggplot2); library(jsonlite) })
+invisible(suppressWarnings(Sys.setlocale("LC_CTYPE", "C.UTF-8"))); options(width = 220)
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) < 2) stop("uso: Rscript normas_bulbo.R <bulbo_normativo.csv> <pasta_saida> [reteste.csv] [vic_validacao.csv]")
 arq <- args[1]; saida <- args[2]
@@ -19,6 +20,7 @@ rel <- file(file.path(saida, "relatorio.txt"), open = "wt")
 diz <- function(...) { txt <- paste0(...); cat(txt, "\n", sep = ""); cat(txt, "\n", sep = "", file = rel) }
 mostra <- function(x) { out <- capture.output(print(x)); cat(out, sep = "\n"); cat(out, sep = "\n", file = rel) }
 
+crit <- tryCatch(fromJSON(file.path(dirname(arq), "criterios.json")), error = function(e) list())
 d0 <- read.csv(arq, stringsAsFactors = FALSE)
 d0$idade <- as.numeric(d0$idade); d0$vic_ml <- suppressWarnings(as.numeric(d0$vic_ml))
 d <- subset(d0, incluir == 1 & sexo %in% c("F", "M") & !is.na(idade))
@@ -117,12 +119,31 @@ if (!is.null(lodo)) { diz("Validação deixando um conjunto de fora (z dos exame
 # regressão quantílica como conferência não paramétrica do percentil 5
 rq5 <- tryCatch(rq(total ~ idc + sexo + vicc, tau = c(.05, .5, .95), data = dv), error = function(e) NULL)
 if (!is.null(rq5)) { diz("Regressão quantílica (5, 50 e 95):"); mostra(round(coef(rq5), 3)) }
-# sensibilidade: só exames com leitura visual "ok" e só com CV do ensemble até 0,2
-sens <- function(rot, sub) if (nrow(sub) > 40 && length(unique(sub$conjunto)) > 2) { a <- ajusta("total", sub, TRUE, forma1)
-  diz(sprintf("Sensibilidade (%s, n = %d): intercepto %.2f; idade %.4f; sexo M %.2f; VIC/100 mL %.3f; DP total %.2f", rot, nrow(sub), a$coef$b0, a$coef$idade, a$coef$sexoM, a$coef$vic_por_100mL, a$dp_total)) }
+# sensibilidade: o que muda nos coeficientes quando se troca a amostra
+sens_tab <- NULL
+sens <- function(rot, sub) if (nrow(sub) > 40 && length(unique(sub$conjunto)) > 2) { a <- tryCatch(ajusta("total", sub, TRUE, forma1), error = function(e) NULL)
+  if (is.null(a)) return(invisible(NULL))
+  sens_tab <<- rbind(sens_tab, data.frame(amostra = rot, n = nrow(sub), media_bruta = round(mean(sub$total), 2), b0 = round(a$coef$b0, 2), idade = round(a$coef$idade, 4), sexoM = round(a$coef$sexoM, 2),
+    vic_por_100mL = round(a$coef$vic_por_100mL, 3), dp_residual = round(a$dp_residual, 2), dp_entre_conjuntos = round(a$dp_conjunto, 2), dp_total = round(a$dp_total, 2))) }
+sens("amostra das normas", dv)
 if ("qc_nota" %in% names(dv) && any(dv$qc_nota == "ok")) sens("leitura visual ok", subset(dv, qc_nota == "ok"))
-sens("CV do ensemble <= 0,2", subset(dv, OB_total_cv <= 0.2))
+for (lim in c(0.20, 0.15, 0.10)) sens(sprintf("CV do ensemble <= %.2f", lim), subset(dv, OB_total_cv <= lim))
 sens("sem o conjunto maior", subset(dv, conjunto != names(which.max(table(dv$conjunto)))))
+sens("sem ds005595 (HCP-Aging)", subset(dv, conjunto != "ds005595"))
+sens("sem ds002382, ds003717 e ds004285 (desfiguração baixa)", subset(dv, !conjunto %in% c("ds002382", "ds003717", "ds004285")))
+sens("idade até 60 anos", subset(dv, idade <= 60))
+sens("idade acima de 60 anos", subset(dv, idade > 60))
+# sem o critério de concordância entre os modelos: os exames excluídos só por CV alto voltam
+dcv <- subset(d0, (incluir == 1 | motivo_exclusao == "medida_instavel") & sexo %in% c("F", "M") & !is.na(idade) & !is.na(vic_ml))
+if (nrow(dcv) > nrow(dv)) { dcv$sexo <- factor(dcv$sexo, levels = c("F", "M")); dcv$conjunto <- factor(dcv$conjunto); dcv$total <- dcv$OB_total_vol_mm3
+  dcv$idc <- dcv$idade - c_idade; dcv$vicc <- (dcv$vic_ml - c_vic) / 100; sens("sem o limite de CV (inclui medidas instáveis)", dcv) }
+if (!is.null(sens_tab)) { diz("\nSensibilidade do modelo do volume total com VIC à escolha da amostra:"); mostra(sens_tab); write.csv(sens_tab, file.path(saida, "sensibilidade.csv"), row.names = FALSE) }
+# comparação externa: coorte de Rhineland, mesmo método no código original (Estrada 2021; Zeng 2026)
+ref_m <- 52.3; ref_dp <- 15.0
+diz(sprintf("\nReferência externa (Rhineland Study, n = 5605, código original): %.1f ± %.1f mm³. Esta amostra: %.1f ± %.1f mm³ (idade média %.1f).", ref_m, ref_dp, mean(d$total), sd(d$total), mean(d$idade)))
+tabc <- do.call(rbind, lapply(split(dv, droplevels(dv$conjunto)), function(x) data.frame(conjunto = x$conjunto[1], n = nrow(x), idade_media = round(mean(x$idade), 1),
+  total_media = round(mean(x$total), 1), total_dp = round(sd(x$total), 1), z_media = round(mean(x$z), 2), z_dp = round(sd(x$z), 2), cv_mediano = round(median(x$OB_total_cv), 3))))
+diz("Por conjunto (z pelo modelo com VIC):"); mostra(tabc); write.csv(tabc, file.path(saida, "tabela_conjuntos_z.csv"), row.names = FALSE)
 
 # ---------------- tabela de percentis ----------------
 vic_sexo <- tapply(dv$vic_ml, dv$sexo, mean)
@@ -135,23 +156,43 @@ diz("\n== Percentis do volume total (mm³) por idade e sexo, no VIC médio de ca
 write.csv(grade, file.path(saida, "percentis_total_idade_sexo.csv"), row.names = FALSE)
 
 # ---------------- repetibilidade (teste-reteste) ----------------
+# mesmo_estudo: a mesma pessoa repetida dentro de um conjunto (dias a semanas); entre_estudos: a mesma pessoa em
+# conjuntos diferentes (meses a anos, protocolos às vezes diferentes). Calculada com e sem o limite de CV.
 rep_out <- NULL
+icc1 <- function(x, v) {
+  x <- x[!is.na(x[[v]]), ]; x <- x[x$pessoa %in% names(which(table(x$pessoa) > 1)), ]
+  if (length(unique(x$pessoa)) < 4) return(NULL)
+  m <- lmer(as.formula(paste(v, "~ 1 + (1 | pessoa)")), x); vc <- as.data.frame(VarCorr(m)); sb <- vc$vcov[1]; swv <- vc$vcov[2]
+  c(icc = sb / (sb + swv), epm = sqrt(swv), dmd95 = 1.96 * sqrt(2) * sqrt(swv), cv_pct = 100 * sqrt(swv) / mean(x[[v]]), pessoas = length(unique(x$pessoa)), exames = nrow(x))
+}
 if (length(args) >= 3 && file.exists(args[3])) {
-  r <- subset(read.csv(args[3], stringsAsFactors = FALSE), incluir == 1)
-  r$vic_ml <- suppressWarnings(as.numeric(r$vic_ml))
-  r <- r[r$pessoa %in% names(which(table(r$pessoa) > 1)), ]
-  if (nrow(r) > 5) {
-    diz("\n== Repetibilidade (pessoas com mais de um exame de T2) ==")
-    rep_out <- list()
-    vars <- c(total = "OB_total_vol_mm3", esquerdo = "OB_E_vol_mm3", direito = "OB_D_vol_mm3", vic_ml = "vic_ml")
+  r0 <- read.csv(args[3], stringsAsFactors = FALSE)
+  r0$vic_ml <- suppressWarnings(as.numeric(r0$vic_ml)); if (!"tipo_reteste" %in% names(r0)) r0$tipo_reteste <- "mesmo_estudo"
+  r0$motivo_exclusao[is.na(r0$motivo_exclusao)] <- ""
+  ok_m <- c("", "pessoa_repetida")
+  rep_tab <- NULL; rep_out <- list()
+  vars <- c(total = "OB_total_vol_mm3", esquerdo = "OB_E_vol_mm3", direito = "OB_D_vol_mm3", vic_ml = "vic_ml")
+  for (tp in unique(r0$tipo_reteste)) for (cr in c("com_limite_cv", "sem_limite_cv")) {
+    r <- subset(r0, tipo_reteste == tp & motivo_exclusao %in% (if (cr == "com_limite_cv") ok_m else c(ok_m, "medida_instavel")))
     for (nmv in names(vars)) {
-      v <- vars[[nmv]]; x <- r[!is.na(r[[v]]), ]; x <- x[x$pessoa %in% names(which(table(x$pessoa) > 1)), ]
-      m <- lmer(as.formula(paste(v, "~ 1 + (1 | pessoa)")), x); vc <- as.data.frame(VarCorr(m)); sb <- vc$vcov[1]; swv <- vc$vcov[2]
-      o <- c(icc = sb / (sb + swv), epm = sqrt(swv), dmd95 = 1.96 * sqrt(2) * sqrt(swv), cv_pct = 100 * sqrt(swv) / mean(x[[v]]), pessoas = length(unique(x$pessoa)), exames = nrow(x))
-      rep_out[[nmv]] <- as.list(round(o, 3))
-      diz(sprintf("%-18s ICC %.3f; erro-padrão da medida %.2f; diferença mínima detectável (95%%) %.2f; CV intraindivíduo %.1f%%; %d pessoas, %d exames", v, o["icc"], o["epm"], o["dmd95"], o["cv_pct"], o["pessoas"], o["exames"]))
+      if (nmv == "vic_ml" && cr == "sem_limite_cv") next
+      o <- tryCatch(icc1(r, vars[[nmv]]), error = function(e) NULL); if (is.null(o)) next
+      rep_tab <- rbind(rep_tab, data.frame(tipo = tp, criterio = cr, medida = nmv, t(round(o, 3))))
+      if (cr == "com_limite_cv") rep_out[[tp]][[nmv]] <- as.list(round(o, 3))
     }
-    write.csv(r[, intersect(c("pessoa", "id", "OB_E_vol_mm3", "OB_D_vol_mm3", "OB_total_vol_mm3", "OB_total_cv", "vic_ml", "qc_nota"), names(r))], file.path(saida, "reteste_exames.csv"), row.names = FALSE)
+  }
+  if (!is.null(rep_tab)) {
+    diz("\n== Repetibilidade (pessoas com mais de um exame de T2) ==")
+    diz("icc = correlação intraclasse; epm = erro-padrão da medida; dmd95 = diferença mínima detectável (95%); cv_pct = CV intraindivíduo")
+    mostra(rep_tab); write.csv(rep_tab, file.path(saida, "repetibilidade.csv"), row.names = FALSE)
+  }
+  write.csv(r0[, intersect(c("pessoa", "tipo_reteste", "id", "OB_E_vol_mm3", "OB_D_vol_mm3", "OB_total_vol_mm3", "OB_total_cv", "vic_ml", "qc_nota", "motivo_exclusao", "pose_arfagem_graus", "vol_total_sem_correcao_mm3"), names(r0))], file.path(saida, "reteste_exames.csv"), row.names = FALSE)
+  # o que a correção de inclinação fez com a repetibilidade: os mesmos exames antes (primeira passada) e depois
+  if ("vol_total_sem_correcao_mm3" %in% names(r0)) {
+    rr <- subset(r0, tipo_reteste == "mesmo_estudo" & !is.na(vol_total_sem_correcao_mm3) & !is.na(OB_total_vol_mm3))
+    a1 <- tryCatch(icc1(rr, "vol_total_sem_correcao_mm3"), error = function(e) NULL); a2 <- tryCatch(icc1(rr, "OB_total_vol_mm3"), error = function(e) NULL)
+    if (!is.null(a1) && !is.null(a2)) diz(sprintf("Mesmos exames (mesmo_estudo, sem nenhuma exclusão, %d pessoas, %d exames): ICC %.3f sem a correção de inclinação, %.3f com ela; erro-padrão da medida %.2f e %.2f mm³",
+      a2["pessoas"], a2["exames"], a1["icc"], a2["icc"], a1["epm"], a2["epm"]))
   }
 }
 
@@ -197,7 +238,9 @@ png(file.path(saida, "fig_z_qq.png"), width = 760, height = 720, res = 150); qqn
 # ---------------- exportação para o app ----------------
 arr <- function(m) { co <- lapply(m$coef, function(x) signif(x, 6)); c(co, list(dp = signif(m$dp_total, 5), dp_residual = signif(m$dp_residual, 5), dp_entre_conjuntos = signif(m$dp_conjunto, 5), n = m$n, forma = m$forma)) }
 normas <- list(
-  formato = 1, gerado_em = as.character(Sys.Date()),
+  formato = 2, gerado_em = as.character(Sys.Date()),
+  criterio = list(cv_max = if (is.null(crit$cv_max)) NA else crit$cv_max, pose_versao = if (is.null(crit$pose_versao)) NA else crit$pose_versao, modelos = 12,
+    texto = "O exame só é comparado com as normas se foi processado com a correção de inclinação (mesma versão), com 12 modelos, e se o CV do volume total entre os modelos não passa de cv_max."),
   descricao = "Dados normativos do volume do bulbo olfatório medido pelo BulboOlf (12 modelos, grade de 0,8 mm) em adultos saudáveis de conjuntos públicos de T2 3D de 0,7–0,8 mm.",
   formula = "esperado = b0 + idade*(a - c_idade) + idade2*(a - c_idade)^2 + [sexo M]*(sexoM + idade_sexoM*(a - c_idade)) + vic_por_100mL*(VIC - c_vic)/100; z = (medido - esperado)/dp",
   centro = list(idade = c_idade, vic_ml = c_vic),
@@ -206,7 +249,8 @@ normas <- list(
   validade = list(idade = c(floor(min(d$idade)), floor(max(d$idade))), vic_ml = unname(round(quantile(dv$vic_ml, c(.005, .995))))),
   medidas = lapply(modelos, function(m) list(com_vic = arr(m$com_vic), sem_vic = arr(m$sem_vic))),
   repetibilidade = rep_out, validacao_vic = vic_out,
-  aviso = "Uso em pesquisa. Vale para T2 3D isotrópico de 0,7–0,8 mm processado pelo BulboOlf com 12 modelos; não vale para outros métodos de medida nem para imagens desfiguradas na fossa olfatória.")
+  referencia_externa = list(fonte = "Rhineland Study (Estrada 2021; Zeng 2026), código original", n = 5605, media = ref_m, dp = ref_dp),
+  aviso = "Uso em pesquisa. Vale para T2 3D isotrópico de 0,7–0,8 mm processado pelo BulboOlf com 12 modelos e com a correção de inclinação da cabeça; não vale para outros métodos de medida, para o código original sem a correção, nem para imagens desfiguradas na fossa olfatória.")
 writeLines(toJSON(normas, auto_unbox = TRUE, pretty = TRUE, digits = NA, null = "null"), file.path(saida, "normas_bulbo.json"))
 write.csv(dv[, c("id", "conjunto", "idade", "sexo", "vic_ml", "esq", "dir", "total", "esperado", "z")], file.path(saida, "z_amostra.csv"), row.names = FALSE)
 diz("\nArquivos gravados em ", saida)

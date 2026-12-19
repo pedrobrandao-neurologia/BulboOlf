@@ -21,16 +21,24 @@ Saída em <pasta_saida>:
   reteste.csv          todos os exames das pessoas com mais de um T2 (inclui o exame principal de cada uma)
   exclusoes.csv        contagem por motivo
 
-Regras de exclusão, fixadas antes de olhar os volumes (a primeira que se aplicar dá o motivo):
-  1. sem_bulbo_rotulado     volume total igual a zero (o pipeline não rotulou nada)
-  2. rotulo_na_borda        a segmentação encosta na borda do recorte de 96³
-  3. desfiguracao_no_bulbo  há bloco zerado (desfiguração) a menos de 2,4 mm (3 voxels) do bulbo rotulado
-  4. qc_visual_falha        a leitura visual deu nota "falha" (local errado, lado sem rótulo com bulbo visível,
-                            desfiguração ou movimento na região dos bulbos)
+Regras de exclusão (a primeira que se aplicar dá o motivo). As de 1 a 4 foram fixadas antes de olhar os volumes; as
+de 5 a 7 vieram do que a primeira passada mostrou (normativos/README.md) e dependem só da imagem e da concordância
+entre os modelos, nunca do volume medido:
+  1. sem_bulbo_rotulado        volume total igual a zero (o pipeline não rotulou nada)
+  2. rotulo_na_borda           a segmentação encosta na borda do recorte de 96³
+  3. desfiguracao_no_bulbo     há bloco zerado (desfiguração) a menos de 2,4 mm (3 voxels) do bulbo rotulado
+  4. qc_visual_falha           a leitura visual deu nota "falha" (local errado, lado sem rótulo com bulbo visível,
+                               desfiguração ou movimento na região dos bulbos)
+  5. inclinacao_nao_corrigida  a pose da cabeça não pôde ser medida com segurança e o exame não foi levado à pose de
+                               referência (só nos lotes da passada final)
+  6. desfiguracao_sob_a_fossa  a desfiguração apagou a imagem logo abaixo da região dos bulbos (ZERO_ABAIXO_MAX)
+  7. medida_instavel           os 12 modelos discordam: CV do volume total acima de CV_MAX. O app aplica o mesmo
+                               limite antes de comparar um exame com as normas (o limite vai no arquivo de normas)
 Antes delas: erro_localizacao (a rede de localização não achou a região dos bulbos, em geral por desfiguração),
 erro_pipeline (outro erro), nao_processado e as exclusões de correcoes.csv. Depois delas: pessoa_repetida e sexo_conflitante.
 O tamanho da cabeça (vic_ml) fica vazio quando a medida gerou alerta; esses exames continuam valendo para o modelo
 sem tamanho da cabeça.
+criterios.json, na pasta de saída, registra os limites usados (o R copia para o arquivo de normas).
 """
 import csv
 import glob
@@ -42,6 +50,8 @@ from collections import Counter
 
 
 QUEDA_MAX = 5.0  # % — o mesmo limite de CABECA_PARAMS.quedaMaxPct em js/cabeca.js
+CV_MAX = 0.25  # CV do volume total entre os 12 modelos acima do qual a medida não entra nas normas (nem é comparada com elas no app)
+ZERO_ABAIXO_MAX = None  # fração de voxels zerados na caixa logo abaixo dos bulbos (loc_zero_abaixo_frac); None = regra desligada
 POSE = ('pose_arfagem_graus', 'pose_giro_graus', 'pose_corrigida', 'pose_motivo', 'pose_versao')
 # colunas que guardam o resultado da primeira passada (sem correção de inclinação) dos exames reprocessados
 SEM_CORRECAO = {'vol_total_sem_correcao_mm3': 'OB_total_vol_mm3', 'cv_sem_correcao': 'OB_total_cv', 'vol_sagital_sem_correcao_mm3': 'vol_sagital_mm3',
@@ -66,6 +76,14 @@ def motivo(r, qc):
         return 'desfiguracao_no_bulbo'
     if qc and qc.get('nota') == 'falha':
         return 'qc_visual_falha'
+    if r.get('lote', '').startswith('lote_x') and str(r.get('pose_corrigida', '')) in ('0', 'False', 'false'):
+        return 'inclinacao_nao_corrigida'
+    z = r.get('loc_zero_abaixo_frac', '')
+    if ZERO_ABAIXO_MAX is not None and z not in ('', None) and float(z) > ZERO_ABAIXO_MAX:
+        return 'desfiguracao_sob_a_fossa'
+    cv = r.get('OB_total_cv', '')
+    if CV_MAX is not None and cv not in ('', None) and float(cv) > CV_MAX:
+        return 'medida_instavel'
     return ''
 
 
@@ -235,6 +253,9 @@ def main():
         w.writerow(['motivo', 'n'])
         for k, v in conta.most_common():
             w.writerow([k, v])
+    with open(os.path.join(saida, 'criterios.json'), 'w') as fo:
+        json.dump({'cv_max': CV_MAX, 'zero_abaixo_max': ZERO_ABAIXO_MAX, 'dist_bloco_zero_min_mm': 2.4,
+                   'pose_versao': max((int(r['pose_versao']) for r in principal if str(r.get('pose_versao', '')).isdigit()), default=None)}, fo)
     print(f'{len(principal)} exames principais ({conta["incluido"]} incluídos), {len(reteste)} linhas de reteste')
     for k, v in conta.most_common():
         print(f'  {k}: {v}')
