@@ -1,0 +1,55 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_04,ok,sub,ok,ok,parcial,contorno E mínimo com bulbo E visível nos coronais
+ds000113_20,ok,ok,ok,ok,ok,
+ds000224_MSC05,ok,ok,ok,ok,ok,
+ds001771_19,ok,duvida,duvida,desfigurada,falha,bloco zerado logo à frente dos bulbos e contornos pontuais
+ds001771_29,ok,ok,ok,ruido,parcial,imagem ruidosa sem impedir a leitura
+ds001771_35,ok,ok,ok,ok,ok,
+ds001771_36,ok,duvida,sub,ok,parcial,contorno D pontual e E fragmentado
+ds002382_03,ok,duvida,duvida,ok,parcial,contornos fragmentados nos dois lados
+ds002382_09,ok,ok,ok,ok,ok,
+ds002382_14,ok,ok,ok,ok,ok,
+ds002382_18,ok,ok,duvida,ok,parcial,contorno D fragmentado em pontos
+ds002382_23,ok,ok,duvida,ok,parcial,contorno D muito pequeno
+ds002382_32,ok,ok,ok,ok,ok,
+ds002382_38,ok,ok,ok,ok,ok,
+ds002382_58,ok,ok,ok,ok,ok,
+ds003465_f3680fb,sem_rotulo,ausente,ausente,outro,falha,sem contorno; bulbos não identificáveis no recorte e bloco zerado abaixo
+ds003465_f6950qp,ok,ok,ok,ok,ok,
+ds003465_f7688lh,ok,ok,duvida,ok,parcial,contorno D fino e pontual; bloco zerado próximo nos cortes anteriores
+ds003465_f8979ai,ok,ok,duvida,ok,parcial,contorno D pontual nos coronais
+ds003653_719318,ok,ok,ok,ok,ok,
+ds003653_719330,ok,ok,ok,ok,ok,
+ds003653_719345,ok,ok,ok,ok,ok,
+ds003701_031,ok,ok,duvida,ok,parcial,contorno D pequeno; bloco zerado próximo nos cortes anteriores
+ds003701_053,ok,duvida,ok,ok,parcial,contorno E fragmentado em pontos em um coronal
+ds003701_056,ok,ok,ok,ok,ok,
+ds003701_074,ok,ok,ok,ok,ok,
+ds003701_086,ok,ok,ok,ok,ok,
+ds003701_101,ok,ok,ok,ok,ok,
+ds003701_102,ok,ok,ok,ok,ok,
+ds003717_45,ok,ok,ok,ok,ok,
+ds003717_48,ok,duvida,duvida,ruido,parcial,imagem ruidosa e borrada; contornos pequenos
+ds003717_53,errado,ausente,duvida,ok,falha,recorte deslocado dos bulbos; só um ponto de contorno à direita
+ds003717_60,ok,duvida,ok,ok,parcial,contorno E fragmentado em pontos
+ds003814_ident02,ok,ok,ok,ok,ok,
+ds004078_03,ok,ok,ok,ok,ok,
+ds004078_07,ok,ok,ok,ok,ok,
+ds004466_CISC30616,ok,duvida,duvida,ok,parcial,contornos pequenos e E parece alto dentro do líquor
+ds005595_021,ok,duvida,ok,ok,parcial,contorno E fragmentado em pontos
+ds005595_092,ok,duvida,duvida,ok,parcial,contorno D reduzido a um ponto e E pontual
+ds005595_097,ok,duvida,duvida,ok,parcial,contornos pequenos e fragmentados
+ds005595_116,ok,ok,ok,ok,ok,
+ds005595_119,ok,ok,duvida,ok,parcial,contorno D muito pequeno
+ds005595_127,sem_rotulo,ausente,ausente,outro,falha,sem contorno; anatomia da fossa olfatória não reconhecível no recorte
+ds005595_128,ok,ok,ok,ok,ok,
+ds005595_139,ok,ok,ok,ok,ok,
+ds005595_163,ok,ok,ok,ok,ok,
+ds005595_170,ok,ok,duvida,ok,parcial,contorno D pequeno e fragmentado
+ds005595_171,ok,duvida,duvida,ok,parcial,contornos pontuais nos dois lados
+ds005595_180,ok,ok,duvida,ok,parcial,contorno D pontual
+ds005595_181,ok,duvida,ok,ok,parcial,contorno E reduzido a um ponto
+ds005595_185,ok,duvida,duvida,ok,parcial,contornos fragmentados em pontos
+ds007182_024,ok,duvida,duvida,outro,parcial,recorte descentrado e cabeça inclinada; contornos em alturas diferentes
+ds007182_026,ok,ok,ausente,ok,parcial,lado D sem contorno e bulbo D não identificável na imagem
+ds007862_pnr579,ok,ok,ok,ok,ok,

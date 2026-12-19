@@ -1,0 +1,59 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_03,ok,duvida,ok,ok,parcial,contorno esquerdo pequeno e fragmentado em tres pedacos no sagital
+ds000113_05,ok,duvida,ok,ok,parcial,contorno esquerdo em dois fragmentos separados no sagital e no axial
+ds000113_17,ok,ok,ok,ok,ok,
+ds001771_04,ok,ok,ok,ok,ok,
+ds001771_05,ok,ok,duvida,ok,parcial,contorno direito fragmentado nos cortes anteriores e no sagital
+ds001771_32,ok,ok,ok,ok,ok,
+ds001771_37,ok,ok,ok,ok,ok,
+ds002382_10,ok,ok,sub,ok,parcial,lado direito so com pontos soltos; faixa do bulbo visivel no sagital fica em boa parte fora
+ds002382_12,ok,ok,duvida,ruido,parcial,imagem ruidosa; contorno direito minimo e fragmentado
+ds002382_13,ok,duvida,duvida,ruido,parcial,imagem ruidosa; os dois lados reduzidos a pontos e fragmentos
+ds002382_22,ok,duvida,ok,ruido,parcial,imagem ruidosa; contorno esquerdo fragmentado no sagital
+ds002382_24,ok,duvida,duvida,ruido,parcial,imagem ruidosa; esquerdo com um unico ponto e direito em fragmentos; bulbos nao delimitaveis com seguranca
+ds003404_C36,ok,duvida,ausente,outro,parcial,imagem borrada (baixa nitidez); sem contorno a direita e so um ponto a esquerda; bulbo direito nao identificavel com seguranca
+ds003465_f5004cr,ok,ok,ok,ok,ok,
+ds003653_719341,ok,ok,ok,ok,ok,
+ds003653_719356,ok,ok,duvida,ok,parcial,contorno direito fragmentado em tres pedacos no sagital
+ds003653_719360,ok,duvida,duvida,ruido,parcial,imagem ruidosa; esquerdo so dois pontos e direito um filete fino
+ds003653_720319,ok,ok,ok,ok,ok,
+ds003701_017,ok,ok,ok,ok,ok,
+ds003701_076,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado em pontos no coronal e no sagital
+ds003701_087,ok,duvida,duvida,ok,parcial,esquerdo largo no axial (possivel excesso) e direito em fragmentos; imagem pouco nitida
+ds003701_098,ok,ausente,duvida,outro,falha,cabeca inclinada e desfiguracao a menos de 5 mm; rotulo direito aparece dos dois lados da linha media e nao ha rotulo esquerdo
+ds003701_103,ok,ok,ok,ok,ok,
+ds003701_109,ok,duvida,duvida,ruido,parcial,imagem ruidosa; contornos fragmentados no axial dos dois lados
+ds003701_112,ok,ok,duvida,ok,parcial,contorno direito fragmentado em dois pedacos
+ds003701_128,ok,duvida,ok,ok,parcial,contorno esquerdo em pontos soltos nos cortes posteriores
+ds003717_02,ok,ok,ok,ok,ok,
+ds003717_06,ok,duvida,duvida,outro,parcial,imagem borrada; esquerdo quase sem contorno e direito em pontos que cruzam a linha media
+ds003717_20,ok,ok,ok,ok,ok,
+ds003717_36,ok,duvida,ausente,desfigurada,falha,regiao zerada encosta na fossa olfatoria; sem contorno a direita e so pontos a esquerda
+ds003717_42,ok,ok,duvida,ok,parcial,contorno direito comeca mais a frente que o esquerdo e fica fragmentado no sagital
+ds003717_44,ok,ok,sub,ok,parcial,lado direito so com um ponto; faixa do bulbo direito visivel no axial fica fora do contorno
+ds003717_46,ok,ok,sub,ok,parcial,lado direito so com pontos soltos ao longo de uma faixa visivel no axial
+ds003717_50,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado no coronal e no sagital
+ds003717_57,ok,ok,duvida,ok,parcial,contorno direito termina varios cortes antes do esquerdo
+ds004078_02,ok,ok,ok,ok,ok,
+ds004078_08,ok,ok,duvida,ok,parcial,contorno direito muito largo no axial e bifurcado; possivel excesso
+ds004078_09,ok,ok,ok,ok,ok,
+ds004078_11,ok,ok,ok,ok,ok,
+ds004466_CISC31013,ok,ok,ok,ok,ok,
+ds005595_002,ok,sub,sub,ok,parcial,faixas dos bulbos visiveis no axial; esquerdo so com um ponto e direito com contorno curto
+ds005595_006,ok,duvida,ok,ok,parcial,contorno esquerdo em dois fragmentos
+ds005595_047,ok,duvida,ok,ok,parcial,contorno esquerdo em pontos soltos
+ds005595_058,ok,ok,duvida,ok,parcial,contorno direito em pontos soltos
+ds005595_059,ok,duvida,duvida,ok,parcial,quase sem rotulo: um ponto de cada lado e em cortes distantes; bulbos nao identificaveis com seguranca
+ds005595_062,ok,duvida,duvida,ok,parcial,direito so na parte posterior e esquerdo em pontos soltos
+ds005595_086,sem_rotulo,ausente,ausente,ok,falha,nenhum contorno; o recorte parece centrado na cavidade nasal e nao na fossa olfatoria
+ds005595_113,ok,sub,sub,ok,parcial,faixas dos bulbos visiveis no axial e so pontos pequenos de contorno
+ds005595_125,ok,ok,ok,ok,ok,
+ds005595_132,ok,ok,ok,ok,ok,
+ds005595_183,ok,duvida,duvida,ok,parcial,contornos curtos e finos dos dois lados; faixas no axial parecem mais longas
+ds007182_018,ok,ok,ok,ok,ok,
+ds007182_020,ok,ok,duvida,ok,parcial,contorno direito fino e curto em relacao ao esquerdo
+ds007182_036,ok,ok,ok,ok,ok,
+ds007182_046,ok,ok,ok,ok,ok,
+ds007862_pnr352,ok,duvida,ok,ok,parcial,contorno esquerdo so em pontos soltos
+ds007862_pnr668,ok,ok,ok,ok,ok,
+ds007862_pnr685,ok,ok,ok,ok,ok,
