@@ -1,0 +1,7 @@
+id,alvo,pose_nativa_graus,giro_graus,OB_total_vol_mm3,OB_E_vol_mm3,OB_D_vol_mm3,OB_total_cv,vol_axial_mm3,vol_coronal_mm3,vol_sagital_mm3,OB_total_entropia,dist_loc_seg,alerta,bulbo_toca_borda,segundos,erro
+ds003717_53,8,15.9,-7.9,1.024,0,1.024,0.8718,5.25,9.98,6.4,0.128,10.9179,OB esquerdo não encontrado,False,213.3,
+ds003717_53,14,15.9,-1.9,4.096,0,4.096,0.5398,9.98,14.08,9.34,0.0858,9.6747,OB esquerdo não encontrado,False,199.8,
+ds003717_53,20,15.9,4.1,5.632,0,5.632,0.447,16.9,12.16,10.11,0.1132,9.6747,OB esquerdo não encontrado,False,204.5,
+ds003717_53,26,15.9,10.1,6.656,0,6.656,0.5906,7.81,12.8,8.83,0.0923,8.1486,OB esquerdo não encontrado,False,214.8,
+ds003717_53,32,15.9,16.1,0.512,0,0.512,0.6647,4.48,11.9,3.58,0.1143,10.1587,OB esquerdo não encontrado,False,222.7,
+ds003717_53,38,15.9,22.1,0,0,0,1.1469,2.3,10.75,0.51,0.0954,,Nenhum OB aparente,,228,
