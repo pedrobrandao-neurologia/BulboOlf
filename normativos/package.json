@@ -1,0 +1,9 @@
+{
+  "name": "bulboolf-normativos",
+  "private": true,
+  "type": "module",
+  "description": "Execução em lote (Node) do pipeline do BulboOlf para gerar dados normativos",
+  "dependencies": {
+    "onnxruntime-node": "^1.20.0"
+  }
+}

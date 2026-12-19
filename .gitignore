@@ -1,0 +1,4 @@
+node_modules/
+normativos/.modelos_cpu/
+__pycache__/
+*.pyc
