@@ -1,0 +1,59 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_10,ok,duvida,ok,ok,parcial,contorno esquerdo mínimo e fragmentado no axial
+ds000113_18,ok,ok,ok,ok,ok,
+ds000113_19,ok,ok,ok,ok,ok,
+ds000224_MSC07,ok,ok,duvida,ruido,parcial,contorno direito fragmentado em pontos; imagem granulada
+ds000224_MSC09,ok,ok,duvida,outro,parcial,região zerada termina logo abaixo da fossa (2-3 mm) sem cortar os bulbos; contorno direito fragmentado
+ds001771_28,ok,ok,ok,ok,ok,
+ds001771_38,ok,ok,ok,ok,ok,
+ds001771_39,ok,ok,ok,ok,ok,
+ds001771_40,ok,ok,ok,ok,ok,
+ds002382_05,ok,duvida,duvida,ruido,parcial,baixo contraste; contornos pequenos e fragmentados e bulbos mal definidos
+ds002382_19,ok,duvida,duvida,ruido,parcial,imagem borrada; contornos são pontos isolados e os bulbos não se distinguem
+ds002382_42,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado
+ds002382_48,ok,ok,ok,ok,ok,
+ds002382_59,ok,ok,ok,ok,ok,
+ds003404_C34,ok,ok,duvida,ok,parcial,contorno direito fragmentado em vários pedaços
+ds003465_f1342ku,ok,ausente,duvida,desfigurada,falha,região zerada alcança a fossa; sem contorno à esquerda e só um ponto à direita
+ds003465_f8298ds,ok,ok,ok,ok,ok,
+ds003653_719331,ok,ok,ok,ok,ok,
+ds003701_021,ok,ok,ok,ok,ok,
+ds003701_041,ok,ok,sub,outro,parcial,região zerada cerca de 3 mm abaixo da fossa sem cortar os bulbos; contorno direito cobre só parte da faixa visível no axial
+ds003701_062,ok,ok,ok,ok,ok,
+ds003701_104,ok,ok,ok,ok,ok,
+ds003701_108,ok,ok,duvida,ok,parcial,contorno direito pequeno e fragmentado; no corte anterior envolve estrutura arredondada escura
+ds003701_114,ok,ok,ok,ok,ok,
+ds003701_131,ok,ok,ok,ok,ok,
+ds003701_140,ok,ok,ok,ok,ok,
+ds003717_01,ok,duvida,ok,ok,parcial,contorno esquerdo em três fragmentos separados
+ds003717_03,ok,ok,duvida,ok,parcial,contorno direito em dois pedaços com intervalo
+ds003717_05,ok,ausente,duvida,outro,falha,sem contorno à esquerda e contorno direito mínimo; cabeça oblíqua e anatomia da fossa assimétrica
+ds003717_34,ok,sub,sub,ok,parcial,contornos mínimos dos dois lados diante de faixas mais longas visíveis no axial
+ds003717_37,ok,ok,ok,ok,ok,
+ds003717_58,ok,ok,sub,ok,parcial,contorno direito em fragmentos pequenos diante de faixa longa visível no axial
+ds003814_ident06,ok,duvida,duvida,outro,parcial,região zerada cerca de 5 mm abaixo da fossa sem cortar os bulbos; contornos pequenos e fragmentados
+ds004466_CISC30353,ok,ok,ok,ok,ok,
+ds004466_CISC30922,ok,ok,ok,ok,ok,
+ds005595_003,ok,duvida,duvida,ok,parcial,contornos em pontos isolados dos dois lados
+ds005595_009,ok,ok,ok,ok,ok,
+ds005595_014,sem_rotulo,ausente,ausente,ok,falha,nenhum contorno; fossa olfatória e líquor visíveis
+ds005595_032,ok,ok,ok,ok,ok,
+ds005595_043,ok,ok,ok,ok,ok,
+ds005595_054,ok,duvida,duvida,ruido,parcial,contornos mínimos; imagem granulada e bulbos mal definidos
+ds005595_057,ok,duvida,sub,ok,parcial,contorno direito mínimo diante de estrutura simétrica à esquerda; esquerdo fragmentado
+ds005595_071,ok,duvida,ok,ok,parcial,contorno esquerdo pequeno e fragmentado
+ds005595_072,ok,duvida,ausente,ok,falha,sem contorno à direita; contorno esquerdo mínimo junto à linha média
+ds005595_073,ok,duvida,ok,ok,parcial,contorno esquerdo em fileira de pontos no sagital
+ds005595_076,ok,duvida,ok,ok,parcial,contorno esquerdo fino e fragmentado no coronal
+ds005595_081,sem_rotulo,ausente,ausente,ok,falha,nenhum contorno; fossa olfatória e líquor visíveis
+ds005595_085,ok,ok,ok,ok,ok,
+ds005595_104,ok,ok,ok,ok,ok,
+ds005595_131,ok,ok,ok,ok,ok,
+ds005595_144,ok,ok,sub,ok,parcial,contorno direito reduzido a pontos isolados
+ds005595_148,ok,ok,ok,ok,ok,
+ds005595_166,ok,duvida,duvida,ok,parcial,contornos finos e curtos dos dois lados diante de faixas mais longas no axial
+ds005595_174,ok,duvida,duvida,ok,parcial,contorno esquerdo é um ponto e o direito é mínimo; bulbos mal definidos
+ds005595_177,ok,duvida,ok,ok,parcial,contorno esquerdo é um ponto
+ds005595_192,ok,duvida,duvida,ok,parcial,contorno direito é um ponto e o esquerdo fica junto à linha média
+ds007182_019,ok,ok,ok,ok,ok,
+ds007182_048,ok,ok,ok,ok,ok,
