@@ -1,0 +1,109 @@
+{
+ "arquivo": "t2.nii.gz",
+ "dims_entrada": [
+  208,
+  300,
+  320
+ ],
+ "voxel_entrada_mm": [
+  0.8,
+  0.8,
+  0.8
+ ],
+ "reamostrado": false,
+ "dims_08": [
+  208,
+  300,
+  320
+ ],
+ "eixos_grade": "LAS",
+ "n_modelos": 12,
+ "modo": "all",
+ "OB_E_vol_mm3": 10.24,
+ "OB_D_vol_mm3": 8.704,
+ "OB_total_vol_mm3": 18.944,
+ "OB_E_nvox": 20,
+ "OB_D_nvox": 17,
+ "OB_E_int": 69.259,
+ "OB_D_int": 59.2891,
+ "OB_E_entropia": 0.0602,
+ "OB_D_entropia": 0.086,
+ "OB_total_entropia": 0.0746,
+ "OB_E_cv": 0.4827,
+ "OB_D_cv": 0.3508,
+ "OB_total_cv": 0.366,
+ "OB_total_vol_por_modelo": [
+  22.528,
+  13.312,
+  28.1599,
+  30.2079,
+  16.896,
+  21.504,
+  17.408,
+  20.992,
+  4.608,
+  19.456,
+  30.7199,
+  13.312
+ ],
+ "dist_loc_seg": 5.1381,
+ "alerta": "",
+ "loc_xyz_08": [
+  103,
+  223,
+  121
+ ],
+ "loc_ras": [
+  -0.11,
+  85.29,
+  -38.57
+ ],
+ "loc_roi_nvox": 32,
+ "recorte_fora_fov_nvox": 0,
+ "recorte_frac_zero": 0.20724,
+ "bulbo_viz_frac_zero": 0.01832,
+ "bulbo_dist_bloco_zero_mm": 9.67,
+ "bulbo_toca_borda": false,
+ "loc_dist_bloco_zero_mm": 13.19,
+ "loc_zero_abaixo_frac": 0.1534,
+ "pose_arfagem_graus": 14.9,
+ "pose_giro_graus": 0,
+ "pose_corrigida": false,
+ "pose_motivo": "cavidade craniana cortada pelo campo de visão",
+ "pose_alvo_graus": 26,
+ "pose_versao": 2,
+ "cabeca": {
+  "vic_ml": 1595.4,
+  "limiar": 23.5,
+  "limiar_1a_passada": 23.5,
+  "otsu": 47,
+  "p5_encefalo": 36,
+  "raio_vox": 5,
+  "arfagem_cavidade_graus": 14.9,
+  "razao_eixos_sagital": 1.45,
+  "centro_cavidade_vox": [
+   106,
+   145,
+   158
+  ],
+  "largura_mm": 149.6,
+  "comprimento_mm": 184.8,
+  "altura_mm": 140,
+  "corte_k": 72,
+  "centro_k": 162,
+  "nucleo_ml": 1148.6,
+  "queda_limiar_pct": 10.65,
+  "vic_limiar_alto_ml": 1425.5,
+  "alertas": [
+   "medida instável: o volume cai 10,6% quando o limiar sobe 25% (máscara vazando para fora do crânio, ou imagem com movimento ou ruído)",
+   "cavidade craniana encosta na borda do campo de visão (lateral)"
+  ],
+  "versao": 2
+ },
+ "tempos": {
+  "pre": 7.7,
+  "loc": 83.4,
+  "seg": 314.8
+ },
+ "segundos": 406.5
+}
