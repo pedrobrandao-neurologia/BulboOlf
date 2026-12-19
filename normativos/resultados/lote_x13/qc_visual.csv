@@ -1,0 +1,29 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC02,ok,duvida,ok,ruido,parcial,imagem granulada; contorno esquerdo em fragmentos no sagital e no axial
+ds000224_MSC06_struct02-run01,ok,ok,ok,ok,ok,
+ds001740_04,ok,duvida,ok,ok,parcial,contorno esquerdo pequeno e em fragmentos; pouco líquor em volta dos bulbos
+ds002382_03,ok,ok,duvida,ok,parcial,contorno direito em vários fragmentos no coronal y=46
+ds002382_53,ok,ok,ok,ok,ok,
+ds003465_f5004cr,ok,ok,ok,ok,ok,
+ds003465_f8979ai,ok,ok,duvida,ruido,parcial,contorno direito reduzido a pontos no coronal; imagem ruidosa; bloco zerado abaixo sem alcançar os bulbos
+ds003701_023,ok,duvida,ok,ok,parcial,contorno esquerdo fino e em fragmentos (só dois pontos no axial)
+ds003701_027,ok,ok,duvida,ok,parcial,contorno direito muito fino; não dá para afirmar que cobre todo o bulbo
+ds003701_139,ok,ok,ok,ok,ok,
+ds003717_30,ok,duvida,ok,ok,parcial,contorno esquerdo em fragmentos no coronal e mínimo no axial
+ds003814_ident01,ok,ok,ok,ok,ok,
+ds003814_ident09_run02,ok,ok,ok,ok,ok,
+ds004285_39,ok,ok,ok,ok,ok,
+ds004285_73,ok,ok,duvida,ok,parcial,contorno direito em três fragmentos pequenos no sagital e um ponto no axial
+ds004466_CISC28866,ok,ok,ok,ok,ok,
+ds004466_CISC31838,ok,duvida,duvida,ok,parcial,fossa olfatória estreita e quase sem líquor; contornos pequenos e difíceis de conferir no coronal
+ds005595_017,ok,ok,ok,ok,ok,
+ds005595_030,ok,ok,ok,ok,ok,
+ds005595_058,ok,ok,ok,ok,ok,
+ds005595_112,ok,ok,duvida,ok,parcial,contorno direito em fragmentos no coronal e no sagital
+ds005595_144,ok,ok,ok,ok,ok,
+ds005595_156,ok,ok,duvida,ok,parcial,contorno direito em quatro fragmentos no sagital
+ds005595_161,ok,ok,ok,ok,ok,
+ds005595_166,ok,ok,ok,ok,ok,
+ds007862_pnr161,ok,ok,duvida,ok,parcial,contorno direito reduzido a pontos no coronal e a um traço no axial
+ds008826_ArcoWeb,ok,sub,sub,outro,parcial,imagem borrada; contornos de poucos voxels sobre faixas cinzentas mais longas no sagital e no axial
+ds008826_AvidJar,ok,duvida,duvida,ok,parcial,contornos dos dois lados em fragmentos
