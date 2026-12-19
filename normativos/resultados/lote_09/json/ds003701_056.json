@@ -1,0 +1,89 @@
+{
+ "arquivo": "t2.nii.gz",
+ "dims_entrada": [
+  208,
+  300,
+  320
+ ],
+ "voxel_entrada_mm": [
+  0.83,
+  0.8,
+  0.8
+ ],
+ "reamostrado": false,
+ "dims_08": [
+  208,
+  300,
+  320
+ ],
+ "eixos_grade": "LAS",
+ "n_modelos": 12,
+ "modo": "all",
+ "OB_E_vol_mm3": 16.9984,
+ "OB_D_vol_mm3": 18.0608,
+ "OB_total_vol_mm3": 35.0593,
+ "OB_E_nvox": 32,
+ "OB_D_nvox": 34,
+ "OB_E_int": 85.2734,
+ "OB_D_int": 82.2189,
+ "OB_E_entropia": 0.0549,
+ "OB_D_entropia": 0.0456,
+ "OB_total_entropia": 0.0507,
+ "OB_E_cv": 0.2915,
+ "OB_D_cv": 0.2394,
+ "OB_total_cv": 0.2575,
+ "OB_total_vol_por_modelo": [
+  47.2769,
+  54.1825,
+  40.3713,
+  51.5265,
+  28.6849,
+  39.8401,
+  30.2785,
+  35.5905,
+  22.3104,
+  30.8097,
+  38.7777,
+  27.0913
+ ],
+ "dist_loc_seg": 2.0075,
+ "alerta": "",
+ "loc_xyz_08": [
+  110,
+  211,
+  129
+ ],
+ "loc_ras": [
+  -12.01,
+  64.64,
+  -36.76
+ ],
+ "loc_roi_nvox": 641,
+ "recorte_fora_fov_nvox": 0,
+ "recorte_frac_zero": 0.20582,
+ "bulbo_viz_frac_zero": 0.01393,
+ "bulbo_dist_bloco_zero_mm": 16,
+ "bulbo_toca_borda": false,
+ "cabeca": {
+  "vic_ml": 1364,
+  "limiar": 26,
+  "limiar_1a_passada": 26,
+  "otsu": 52,
+  "p5_encefalo": 44,
+  "raio_vox": 5,
+  "largura_mm": 143.6,
+  "comprimento_mm": 160.8,
+  "altura_mm": 135.2,
+  "corte_k": 61,
+  "centro_k": 152,
+  "nucleo_ml": 921,
+  "alertas": [],
+  "versao": 1
+ },
+ "tempos": {
+  "pre": 2.9,
+  "loc": 86.4,
+  "seg": 311.9
+ },
+ "segundos": 404.7
+}
