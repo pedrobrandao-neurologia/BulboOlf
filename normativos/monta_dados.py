@@ -2,11 +2,17 @@
 monta_dados.py — junta os resultados dos lotes na tabela usada pelo modelo normativo.
 
 Uso: python3 monta_dados.py <pasta_resultados> <pasta_saida> [manifesto1.csv,manifesto2.csv] [correcoes.csv] [cabeca.csv]
+                                [pessoas_repetidas.csv] [inclinacao.csv]
   <pasta_resultados> contém lote_*/resumo.csv (do guarda_lote.py), lote_*/erros/ e, quando a leitura visual foi feita,
   lote_*/qc_visual.csv. Com os manifestos, os exames sem resultado também entram na tabela (excluídos, com o motivo).
   correcoes.csv (id,campo,valor,fonte): correções vindas da verificação independente; campo "excluir" retira o exame
   (o valor é o motivo), qualquer outro campo substitui o valor da coluna (idade, sexo...).
   cabeca.csv (id,vic_ml,alertas,...): medida da cabeça refeita à parte (so_cabeca.mjs); substitui a do lote.
+  pessoas_repetidas.csv (grupo,id,...,ordem_no_grupo): a mesma pessoa em conjuntos diferentes (confere_repetidos.py grupos).
+  De cada grupo fica o primeiro exame, na ordem dos manifestos, que não caiu em outra regra de exclusão; os demais saem
+  como pessoa_repetida e vão para a tabela de reteste (tipo entre_estudos). Se o sexo declarado diverge entre os
+  exames do grupo, todos saem (sexo_conflitante).
+  inclinacao.csv (id,arfagem_graus,...): inclinação da grade de aquisição (mede_inclinacao.py); só acrescenta colunas.
 Saída em <pasta_saida>:
   bulbo_normativo.csv  um exame por pessoa (manifesto principal), com a coluna incluir (1/0) e motivo_exclusao
   reteste.csv          todos os exames das pessoas com mais de um T2 (inclui o exame principal de cada uma)
@@ -19,13 +25,15 @@ Regras de exclusão, fixadas antes de olhar os volumes (a primeira que se aplica
   4. qc_visual_falha        a leitura visual deu nota "falha" (local errado, lado sem rótulo com bulbo visível,
                             desfiguração ou movimento na região dos bulbos)
 Antes delas: erro_localizacao (a rede de localização não achou a região dos bulbos, em geral por desfiguração),
-erro_pipeline (outro erro), nao_processado, e as exclusões de correcoes.csv (por exemplo, pessoa repetida em dois conjuntos).
+erro_pipeline (outro erro), nao_processado e as exclusões de correcoes.csv. Depois delas: pessoa_repetida e sexo_conflitante.
 O tamanho da cabeça (vic_ml) fica vazio quando a medida gerou alerta; esses exames continuam valendo para o modelo
 sem tamanho da cabeça.
 """
 import csv
 import glob
+import json
 import os
+import statistics
 import sys
 from collections import Counter
 
@@ -54,17 +62,36 @@ def motivo(r, qc):
     return ''
 
 
+def acha(d, chave):
+    if chave in d:
+        return d[chave]
+    for v in d.values():
+        if isinstance(v, dict) and chave in v:
+            return v[chave]
+    return None
+
+
 def main():
     res, saida = sys.argv[1], sys.argv[2]
     manifestos = sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else []
     correcoes = le(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] and os.path.exists(sys.argv[4]) else []
     cabeca = {r['id']: r for r in le(sys.argv[5])} if len(sys.argv) > 5 and os.path.exists(sys.argv[5]) else {}
+    repetidas = le(sys.argv[6]) if len(sys.argv) > 6 and os.path.exists(sys.argv[6]) else []
+    inclinacao = {r['id']: r for r in le(sys.argv[7])} if len(sys.argv) > 7 and os.path.exists(sys.argv[7]) else {}
     os.makedirs(saida, exist_ok=True)
     rows, qcs, erros = {}, {}, {}
     for f in sorted(glob.glob(os.path.join(res, 'lote_*', 'resumo.csv'))):
         lote = os.path.basename(os.path.dirname(f))
         for r in le(f):
             r['lote'] = lote
+            # volume médio dos 4 modelos de cada plano (ordem dos modelos: 4 axiais, 4 coronais, 4 sagitais)
+            r['vol_axial_mm3'] = r['vol_coronal_mm3'] = r['vol_sagital_mm3'] = r['vol_mediana_modelos_mm3'] = ''
+            jf = os.path.join(os.path.dirname(f), 'json', r['id'] + '.json')
+            if os.path.exists(jf):
+                pm = acha(json.load(open(jf)), 'OB_total_vol_por_modelo')
+                if pm and len(pm) == 12:
+                    r['vol_axial_mm3'], r['vol_coronal_mm3'], r['vol_sagital_mm3'] = [round(statistics.mean(pm[k:k + 4]), 2) for k in (0, 4, 8)]
+                    r['vol_mediana_modelos_mm3'] = round(statistics.median(pm), 2)
             rows[r['id']] = r
         q = os.path.join(os.path.dirname(f), 'qc_visual.csv')
         if os.path.exists(q):
@@ -97,6 +124,9 @@ def main():
         if q not in ('', None) and float(q) > QUEDA_MAX:
             outros.append(f'medida instável (queda de {float(q):.1f}% com o limiar 25% mais alto)')
         r['cabeca_alertas'] = '; '.join(outros)
+    for r in rows.values():
+        i = inclinacao.get(r['id'], {})
+        r['arfagem_graus'], r['inclinacao_total_graus'] = i.get('arfagem_graus', ''), i.get('angulo_total_graus', '')
     forcada = {}
     for c in correcoes:
         if c['id'] not in rows:
@@ -105,10 +135,26 @@ def main():
             forcada[c['id']] = c['valor']
         else:
             rows[c['id']][c['campo']] = c['valor']
+    # a mesma pessoa em conjuntos diferentes: fica o primeiro exame do grupo que passa nas outras regras
+    grupos, grupo_de = {}, {}
+    for x in sorted(repetidas, key=lambda x: (x['grupo'], int(x['ordem_no_grupo']))):
+        if x['id'] in rows:
+            grupos.setdefault(x['grupo'], []).append(x['id']); grupo_de[x['id']] = x['grupo']
+    motivos = {sid: (forcada.get(sid) or r.get('erro') or motivo(r, qcs.get(sid))) for sid, r in rows.items()}
+    for g, ids in grupos.items():
+        if len({rows[i].get('sexo') for i in ids}) > 1:
+            for i in ids:
+                motivos[i] = motivos[i] or 'sexo_conflitante'
+            continue
+        fica = next((i for i in ids if not motivos[i]), None)
+        for i in ids:
+            if i != fica and not motivos[i]:
+                motivos[i] = 'pessoa_repetida'
     principal, reteste, conta = [], [], Counter()
     for sid, r in sorted(rows.items()):
         qc = qcs.get(sid)
-        m = forcada.get(sid) or r.get('erro') or motivo(r, qc)
+        m = motivos[sid]
+        r['pessoa_repetida_grupo'] = grupo_de.get(sid, '')
         r['qc_local'], r['qc_E'], r['qc_D'], r['qc_imagem'], r['qc_nota'], r['qc_obs'] = [(qc or {}).get(k, '') for k in ('local', 'bulbo_E', 'bulbo_D', 'imagem', 'nota', 'obs')]
         r['incluir'] = 0 if m else 1
         r['motivo_exclusao'] = m
@@ -129,6 +175,13 @@ def main():
     for r in reteste:
         base = r['id'] if r.get('grupo') != 'reteste' else r['id'].rsplit('_', 1)[0]
         r['pessoa'] = base
+        r['tipo_reteste'] = 'mesmo_estudo'
+    # pessoas repetidas entre conjuntos: reteste entre estudos (meses ou anos de intervalo, protocolos às vezes diferentes)
+    for g, ids in grupos.items():
+        for i in ids:
+            if rows[i].get('grupo') != 'reteste':
+                x = dict(rows[i]); x['pessoa'] = g; x['tipo_reteste'] = 'entre_estudos'
+                reteste.append(x)
     cols = list(principal[0].keys()) if principal else ['id']
     with open(os.path.join(saida, 'bulbo_normativo.csv'), 'w', newline='') as fo:
         w = csv.DictWriter(fo, fieldnames=cols, extrasaction='ignore')
@@ -137,7 +190,7 @@ def main():
     if reteste:
         reteste.sort(key=lambda r: (r['pessoa'], r['id']))
         with open(os.path.join(saida, 'reteste.csv'), 'w', newline='') as fo:
-            w = csv.DictWriter(fo, fieldnames=['pessoa'] + [c for c in cols if c != 'pessoa'], extrasaction='ignore')
+            w = csv.DictWriter(fo, fieldnames=['pessoa', 'tipo_reteste'] + [c for c in cols if c != 'pessoa'], extrasaction='ignore')
             w.writeheader()
             w.writerows(reteste)
     with open(os.path.join(saida, 'exclusoes.csv'), 'w', newline='') as fo:

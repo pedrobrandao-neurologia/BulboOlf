@@ -11,6 +11,7 @@ exames repetidos da mesma pessoa (manifesto de reteste, coluna `pessoa`).
 Uso:
   python3 confere_repetidos.py impressao <manifesto.csv>[,<m2.csv>...] <pasta> [--ref <id>] [--paralelo 3] [--fatia K/N]
   python3 confere_repetidos.py compara  <manifesto.csv>[,<m2.csv>...] <pasta> <pares.csv> [--limiar 0.9]
+  python3 confere_repetidos.py grupos   <manifesto.csv>[,<m2.csv>...] <pasta> <pessoas_repetidas.csv>
 
 `impressao` pode ser interrompido e relançado (pula o que já existe). Precisa de SimpleITK e numpy.
 As imagens vêm de https://s3.amazonaws.com/openneuro.org/<t2_key> e são apagadas depois de lidas.
@@ -231,7 +232,84 @@ def compara(argv):
             print('  %s  %s  r=%.3f' % (a, b, v))
 
 
+def grupos(argv):
+    """Agrupa exames da mesma pessoa em conjuntos diferentes e grava um exame por linha, com o grupo.
+
+    Regra (calibrada nos próprios dados; ver README): o par é da mesma pessoa quando
+      r >= 0,86 (acima de qualquer par de pessoas sabidamente diferentes, cujo máximo foi 0,83), ou
+      r >= 0,77, sexo igual, idades a no máximo 4 anos e r mais de 0,03 acima do maior r entre exames de sexo
+      diferente daquele mesmo par de conjuntos (pares de sexo diferente não podem ser a mesma pessoa e dão a
+      semelhança de fundo entre imagens do mesmo protocolo).
+    Só pares de conjuntos diferentes entram; exames repetidos declarados (coluna `pessoa`) contam como um só.
+    """
+    linhas, pasta, saida = le_manifestos(argv[0]), argv[1], argv[2]
+    tem = [x for x in linhas if os.path.exists(os.path.join(pasta, 'vetores', x['id'] + '.npy'))]
+    M = np.stack([np.load(os.path.join(pasta, 'vetores', x['id'] + '.npy')).astype(np.float32) for x in tem])
+    M -= M.mean(axis=1, keepdims=True)
+    M /= np.linalg.norm(M, axis=1, keepdims=True) + 1e-12
+    C = M @ M.T
+    ds = np.array([x['conjunto'] for x in tem]); sx = np.array([x['sexo'] for x in tem])
+
+    def idade(x):
+        try:
+            return float(x['idade'])
+        except ValueError:
+            return np.nan
+    ag = np.array([idade(x) for x in tem])
+    fundo = {}
+    nomes = sorted(set(ds))
+    for a in nomes:
+        for b in nomes:
+            if a < b:
+                ia, ib = np.where(ds == a)[0], np.where(ds == b)[0]
+                sub = C[np.ix_(ia, ib)]; dif = sx[ia][:, None] != sx[ib][None, :]
+                fundo[(a, b)] = float(sub[dif].max()) if dif.any() else 0.0
+    pai = list(range(len(tem)))
+
+    def raiz(k):
+        while pai[k] != k:
+            pai[k] = pai[pai[k]]; k = pai[k]
+        return k
+    pares = []
+    i, j = np.triu_indices(len(tem), 1)
+    for a, b in zip(i[C[i, j] >= 0.77], j[C[i, j] >= 0.77]):
+        if ds[a] == ds[b]:
+            continue
+        r = float(C[a, b]); f = fundo[tuple(sorted((ds[a], ds[b])))]
+        demo = sx[a] == sx[b] and not abs(ag[a] - ag[b]) > 4
+        if r >= 0.86 or (demo and r > f + 0.03):
+            pares.append((tem[a]['id'], tem[b]['id'], r, f, int(demo)))
+            pai[raiz(a)] = raiz(b)
+    membros = {}
+    for k in range(len(tem)):
+        membros.setdefault(raiz(k), []).append(k)
+    # exames declarados da mesma pessoa (reteste) entram no grupo do exame principal
+    por_pessoa = {}
+    for k, x in enumerate(tem):
+        por_pessoa.setdefault(x['pessoa'], []).append(k)
+    ordem = {x['id']: n for n, x in enumerate(linhas)}        # ordem dos manifestos: quem vem antes é mantido
+    n_g = 0
+    with open(saida, 'w', newline='') as fh:
+        w = csv.writer(fh)
+        w.writerow(['grupo', 'id', 'conjunto', 'idade', 'sexo', 'ordem_no_grupo', 'r_max_no_grupo', 'demografia_bate'])
+        for g in sorted(membros.values(), key=lambda g: min(ordem[tem[k]['id']] for k in g)):
+            if len({tem[k]['pessoa'] for k in g}) < 2:
+                continue
+            n_g += 1
+            g = sorted(g, key=lambda k: ordem[tem[k]['id']])
+            bate = int(len({sx[k] for k in g}) == 1 and not (np.nanmax(ag[g]) - np.nanmin(ag[g]) > 4))
+            for n, k in enumerate(g):
+                rm = max(float(C[k, q]) for q in g if q != k)
+                w.writerow(['rep%02d' % n_g, tem[k]['id'], ds[k], tem[k]['idade'], sx[k], n + 1, '%.3f' % rm, bate])
+    with open(os.path.splitext(saida)[0] + '_pares.csv', 'w', newline='') as fh:
+        w = csv.writer(fh)
+        w.writerow(['id_a', 'id_b', 'r', 'maior_r_sexo_diferente_no_par_de_conjuntos', 'sexo_e_idade_batem'])
+        for a, b, r, f, d in sorted(pares, key=lambda t: -t[2]):
+            w.writerow([a, b, '%.3f' % r, '%.3f' % f, d])
+    print(len(pares), 'pares da mesma pessoa em conjuntos diferentes;', n_g, 'pessoas repetidas')
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 4 or sys.argv[1] not in ('impressao', 'compara'):
+    if len(sys.argv) < 4 or sys.argv[1] not in ('impressao', 'compara', 'grupos'):
         sys.exit(__doc__)
-    (impressao if sys.argv[1] == 'impressao' else compara)(sys.argv[2:])
+    {'impressao': impressao, 'compara': compara, 'grupos': grupos}[sys.argv[1]](sys.argv[2:])
