@@ -1,0 +1,64 @@
+{
+ "t2_key": "ds000113/sub-05/ses-forrestgump/anat/sub-05_ses-forrestgump_T2w.nii.gz",
+ "otimizado": {
+  "OB_E_vol_mm3": 11.264,
+  "OB_D_vol_mm3": 20.48,
+  "OB_total_vol_mm3": 31.744,
+  "OB_total_cv": 0.227,
+  "OB_total_entropia": 0.0714,
+  "OB_total_vol_por_modelo": [
+   18.432,
+   21.504,
+   31.232,
+   33.792,
+   34.816,
+   43.008,
+   29.184,
+   41.984,
+   44.032,
+   35.84,
+   31.232,
+   32.768
+  ],
+  "loc_xyz_08": [
+   128,
+   248,
+   206
+  ],
+  "segundos": 251.2
+ },
+ "original": {
+  "OB_E_vol_mm3": 11.264,
+  "OB_D_vol_mm3": 20.48,
+  "OB_total_vol_mm3": 31.744,
+  "OB_total_cv": 0.227,
+  "OB_total_entropia": 0.0714,
+  "OB_total_vol_por_modelo": [
+   18.432,
+   21.504,
+   31.232,
+   33.792,
+   34.816,
+   43.008,
+   29.184,
+   41.984,
+   44.032,
+   35.84,
+   31.232,
+   32.768
+  ],
+  "loc_xyz_08": [
+   128,
+   248,
+   206
+  ],
+  "segundos": 272.4
+ },
+ "comparacao": {
+  "dims_iguais": true,
+  "voxels_rotulados_otimizado": 62,
+  "voxels_rotulados_original": 62,
+  "voxels_diferentes": 0,
+  "dice": 1.0
+ }
+}
