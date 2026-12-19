@@ -1,0 +1,29 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_13,ok,ok,duvida,ok,parcial,contorno direito pequeno e em dois fragmentos
+ds000224_MSC04_struct02-run02,ok,duvida,ok,ok,parcial,contorno esquerdo em fragmentos soltos
+ds000224_MSC08,ok,duvida,ok,ok,parcial,contorno esquerdo em dois fragmentos separados
+ds001740_20,ok,ok,ok,ok,ok,
+ds001771_14,ok,duvida,ok,ok,parcial,contorno esquerdo curto e em dois fragmentos
+ds001771_16,ok,ok,ok,ok,ok,
+ds001771_24,ok,ok,ok,ok,ok,
+ds002382_05,ok,duvida,duvida,ok,parcial,contornos pequenos e fragmentados nos dois lados
+ds003653_719358,ok,ok,ok,ok,ok,
+ds003701_034,ok,duvida,ok,ok,parcial,contorno esquerdo reduzido a fragmentos pequenos
+ds003701_047,ok,ok,ok,ok,ok,
+ds003701_085,sem_rotulo,ausente,ausente,outro,falha,sem contorno; recorte fora da fossa olfatória e imagem borrada (VIC do título de 3017 mL)
+ds003717_02,ok,ok,ok,ok,ok,
+ds003717_48,ok,duvida,duvida,ruido,parcial,imagem borrada e ruidosa; contornos pequenos nos dois lados
+ds003814_ident05,ok,ok,ok,ok,ok,
+ds003814_ident06_run02,ok,duvida,duvida,desfigurada,falha,região zerada encosta na fossa olfatória nos cortes anteriores; contorno direito sobre a linha média e esquerdo reduzido a pontos
+ds004285_29,ok,ok,ok,ok,ok,
+ds004285_43,ok,ok,ok,ok,ok,
+ds004466_CISC31382,ok,ok,ok,ok,ok,
+ds005595_012,ok,ok,ok,ok,ok,
+ds005595_073,ok,ok,ok,ok,ok,
+ds005595_107,ok,ok,ok,ok,ok,
+ds005595_132,ok,ok,ok,ok,ok,
+ds005595_168,ok,ok,ok,ok,ok,
+ds007182_050,ok,ok,ok,ok,ok,
+ds007182_055,ok,ok,ok,ok,ok,
+ds008826_SageSir,ok,duvida,ok,ok,parcial,contorno esquerdo pequeno e em dois fragmentos
+ds008826_SourTun,ok,duvida,ok,ok,parcial,contorno esquerdo pequeno e fragmentado
