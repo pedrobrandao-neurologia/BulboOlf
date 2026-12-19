@@ -4,6 +4,8 @@
 #
 # Variável principal: volume total do bulbo (mm³). Usa o volume revisado/manual quando existir;
 # caso contrário, o volume automático. Sujeitos com qc == "excluir" são removidos.
+# Se o CSV trouxer o volume intracraniano (vic_ml) e o escore z em relação aos dados normativos (OB_total_z),
+# o script também ajusta pelo tamanho da cabeça e compara os grupos no escore z.
 
 args <- commandArgs(trailingOnly = TRUE)
 arq <- if (length(args)) args[1] else file.choose()
@@ -45,6 +47,28 @@ cat("\nModelo linear:", deparse(f), "\n"); print(summary(m)); print(confint(m))
 # tamanho de efeito (d de Cohen, sem ajuste)
 g <- split(d$vol_total, d$grupo); sp <- sqrt(((length(na.omit(g[[1]])) - 1) * var(g[[1]], na.rm = TRUE) + (length(na.omit(g[[2]])) - 1) * var(g[[2]], na.rm = TRUE)) / (length(na.omit(g[[1]])) + length(na.omit(g[[2]])) - 2))
 cat(sprintf("\nd de Cohen (AF − controle): %.2f\n", (mean(g[[2]], na.rm = TRUE) - mean(g[[1]], na.rm = TRUE)) / sp))
+
+# ---- tamanho da cabeça e dados normativos (colunas do CSV a partir da versão com normas; ver normativos/README.md) ----
+if ("vic_ml" %in% names(d) && sum(!is.na(d$vic_ml)) > 5) {
+  ok_cab <- is.na(d$cabeca_alerta) | d$cabeca_alerta == ""
+  dv <- d[!is.na(d$vic_ml) & ok_cab, ]
+  cat("\n== Modelo com o volume intracraniano medido no T2 (mL; exames com alerta na medida da cabeça ficam fora) ==\n")
+  fv <- as.formula(paste("vol_total ~", paste(c(cov, "vic_ml"), collapse = " + ")))
+  mv <- lm(fv, data = dv); cat("Modelo linear:", deparse(fv), sprintf("(n = %d)\n", nrow(dv))); print(summary(mv)); print(confint(mv))
+}
+if ("OB_total_z" %in% names(d) && sum(!is.na(d$OB_total_z)) > 5) {
+  cat("\n== Escore z do volume total em relação aos dados normativos (idade, sexo e, se medido, tamanho da cabeça) ==\n")
+  cat("O z usa o volume automático (as normas foram geradas com o método automático, sem correção manual).\n")
+  for (g in levels(d$grupo)) cat(sprintf("%-9s", g), desc(d$OB_total_z[d$grupo == g]), sprintf("| abaixo do percentil 5: %d de %d\n",
+    sum(d$OB_total_z[d$grupo == g] < -1.645, na.rm = TRUE), sum(!is.na(d$OB_total_z[d$grupo == g]))))
+  zc <- d$OB_total_z[d$grupo == "Controle"]
+  if (sum(!is.na(zc)) > 3) {
+    cat("\nControles locais × normas (esperado: média 0; desvio sugere diferença de aparelho ou de protocolo):\n"); print(t.test(zc))
+  }
+  if (all(table(d$grupo[!is.na(d$OB_total_z)]) > 2)) {
+    cat("\nAF × controles no escore z:\n"); print(wilcox.test(OB_total_z ~ grupo, data = d, exact = FALSE)); print(t.test(OB_total_z ~ grupo, data = d))
+  }
+}
 
 if ("escore_olfativo" %in% names(d) && sum(!is.na(d$escore_olfativo)) > 5) {
   cat("\n== Volume total × escore olfativo (Spearman) ==\n")
