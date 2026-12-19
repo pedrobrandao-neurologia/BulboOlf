@@ -1,0 +1,27 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC01_struct02-run01,ok,duvida,sub,ok,parcial,Contornos no sulco olfatório mas fragmentados em pontos; o direito cobre só parte da faixa do bulbo.
+ds000224_MSC02_struct01-run02,ok,duvida,ok,ruido,parcial,Imagem ruidosa; contorno esquerdo fino e fragmentado.
+ds000224_MSC02_struct02-run02,ok,duvida,ok,ruido,parcial,Imagem muito ruidosa; esquerdo reduzido a um ponto e não dá para afirmar se há bulbo visível fora dele.
+ds000224_MSC03_struct02-run01,ok,ok,ok,ok,ok,
+ds000224_MSC04_struct01-run02,ok,ok,ok,ok,ok,
+ds000224_MSC04_struct02-run02,ok,ok,ok,ok,ok,
+ds000224_MSC05_struct02-run01,ok,ok,ok,ok,ok,
+ds000224_MSC06_struct01-run02,ok,ok,duvida,ok,parcial,Contorno direito em dois ou três fragmentos no sagital e no axial.
+ds000224_MSC06_struct02-run01,ok,ok,ok,ok,ok,
+ds000224_MSC06_struct02-run03,ok,ok,ok,ok,ok,
+ds000224_MSC07_struct02-run01,ok,ok,ok,ok,ok,
+ds000224_MSC08_struct01-run02,ok,ok,ausente,ruido,falha,Lado direito sem contorno; há tecido cinza sob o líquor na posição simétrica mas a imagem ruidosa e inclinada deixa dúvida sobre o bulbo.
+ds000224_MSC08_struct02-run02,ok,duvida,ok,ruido,parcial,Imagem ruidosa com bloco zerado cerca de 5 mm abaixo dos bulbos; esquerdo fragmentado no axial.
+ds000224_MSC09_struct02-run01,ok,duvida,ok,desfigurada,falha,Blocos zerados encostam na fossa olfatória e no líquor ao lado dos bulbos; esquerdo fragmentado.
+ds000224_MSC10_struct01-run02,ok,ok,duvida,ruido,parcial,Imagem ruidosa; direito em dois fragmentos no sagital.
+ds000224_MSC10_struct02-run02,ok,duvida,ok,ruido,parcial,Imagem ruidosa; esquerdo fino e fragmentado no axial.
+ds003814_ident01_run03,ok,ok,duvida,ok,parcial,Direito só em pontos nos coronais e em dois fragmentos no axial; corte da desfiguração passa uns 6 mm abaixo sem tocar os bulbos.
+ds003814_ident02_run03,ok,ok,ok,ok,ok,
+ds003814_ident03_run03,ok,ok,duvida,ok,parcial,Direito pequeno e em dois fragmentos; some nos coronais anteriores.
+ds003814_ident04_run03,ok,ok,ok,ok,ok,
+ds003814_ident05_run03,ok,ok,ok,ok,ok,
+ds003814_ident06_run03,ok,duvida,ausente,desfigurada,falha,Desfiguração zera a fossa olfatória logo abaixo do giro reto; direito sem contorno e esquerdo reduzido a dois pontos.
+ds003814_ident07_run03,ok,ok,duvida,ok,parcial,Direito cobre só a metade posterior da faixa vista no axial; bloco zerado uns 5 mm abaixo sem tocar os bulbos.
+ds003814_ident08_run03,ok,duvida,ok,ok,parcial,Esquerdo muito fino (pontos nos coronais); a faixa do bulbo esquerdo no axial fica sem contorno nesse corte.
+ds003814_ident09_run03,ok,ok,ok,ok,ok,
+ds003814_ident10_run03,ok,ok,ok,ok,ok,
