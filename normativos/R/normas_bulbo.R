@@ -108,14 +108,50 @@ het <- summary(lm(abs(z) ~ idade + sexo, dv))$coefficients
 diz(sprintf("Heterocedasticidade: |z| ~ idade, inclinação %.4f por ano (p = %.3g); ~ sexo M %.3f (p = %.3g)", het["idade", 1], het["idade", 4], het["sexoM", 1], het["sexoM", 4]))
 diz(sprintf("Abaixo de z = -1,645 (esperado 5%%): %.1f%%; abaixo de -1,282 (esperado 10%%): %.1f%%; acima de +1,645: %.1f%%", 100 * mean(dv$z < -1.645), 100 * mean(dv$z < -1.282), 100 * mean(dv$z > 1.645)))
 # deixa um conjunto de fora por vez: as normas servem para um aparelho que não participou do ajuste?
+# modelo alternativo, só para conferência: o DP residual muda com a idade (nlme, varExp); devolve efeitos fixos e DPs
+ajusta_het <- function(dados) tryCatch({
+  m <- nlme::lme(total ~ idc + sexo + vicc, random = ~ 1 | conjunto, data = dados, weights = nlme::varExp(form = ~ idc), method = "REML")
+  s <- as.numeric(nlme::VarCorr(m)[, "StdDev"])
+  list(m = m, b = nlme::fixef(m), s_conj = s[1], s_res = s[2], delta = unname(coef(m$modelStruct$varStruct, unconstrained = FALSE)))
+}, error = function(e) NULL)
+z_het <- function(h, x) {
+  esp <- h$b[1] + h$b["idc"] * x$idc + h$b["sexoM"] * (x$sexo == "M") + h$b["vicc"] * x$vicc
+  (x$total - esp) / sqrt(h$s_conj^2 + (h$s_res * exp(h$delta * x$idc))^2)
+}
+z_fora <- NULL
 lodo <- do.call(rbind, lapply(levels(droplevels(dv$conjunto)), function(cj) {
   tr <- subset(dv, conjunto != cj); te <- subset(dv, conjunto == cj)
   if (nrow(te) < 8 || length(unique(tr$conjunto)) < 3) return(NULL)
   a <- ajusta("total", tr, TRUE, forma1); z <- (te$total - prev(a$coef, te$idade, te$sexo, te$vic_ml)) / a$dp_total
+  h <- if (forma1 == "linear") ajusta_het(tr) else NULL
+  z_fora <<- rbind(z_fora, data.frame(idade = te$idade, z = z, z_het = if (is.null(h)) NA else z_het(h, te)))
   data.frame(conjunto = cj, n = nrow(te), z_media = round(mean(z), 2), z_dp = round(sd(z), 2), pct_abaixo_p5 = round(100 * mean(z < -1.645), 1))
 }))
 if (!is.null(lodo)) { diz("Validação deixando um conjunto de fora (z dos exames do conjunto retirado):"); mostra(lodo); write.csv(lodo, file.path(saida, "validacao_conjunto_fora.csv"), row.names = FALSE)
-  diz(sprintf("Média ponderada de |z_media| entre conjuntos: %.2f", weighted.mean(abs(lodo$z_media), lodo$n))) }
+  diz(sprintf("Média ponderada de |z_media| entre conjuntos: %.2f", weighted.mean(abs(lodo$z_media), lodo$n)))
+  # calibração: que fração dos exames de um conjunto que não participou do ajuste cai abaixo do P5, do P10 e acima do P95?
+  fxl <- cut(z_fora$idade, c(17, 30, 45, 60, 120), labels = c("18-30", "31-45", "46-60", "61+"))
+  pct <- function(v) round(100 * c(mean(v), tapply(v, fxl, mean)), 1)
+  cal <- data.frame(faixa = c("todas", levels(fxl)), n = c(nrow(z_fora), as.vector(table(fxl))), abaixo_p5 = pct(z_fora$z < -1.645),
+    abaixo_p10 = pct(z_fora$z < -1.282), acima_p95 = pct(z_fora$z > 1.645))
+  if (!any(is.na(z_fora$z_het))) { cal$abaixo_p5_dp_idade <- pct(z_fora$z_het < -1.645); cal$acima_p95_dp_idade <- pct(z_fora$z_het > 1.645) }
+  diz("Calibração nessa validação, em % dos exames (esperado: 5, 10 e 5); as colunas dp_idade são do modelo alternativo abaixo:"); mostra(cal)
+  write.csv(cal, file.path(saida, "calibracao_conjunto_fora.csv"), row.names = FALSE)
+}
+if (forma1 == "linear" && !is.null(h_alt <- ajusta_het(dv))) {
+  m_const <- nlme::lme(total ~ idc + sexo + vicc, random = ~ 1 | conjunto, data = dv, method = "REML")
+  ic <- tryCatch(nlme::intervals(h_alt$m, which = "var-cov")$varStruct, error = function(e) NULL)
+  dp_em <- function(id) sqrt(h_alt$s_conj^2 + (h_alt$s_res * exp(h_alt$delta * (id - c_idade)))^2)
+  vF <- mean(dv$vic_ml[dv$sexo == "F"])
+  diz(sprintf("Modelo alternativo (DP residual variando com a idade, exp(delta × (idade − %g))): delta = %.5f por ano%s; razão de verossimilhança p = %.3g",
+    c_idade, h_alt$delta, if (is.null(ic)) "" else sprintf(" (IC95%% %.5f a %.5f)", ic[1, "lower"], ic[1, "upper"]), anova(m_const, h_alt$m)$`p-value`[2]))
+  diz(sprintf("  DP total nesse modelo aos 20, 50 e 80 anos: %.1f, %.1f e %.1f mm³ (o modelo das normas usa %.1f em todas as idades); idade %.4f mm³/ano, VIC %.3f por 100 mL",
+    dp_em(20), dp_em(50), dp_em(80), mt$dp_total, h_alt$b["idc"], h_alt$b["vicc"]))
+  diz(sprintf("  P5 de uma mulher com VIC médio, modelo das normas × alternativo: 20 anos %.1f × %.1f; 50 anos %.1f × %.1f; 80 anos %.1f × %.1f mm³",
+    prev(mt$coef, 20, "F", vF) - 1.645 * mt$dp_total, h_alt$b[1] + h_alt$b["idc"] * (20 - c_idade) + h_alt$b["vicc"] * (vF - c_vic) / 100 - 1.645 * dp_em(20),
+    prev(mt$coef, 50, "F", vF) - 1.645 * mt$dp_total, h_alt$b[1] + h_alt$b["idc"] * (50 - c_idade) + h_alt$b["vicc"] * (vF - c_vic) / 100 - 1.645 * dp_em(50),
+    prev(mt$coef, 80, "F", vF) - 1.645 * mt$dp_total, h_alt$b[1] + h_alt$b["idc"] * (80 - c_idade) + h_alt$b["vicc"] * (vF - c_vic) / 100 - 1.645 * dp_em(80)))
+}
 # regressão quantílica como conferência não paramétrica do percentil 5
 rq5 <- tryCatch(rq(total ~ idc + sexo + vicc, tau = c(.05, .5, .95), data = dv), error = function(e) NULL)
 if (!is.null(rq5)) { diz("Regressão quantílica (5, 50 e 95):"); mostra(round(coef(rq5), 3)) }
