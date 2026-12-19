@@ -203,6 +203,21 @@ async function select(u) {
   await showViewer();
 }
 
+// ---------------- inclinação da cabeça ----------------
+// pose = arfagem do eixo maior da cavidade craniana na grade que as redes veem; fora da faixa o pipeline gira a imagem
+function poseFora(a) {
+  const p = a?.pose;
+  return p && Number.isFinite(p.arfagem_graus) && !p.corrigida && (p.arfagem_graus < p.faixa[0] || p.arfagem_graus > p.faixa[1]);
+}
+function poseHtml(a) {
+  const p = a.pose;
+  if (!p) return '<div>Inclinação da cabeça</div><div>não medida (exame processado antes desta etapa)</div>';
+  if (!Number.isFinite(p.arfagem_graus)) return '<div>Inclinação da cabeça</div><div>não medida</div>';
+  const t = p.corrigida ? `corrigida (giro de ${fmt(p.giro_graus, 1)}° para ${fmt(p.alvo_graus, 0)}°)`
+    : poseFora(a) ? `fora da faixa de ${p.faixa[0]}° a ${p.faixa[1]}°, sem correção` : 'dentro da faixa, sem correção';
+  return `<div>Inclinação da cabeça</div><div>${fmt(p.arfagem_graus, 1)}° · ${t}</div>`;
+}
+
 // ---------------- dados normativos ----------------
 // VIC válido = medida sem erro e sem alerta; com alerta o valor aparece, mas a comparação usa só idade e sexo
 function vicValido(a) {
@@ -285,11 +300,13 @@ function renderDetails() {
       <div>Localização</div><div>${a.locMode === 'auto' ? 'automática' : 'manual'}</div>
       <div>Distância localização–segmentação</div><div>${fmt(a.stats.locSegDist, 2)} mm</div>
       <div>Reamostrado para 0,8 mm</div><div>${a.resampled ? 'sim' : 'não'}</div>
+      ${poseHtml(a)}
       <div>Motor / tempo</div><div>${a.backend} · ${fmt(a.seconds, 0)} s</div>
     </div>`;
     if (a.stats.flag) h += `<div class="flag bad">${esc(a.stats.flag)}</div>`;
     if (a.outsideVoxels > 0) h += `<div class="flag">O recorte de 96³ ultrapassou a borda da imagem (${a.outsideVoxels} voxels preenchidos com zero).</div>`;
     if (rows.Total_OB.CV > 0.2) h += '<div class="flag">CV alto entre os modelos do ensemble — revisar visualmente.</div>';
+    if (poseFora(a)) h += '<div class="flag">A cabeça está inclinada fora da faixa em que as redes funcionam bem e a correção está desligada: o volume tende a sair subestimado.</div>';
     h += normaHtml(s);
   }
   if (s.corrected) {
@@ -335,6 +352,7 @@ function opts(s) {
     mode: $('#optMode').value === 'all' ? 'all' : Number($('#optMode').value),
     localization: loc === 'auto' ? 'auto' : { ras: s.center },
     batchLoc: 4, batchSeg: gpu ? 1 : 2,
+    corrigirPose: $('#optPose').value !== 'nao',
   };
 }
 async function process(s) {
@@ -355,7 +373,7 @@ async function process(s) {
     stats: r.stats, labels: r.labels, cropAffine: r.cropAffine, cropDims: r.cropDims, zeroXYZ: r.zeroXYZ, xyz: r.xyz, cmRas: r.cmRas,
     t2dims: r.t2.dims, t2affine: r.t2.affine, resampled: r.resampled, inputZooms: r.inputZooms, nModels: r.nModels, mode: r.mode,
     seconds: r.seconds, backend: r.backend, outsideVoxels: r.outsideVoxels, locMode: o.localization === 'auto' ? 'auto' : 'manual',
-    cabeca: r.cabeca,
+    cabeca: r.cabeca, pose: r.pose,
     date: new Date().toISOString(),
   };
   s.status = 'ok';
@@ -387,7 +405,7 @@ async function getT2(s) {
   if (!s.file) throw new Error('Arquivo de imagem indisponível: adicione o NIfTI novamente.');
   const buf = await s.file.arrayBuffer();
   $('#progMsg').textContent = `${s.id}: reconstruindo a grade do pipeline…`;
-  const r = await call('prep', { buffer: buf }, [buf]);
+  const r = await call('prep', { buffer: buf, pose: s.auto?.pose }, [buf]); // repete a correção de inclinação do processamento
   state.t2cache.set(s.uid, r.t2);
   return r.t2;
 }
@@ -499,6 +517,7 @@ function download(name, data, mime) {
 }
 function csv() {
   const cols = ['sub_id', 'arquivo', 'grupo', 'idade', 'sexo', 'escore_olfativo', 'qc', 'n_modelos', 'localizacao', 'motor', 'reamostrado_0.8mm', 'voxel_entrada_mm',
+    'inclinacao_cabeca_graus', 'inclinacao_corrigida',
     'OB_E_vol_mm3', 'OB_D_vol_mm3', 'OB_total_vol_mm3', 'OB_E_nvox', 'OB_D_nvox', 'OB_E_entropia', 'OB_D_entropia', 'OB_total_entropia', 'OB_E_CV', 'OB_D_CV', 'OB_total_CV',
     'OB_E_intensidade_media', 'OB_D_intensidade_media', 'dist_loc_seg_mm', 'alerta',
     'vic_ml', 'cabeca_alerta', 'norma_modelo', 'OB_total_esperado_mm3', 'OB_total_z', 'OB_total_percentil', 'OB_E_z', 'OB_D_z', 'OB_total_ajustado_vic_mm3',
@@ -509,6 +528,7 @@ function csv() {
     const a = s.auto, R = a?.stats.rows, c = s.corrected;
     const nr = a ? norma(s) : null, nm = nr?.ok ? nr.medidas : {}, r3 = (v) => (Number.isFinite(v) ? v.toFixed(3) : '');
     lines.push([s.id, s.fileName, s.group, s.age, s.sex, s.smell, s.qc, a?.nModels, a?.locMode, a?.backend, a ? (a.resampled ? 'sim' : 'nao') : '', s.info?.zooms.map((v) => v.toFixed(3)).join('x'),
+      a?.pose?.arfagem_graus, a?.pose ? (a.pose.corrigida ? 'sim' : 'nao') : '',
       R?.Left_OB.Volume_mm3, R?.Right_OB.Volume_mm3, R?.Total_OB.Volume_mm3, R?.Left_OB.NVoxels, R?.Right_OB.NVoxels, R?.Left_OB.Entropy, R?.Right_OB.Entropy, R?.Total_OB.Entropy,
       R?.Left_OB.CV, R?.Right_OB.CV, R?.Total_OB.CV, R?.Left_OB.normMean, R?.Right_OB.normMean, a?.stats.locSegDist, a?.stats.flag,
       a?.cabeca?.vic_ml, a?.cabeca ? (a.cabeca.erro || (a.cabeca.alertas || []).join('; ')) : '', nr?.ok ? nr.modelo : '', r3(nm.total?.esperado), r3(nm.total?.z),
