@@ -1,5 +1,6 @@
 // roda_sujeito.mjs — executa o MESMO js/pipeline.js do aplicativo fora do navegador (Node + ONNX Runtime nativo).
-// Uso: node roda_sujeito.mjs <t2.nii[.gz]> <saida.json> [--labels saida_labels.nii.gz] [--qc pasta_qc] [--mode all|1..4] [--threads N]
+// Uso: node roda_sujeito.mjs <t2.nii[.gz]> <saida.json> [--labels saida_labels.nii.gz] [--qc pasta_qc] [--mode all|1..4] [--threads N] [--sem-pose] [--pose-alvo G]
+// --sem-pose desliga a correção da inclinação da cabeça (resultado idêntico ao do código original).
 // Grava volumes, estatísticas do ensemble e métricas de qualidade (inclusive checagem de desfiguração perto do bulbo).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,13 +37,20 @@ async function runner(name, input, n) {
   return d instanceof Float32Array ? d : Float32Array.from(d);
 }
 
+// --pose-alvo G: experimento de calibração — leva a cabeça à pose G (graus), seja qual for a pose de origem
+const alvoExp = opt('--pose-alvo', null);
+const ordemExp = opt('--pose-ordem', null); // 1 = trilinear, 3 = cúbica (só na reamostragem da correção de inclinação)
+const gradeExp = opt('--pose-grade', null); // LAS ou RAS: orientação da grade depois da correção de inclinação
+const poseExp = alvoExp === null && ordemExp === null && gradeExp === null ? undefined
+  : { ...(alvoExp === null ? {} : { alvoGraus: Number(alvoExp), minGraus: Number(alvoExp), maxGraus: Number(alvoExp) }), ...(ordemExp === null ? {} : { ordem: Number(ordemExp) }),
+    ...(gradeExp === null ? {} : { grade: gradeExp }) };
 const t0 = Date.now();
 const raw = fs.readFileSync(img);
 const buf = await gunzipIfNeeded(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
 const vol = parseNifti(buf);
 const inputZooms = zoomsFromAffine(vol.affine);
 const tempos = {}; let estagio = null, tEst = Date.now();
-const res = await runPipeline(vol, { mode, localization: 'auto', runner, batchLoc: 8, batchSeg: Number(opt('--batch-seg', 2)),
+const res = await runPipeline(vol, { mode, localization: 'auto', runner, batchLoc: 8, batchSeg: Number(opt('--batch-seg', 2)), corrigirPose: !args.includes('--sem-pose'), pose: poseExp,
   onProgress: (p) => { if (p.stage !== estagio) { if (estagio) tempos[estagio] = +((Date.now() - tEst) / 1000).toFixed(1); estagio = p.stage; tEst = Date.now(); } } });
 
 // ---- métricas de qualidade adicionais (não alteram o resultado do pipeline) ----
@@ -73,10 +81,29 @@ if (bb) {
     distZero = Math.sqrt(best) * 0.8;
   }
 }
+// 3b) desfiguração perto da fossa olfatória, medida a partir do centro da localização (que fica no centro do recorte)
+// e por isso independente de a segmentação ter dado certo: distância ao bloco de zeros mais próximo e fração de
+// zeros numa caixa logo abaixo do centro (±9,6 mm para os lados, de 12 mm atrás a 16 mm à frente, de 2,4 a 14,4 mm
+// abaixo), onde ficam a lâmina crivosa e o teto da cavidade nasal. Na grade do pipeline j cresce para a frente e
+// k para cima; com a inclinação corrigida, "abaixo" tem o mesmo sentido anatômico em todos os exames.
+let locDistZero = null, locZeroAbaixo = null;
+{
+  const isZeroBlock = (i, j, k) => { for (let c = -1; c <= 1; c++) for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const x = i + a, y = j + b, w = k + c; if (x < 0 || y < 0 || w < 0 || x >= S || y >= S || w >= S) return false; if (crop[x + S * (y + S * w)] !== 0) return false; } return true; };
+  let best = Infinity;
+  for (let k = 1; k < S - 1; k++) for (let j = 1; j < S - 1; j++) for (let i = 1; i < S - 1; i++) {
+    const d = (i - 48) ** 2 + (j - 48) ** 2 + (k - 48) ** 2;
+    if (d < best && crop[i + S * (j + S * k)] === 0 && isZeroBlock(i, j, k)) best = d;
+  }
+  if (best < Infinity) locDistZero = +(Math.sqrt(best) * 0.8).toFixed(2);
+  let z = 0, n = 0;
+  for (let k = 48 - 18; k <= 48 - 3; k++) for (let j = 48 - 15; j <= 48 + 20; j++) for (let i = 48 - 12; i <= 48 + 12; i++) { n++; if (crop[i + S * (j + S * k)] === 0) z++; }
+  locZeroAbaixo = +(z / n).toFixed(5);
+}
 const R = res.stats.rows;
 // 4) tamanho da cabeça (mesmo código do aplicativo)
-let cabeca = null;
-try { cabeca = medeCabeca(res.t2); } catch (e) { cabeca = { erro: String(e.message || e) }; }
+// (o pipeline já mediu a cabeça antes de corrigir a inclinação; só mede aqui se ele não mediu)
+let cabeca = res.cabeca;
+if (!cabeca) { try { cabeca = medeCabeca(res.t2); } catch (e) { cabeca = { erro: String(e.message || e) }; } }
 
 const out = {
   arquivo: path.basename(img), dims_entrada: vol.dims, voxel_entrada_mm: inputZooms.map((z) => +z.toFixed(4)), reamostrado: res.resampled,
@@ -91,6 +118,8 @@ const out = {
   loc_xyz_08: res.xyz, loc_ras: res.cmRas.slice(0, 3).map((v) => +v.toFixed(2)), loc_roi_nvox: res.locInfo.roiNVoxels,
   recorte_fora_fov_nvox: res.outsideVoxels, recorte_frac_zero: +(zeroCrop / crop.length).toFixed(5),
   bulbo_viz_frac_zero: zeroNear === null ? null : +zeroNear.toFixed(5), bulbo_dist_bloco_zero_mm: distZero === null ? null : +distZero.toFixed(2), bulbo_toca_borda: toca,
+  loc_dist_bloco_zero_mm: locDistZero, loc_zero_abaixo_frac: locZeroAbaixo,
+  pose_arfagem_graus: res.pose.arfagem_graus, pose_giro_graus: res.pose.giro_graus, pose_corrigida: res.pose.corrigida, pose_motivo: res.pose.motivo || '', pose_alvo_graus: res.pose.alvo_graus, pose_versao: res.pose.versao,
   cabeca, tempos, segundos: +((Date.now() - t0) / 1000).toFixed(1),
 };
 fs.writeFileSync(outJson, JSON.stringify(out, null, 1));
