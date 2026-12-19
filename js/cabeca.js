@@ -196,6 +196,25 @@ function segmenta(d, nx, ny, nz, z, lim, P) {
   return { M, corte, kc, nNucleo, area, raio };
 }
 
+// Pose da cabeça na grade: a cavidade craniana é mais comprida (da frente para trás) do que alta, e a direção desse
+// eixo maior, no plano sagital, diz como a cabeça está inclinada em relação à grade (arfagem, o movimento de dizer
+// "sim"). Sai dos momentos de segunda ordem da máscara: 0° = eixo maior paralelo ao eixo ântero-posterior da grade;
+// positivo = a frente da cavidade mais alta que a parte de trás. Conferido girando um mesmo exame em ±20°: a medida
+// acompanhou o giro com erro de 1°. A rede de segmentação é sensível a essa inclinação (ver normativos/README.md).
+export function poseCavidade(M, nx, ny, nz, z) {
+  let n = 0, si = 0, sj = 0, sk = 0, sjj = 0, skk = 0, sjk = 0;
+  for (let k = 0; k < nz; k += 2) for (let j = 0; j < ny; j += 2) {
+    let o = nx * (j + ny * k);
+    for (let i = 0; i < nx; i += 2, o += 2) if (M[o]) { const y = j * z[1], q = k * z[2]; n++; si += i; sj += y; sk += q; sjj += y * y; skk += q * q; sjk += y * q; }
+  }
+  if (n < 1000) return { arfagem: null, razao: null, centro: null };
+  const my = sj / n, mz = sk / n, cyy = sjj / n - my * my, czz = skk / n - mz * mz, cyz = sjk / n - my * mz;
+  const ang = 0.5 * Math.atan2(2 * cyz, cyy - czz) * 180 / Math.PI;
+  const d = Math.sqrt((cyy - czz) * (cyy - czz) + 4 * cyz * cyz), l1 = (cyy + czz + d) / 2, l2 = (cyy + czz - d) / 2;
+  return { arfagem: Math.round(ang * 10) / 10, razao: l2 > 0 ? Math.round(Math.sqrt(l1 / l2) * 100) / 100 : null,
+    centro: [Math.round(si / n), Math.round(my / z[1]), Math.round(mz / z[2])] };
+}
+
 /**
  * t2: { dims, affine, data(Float32Array 0–255) } na grade do pipeline (eixo 2 = inferior→superior).
  * opts: { fator, fatorP5, raioMm, areaCorteMm2, fechaMm, fatorEstab (0 desliga o teste de estabilidade), quedaMaxPct,
@@ -258,8 +277,10 @@ export function medeCabeca(t2, opts = {}) {
   if (bordas.length) alertas.push('cavidade craniana encosta na borda do campo de visão (' + bordas.join(', ') + ')');
   if (corte < 0) alertas.push('forame magno não identificado (medula incluída até o fim da imagem)');
   if (vic < 1000 || vic > 2000) alertas.push('VIC fora da faixa plausível de adultos (1000–2000 mL): conferir a máscara');
+  const pose = poseCavidade(M, nx, ny, nz, z);
   const out = {
     vic_ml: r1(vic), limiar: r1(lim), limiar_1a_passada: r1(lim1), otsu: limOtsu, p5_encefalo: p5, raio_vox: raio,
+    arfagem_cavidade_graus: pose.arfagem, razao_eixos_sagital: pose.razao, centro_cavidade_vox: pose.centro,
     largura_mm: r1((i1 - i0 + 1) * z[0]), comprimento_mm: r1((j1 - j0 + 1) * z[1]), altura_mm: r1((k1 - k0 + 1) * z[2]),
     corte_k: corte, centro_k: kc, nucleo_ml: r1(nNucleo * vox / 1000),
     queda_limiar_pct: queda === null ? null : Math.round(queda * 100) / 100, vic_limiar_alto_ml: vicAlto === null ? null : r1(vicAlto),
