@@ -1,0 +1,9 @@
+file:///home/user/BulboOlf/js/pipeline.js:410
+    if (!cnt) throw new Error('A rede de localização não encontrou a região dos bulbos. Verifique a imagem ou use a localização manual.');
+                    ^
+
+Error: A rede de localização não encontrou a região dos bulbos. Verifique a imagem ou use a localização manual.
+    at runPipeline (file:///home/user/BulboOlf/js/pipeline.js:410:21)
+    at async file:///home/user/BulboOlf/normativos/roda_sujeito.mjs:45:13
+
+Node.js v22.23.5

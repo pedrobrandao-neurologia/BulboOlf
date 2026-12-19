@@ -7,7 +7,8 @@ Uso: python3 monta_dados.py <pasta_resultados> <pasta_saida> [manifesto1.csv,man
   lote_*/qc_visual.csv. Com os manifestos, os exames sem resultado também entram na tabela (excluídos, com o motivo).
   correcoes.csv (id,campo,valor,fonte): correções vindas da verificação independente; campo "excluir" retira o exame
   (o valor é o motivo), qualquer outro campo substitui o valor da coluna (idade, sexo...).
-  cabeca.csv (id,vic_ml,alertas,...): medida da cabeça refeita à parte (so_cabeca.mjs); substitui a do lote.
+  cabeca.csv (id,vic_ml,alertas,arfagem_cavidade_graus,...): medida da cabeça refeita à parte (roda_cabeca.py);
+  substitui a do lote e traz a pose da cabeça na grade em que o exame foi medido.
   pessoas_repetidas.csv (grupo,id,...,ordem_no_grupo): a mesma pessoa em conjuntos diferentes (confere_repetidos.py grupos).
   De cada grupo fica o primeiro exame, na ordem dos manifestos, que não caiu em outra regra de exclusão; os demais saem
   como pessoa_repetida e vão para a tabela de reteste (tipo entre_estudos). Se o sexo declarado diverge entre os
@@ -39,6 +40,7 @@ from collections import Counter
 
 
 QUEDA_MAX = 5.0  # % — o mesmo limite de CABECA_PARAMS.quedaMaxPct em js/cabeca.js
+POSE = ('pose_arfagem_graus', 'pose_giro_graus', 'pose_corrigida', 'pose_versao')
 
 
 def le(f):
@@ -86,9 +88,16 @@ def main():
             r['lote'] = lote
             # volume médio dos 4 modelos de cada plano (ordem dos modelos: 4 axiais, 4 coronais, 4 sagitais)
             r['vol_axial_mm3'] = r['vol_coronal_mm3'] = r['vol_sagital_mm3'] = r['vol_mediana_modelos_mm3'] = ''
+            # pose da cabeça medida pelo pipeline e giro aplicado (vazio nos lotes anteriores à correção de inclinação)
+            for k in POSE:
+                r.setdefault(k, '')
             jf = os.path.join(os.path.dirname(f), 'json', r['id'] + '.json')
             if os.path.exists(jf):
-                pm = acha(json.load(open(jf)), 'OB_total_vol_por_modelo')
+                J = json.load(open(jf))
+                for k in POSE:
+                    v = acha(J, k)
+                    r[k] = '' if v is None else (int(v) if isinstance(v, bool) else v)
+                pm = acha(J, 'OB_total_vol_por_modelo')
                 if pm and len(pm) == 12:
                     r['vol_axial_mm3'], r['vol_coronal_mm3'], r['vol_sagital_mm3'] = [round(statistics.mean(pm[k:k + 4]), 2) for k in (0, 4, 8)]
                     r['vol_mediana_modelos_mm3'] = round(statistics.median(pm), 2)
@@ -113,6 +122,7 @@ def main():
             rows[r['id']] = v
     for r in rows.values():
         c = cabeca.get(r['id'])
+        r['arfagem_cavidade_graus'] = (c or {}).get('arfagem_cavidade_graus', '')
         if c and not c.get('erro'):
             r['vic_ml'], r['cabeca_alertas'] = c.get('vic_ml', ''), c.get('alertas', '')
             for k in ('largura_mm', 'comprimento_mm', 'altura_mm', 'queda_limiar_pct'):
