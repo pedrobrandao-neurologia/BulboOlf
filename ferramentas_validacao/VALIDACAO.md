@@ -40,3 +40,20 @@ a sugestão automática escolhe a T2 SPACE 0,8 iso; localizador e série com fat
 O NIfTI convertido passa pela reorientação LAS, normalização e reamostragem do pipeline sem alteração de código.
 
 Scripts em `dicom/` (`bash roda_validacao.sh <pasta_de_trabalho>`; requer pydicom, nibabel, python-gdcm, dcm2niix, node).
+
+## Correção da inclinação da cabeça (19/12/2026)
+
+Etapa acrescentada ao porte (`preparaT2` em `js/pipeline.js`); não existe no código original. As verificações de
+equivalência acima valem com a correção desligada (`corrigirPose: false`, opção *Não corrigir* no app).
+
+| Verificação | Resultado |
+| --- | --- |
+| Mesmo exame (ds007182 sub-018), pose medida de −19° a 40° sem correção | 0 / 5,6 / 43,0 / 60,4 / 59,9 / 58,9 / 52,7 mm³ (`normativos/resultados/experimento_giro.csv`) |
+| Medida da pose × giro aplicado ao mesmo exame (passos de 10°) | −18,6 / −8,9 / 0,4 / 10,3 / 20,3 / 30,4 / 40,4°: erro ≤ 1° |
+| Exame girado 20° para baixo (5,6 mm³) com a correção | 53,2 mm³ (alvo 20°, trilinear, na validação inicial) |
+| Interpolação cúbica: transformação identidade / função quadrática a meio voxel | erro 0 / 1×10⁻⁵ |
+| Pipeline final (26°, cúbica, grade LAS), ds007182 sub-018 e ds005595 sub-059 | 63,5 mm³ (sem correção 60,4) e 23,6 mm³ (sem correção 4,1) |
+| Navegador × Node: grade reaberta pelo app (`prep` com a pose guardada), ds007182 sub-018 | mesmas dimensões (313×395×395) e mesmo affine; o centro da localização cai no mesmo ponto do aparelho |
+
+Com a pose igual ao alvo e exame de 0,8 mm, a reamostragem é a identidade e a grade é a do código original (LAS).
+
