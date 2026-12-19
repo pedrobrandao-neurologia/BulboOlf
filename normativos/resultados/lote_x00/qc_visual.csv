@@ -1,0 +1,29 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC02_struct02-run01,ok,ok,duvida,ok,parcial,contorno direito fragmentado em dois pedaços nos cortes coronais e no sagital
+ds001740_09,ok,ok,ok,ok,ok,
+ds001771_19,ok,duvida,duvida,desfigurada,falha,região zerada logo à frente da fossa olfatória (axial e sagital); contornos de 1 a 2 voxels
+ds002382_18,ok,ok,duvida,ok,parcial,contorno direito fragmentado em pontos ao longo do sulco
+ds002382_45,ok,ok,ok,ok,ok,
+ds003465_f1342ku,ok,duvida,duvida,outro,parcial,faixa zerada cerca de 5 mm abaixo da fossa sem atingi-la claramente; contornos pequenos e fragmentados
+ds003653_719327,ok,ok,ok,ok,ok,
+ds003701_068,ok,ok,ok,desfigurada,falha,faixa zerada imediatamente abaixo dos bulbos nos cortes coronais y=45 a 52
+ds003701_127,ok,ok,ok,ok,ok,
+ds003701_136,ok,ok,ok,ok,ok,
+ds003717_21,ok,duvida,duvida,ok,parcial,direito com poucos voxels e esquerdo fragmentado em vários pedaços
+ds003717_42,ok,ok,ok,ok,ok,
+ds003814_ident02_run03,ok,ok,ok,ok,ok,
+ds004285_14,ok,ok,ok,ok,ok,
+ds004285_23,ok,ok,ok,ok,ok,
+ds004285_40,ok,ok,ok,ok,ok,
+ds005595_046,ok,ok,ok,ok,ok,
+ds005595_063,ok,ok,ok,ok,ok,
+ds005595_086,ok,duvida,ok,ok,parcial,contorno esquerdo reduzido a pontos isolados no coronal e no sagital
+ds005595_104,ok,ok,ok,ok,ok,
+ds005595_105,ok,ok,ok,ok,ok,
+ds005595_129,ok,ok,ok,ok,ok,
+ds005595_137,ok,ok,ok,ok,ok,
+ds005595_164,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado em pontos no sagital
+ds005595_187,ok,ok,ok,ok,ok,
+ds005595_194,ok,ok,ok,ok,ok,
+ds007182_013,ok,ok,ok,ok,ok,
+ds008826_AgoBurn,ok,duvida,duvida,outro,parcial,contornos de um voxel por lado; cunha zerada no coronal amplo chega perto da linha média na altura da fossa

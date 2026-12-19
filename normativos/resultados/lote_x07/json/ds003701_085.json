@@ -1,0 +1,109 @@
+{
+ "arquivo": "t2.nii.gz",
+ "dims_entrada": [
+  208,
+  300,
+  320
+ ],
+ "voxel_entrada_mm": [
+  0.83,
+  0.85,
+  0.85
+ ],
+ "reamostrado": true,
+ "dims_08": [
+  223,
+  324,
+  340
+ ],
+ "eixos_grade": "RAS",
+ "n_modelos": 12,
+ "modo": "all",
+ "OB_E_vol_mm3": 0,
+ "OB_D_vol_mm3": 0,
+ "OB_total_vol_mm3": 0,
+ "OB_E_nvox": 0,
+ "OB_D_nvox": 0,
+ "OB_E_int": null,
+ "OB_D_int": null,
+ "OB_E_entropia": 0.0864,
+ "OB_D_entropia": 0.0411,
+ "OB_total_entropia": 0.081,
+ "OB_E_cv": 1.2806,
+ "OB_D_cv": 2.0872,
+ "OB_total_cv": 1.8374,
+ "OB_total_vol_por_modelo": [
+  0,
+  0,
+  0,
+  0,
+  1.024,
+  0,
+  0.512,
+  2.048,
+  0,
+  9.728,
+  9.216,
+  0
+ ],
+ "dist_loc_seg": null,
+ "alerta": "Nenhum OB aparente",
+ "loc_xyz_08": [
+  112,
+  212,
+  140
+ ],
+ "loc_ras": [
+  0.84,
+  53.91,
+  -35.35
+ ],
+ "loc_roi_nvox": 9,
+ "recorte_fora_fov_nvox": 0,
+ "recorte_frac_zero": 0.1919,
+ "bulbo_viz_frac_zero": null,
+ "bulbo_dist_bloco_zero_mm": null,
+ "bulbo_toca_borda": null,
+ "loc_dist_bloco_zero_mm": 12.75,
+ "loc_zero_abaixo_frac": 0.14819,
+ "pose_arfagem_graus": 21.3,
+ "pose_giro_graus": 0,
+ "pose_corrigida": false,
+ "pose_motivo": "volume da cavidade craniana fora do plausível",
+ "pose_alvo_graus": 26,
+ "pose_versao": 2,
+ "cabeca": {
+  "vic_ml": 3016.8,
+  "limiar": 22,
+  "limiar_1a_passada": 22,
+  "otsu": 44,
+  "p5_encefalo": 32,
+  "raio_vox": 5,
+  "arfagem_cavidade_graus": 21.3,
+  "razao_eixos_sagital": 1.24,
+  "centro_cavidade_vox": [
+   112,
+   146,
+   186
+  ],
+  "largura_mm": 175.2,
+  "comprimento_mm": 185.6,
+  "altura_mm": 177.6,
+  "corte_k": 59,
+  "centro_k": 189,
+  "nucleo_ml": 2055.2,
+  "queda_limiar_pct": 10.84,
+  "vic_limiar_alto_ml": 2689.9,
+  "alertas": [
+   "medida instável: o volume cai 10,8% quando o limiar sobe 25% (máscara vazando para fora do crânio, ou imagem com movimento ou ruído)",
+   "VIC fora da faixa plausível de adultos (1000–2000 mL): conferir a máscara"
+  ],
+  "versao": 2
+ },
+ "tempos": {
+  "pre": 9.4,
+  "loc": 90.9,
+  "seg": 346.2
+ },
+ "segundos": 447
+}
