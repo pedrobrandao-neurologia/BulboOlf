@@ -1,0 +1,5 @@
+id,campo,valor,fonte
+ds004285_78,idade,25,"Tabela do laboratório (github.com/jpeelle/motion-feedback, data/participants.csv: young, 25, F), que reproduz a Tabela 1 do preprint (doi:10.1101/2023.01.12.523791); o participants.tsv do OpenNeuro traz 77. Conferido nas duas fontes em 19/12/2026."
+ds004285_16,sexo,F,Mesma tabela do laboratório (F); o participants.tsv do OpenNeuro traz M. Só com F a contagem por sexo fecha com a Tabela 1 do preprint.
+ds004466_CISC31734,idade,24,"Planilha do projeto no OSF (osf.io/ycqgd) traz 24; o participants.tsv traz 34. Média e DP de idade dos 25 controles só fecham com o artigo (35,08 e 14,14; doi:10.1038/s41597-023-02664-4) usando 24. Achado do verificador independente."
+ds001740_09,excluir,pessoa_repetida,"Mesma pessoa de ds001771_32 (exames com 11 meses de intervalo), identificada por comparação de imagens pelo verificador independente e por confere_repetidos.py."

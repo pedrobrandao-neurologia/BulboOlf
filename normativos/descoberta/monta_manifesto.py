@@ -3,7 +3,8 @@ monta_manifesto.py — junta os manifestos por conjunto (descoberta/manifestos/<
 Regra por linha: saudavel=1, ok_protocolo=1, sexo F ou M, idade numérica de 18 anos ou mais. Regra por conjunto: a
 tabela CONJUNTOS abaixo (decisão registrada em normativos/README.md). Um exame por pessoa.
 Uso: python3 monta_manifesto.py <pasta_manifestos> <saida.csv> [--so ds1,ds2] [--sem ds3,ds4] [--exceto arquivo_com_ids_ja_listados.csv]
-(a primeira leva foi montada com --sem ds004285,ds001740,ds008826; a segunda, com --so ds004285,ds001740,ds008826)
+(a primeira leva foi montada com --sem ds004285,ds001740,ds008826; a segunda, com --so ds004285,ds001740;
+a terceira, manifesto_onda3.csv, traz ds008826 com o T2 rec-norm, isto é, com Prescan Normalize, da sessão pre)
 """
 import csv
 import hashlib
