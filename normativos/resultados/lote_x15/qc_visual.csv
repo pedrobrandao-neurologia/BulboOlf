@@ -1,0 +1,29 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC06_struct02-run03,ok,ok,ok,ok,ok,
+ds001740_16,ok,ok,ok,ok,ok,
+ds002382_27,ok,ok,ok,ok,ok,
+ds002382_61,ok,ok,ok,ok,ok,
+ds003404_C40,ok,ok,ok,ok,ok,
+ds003465_f5386yx,ok,ok,ok,ok,ok,
+ds003653_719311,ok,ok,ok,ok,ok,
+ds003653_719331,ok,ok,ok,ok,ok,
+ds003653_720314,ok,ok,ok,ok,ok,
+ds003701_075,ok,ok,duvida,ok,parcial,"Contorno direito mínimo (pontos isolados), possível subsegmentação; cabeça inclinada"
+ds003701_090,sem_rotulo,ausente,ausente,desfigurada,falha,"Sem contorno; bloco zerado de borda reta logo abaixo da fossa e, no sagital, alcançando a parte anterior do sulco olfatório"
+ds003701_109,ok,ok,ok,ok,ok,
+ds003717_43,ok,duvida,ok,ruido,parcial,Imagem ruidosa; contorno esquerdo pequeno e bulbo esquerdo pouco definido
+ds003814_ident10_run02,ok,ok,ok,ok,ok,
+ds004285_63,ok,ok,ok,ok,ok,
+ds004285_70,ok,duvida,ok,ok,parcial,"Contorno esquerdo só em dois cortes posteriores, possível subsegmentação"
+ds005595_013,ok,ok,ok,ok,ok,
+ds005595_018,ok,ausente,duvida,ok,parcial,"Esquerdo sem contorno e bulbo esquerdo não distinguível com segurança; cabeça muito inclinada, contorno direito junto à linha média"
+ds005595_026,ok,ok,ok,ok,ok,
+ds005595_068,ok,ok,ok,ruido,parcial,"Imagem ruidosa, sem impedir a leitura; contornos sobre os bulbos"
+ds005595_109,ok,ok,ok,ok,ok,
+ds005595_170,ok,ok,ok,ok,ok,
+ds005595_177,ok,ok,ok,ok,ok,
+ds005595_190,ok,ok,ok,ok,ok,
+ds007182_020,ok,ok,ok,ok,ok,
+ds007862_pnr579,ok,ok,ok,ok,ok,
+ds008826_KindVow,ok,duvida,duvida,ok,parcial,Contornos mínimos nos dois lados; imagem pouco nítida e bulbos mal distinguíveis
+ds008826_LowAnna,ok,duvida,ok,ok,parcial,"Contorno esquerdo pequeno e alto, em parte sobre o líquor do sulco"
