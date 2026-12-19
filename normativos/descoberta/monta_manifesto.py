@@ -2,7 +2,8 @@
 monta_manifesto.py — junta os manifestos por conjunto (descoberta/manifestos/<ds>.csv) na lista de exames a processar.
 Regra por linha: saudavel=1, ok_protocolo=1, sexo F ou M, idade numérica de 18 anos ou mais. Regra por conjunto: a
 tabela CONJUNTOS abaixo (decisão registrada em normativos/README.md). Um exame por pessoa.
-Uso: python3 monta_manifesto.py <pasta_manifestos> <saida.csv> [--so ds1,ds2] [--exceto arquivo_com_ids_ja_listados.csv]
+Uso: python3 monta_manifesto.py <pasta_manifestos> <saida.csv> [--so ds1,ds2] [--sem ds3,ds4] [--exceto arquivo_com_ids_ja_listados.csv]
+(a primeira leva foi montada com --sem ds004285,ds001740,ds008826; a segunda, com --so ds004285,ds001740,ds008826)
 """
 import csv
 import hashlib
@@ -14,6 +15,8 @@ CONJUNTOS = {
     'ds005595': 1, 'ds002382': 1, 'ds003717': 1, 'ds003653': 1, 'ds001771': 1, 'ds004466': 1, 'ds003465': 1,
     'ds007182': 1, 'ds000113': 1, 'ds004078': 1, 'ds007862': 1, 'ds000224': 1, 'ds003814': 1, 'ds003404': 1,
     'ds003452': 1, 'ds003701': 2,
+    # segunda leva (use --so): adultos de meia-idade e idosos; ver ressalvas em normativos/README.md
+    'ds004285': 3, 'ds001740': 3, 'ds008826': 3,
 }
 # pessoas que aparecem em dois conjuntos: fica a do conjunto listado primeiro
 DUPLICADOS = [('ds003465', 'ds003452')]
@@ -33,11 +36,12 @@ def main():
     exceto = set()
     if '--so' in sys.argv:
         so = set(sys.argv[sys.argv.index('--so') + 1].split(','))
+    sem = set(sys.argv[sys.argv.index('--sem') + 1].split(',')) if '--sem' in sys.argv else set()
     if '--exceto' in sys.argv:
         exceto = {r['id'] for r in csv.DictReader(open(sys.argv[sys.argv.index('--exceto') + 1], newline=''))}
     linhas, vistos = [], {}
     for ds, pri in CONJUNTOS.items():
-        if so and ds not in so:
+        if (so and ds not in so) or ds in sem:
             continue
         f = os.path.join(pasta, ds + '.csv')
         if not os.path.exists(f):
