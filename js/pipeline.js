@@ -12,21 +12,39 @@
 //   [image_utils.clean_seg] componentes conexos -> bulbo esquerdo (1) / direito (2)
 //   [stats.calculate_stats] volumes, intensidades, entropia e CV entre modelos
 //
-// Uma etapa NÃO existe no código original: a correção da inclinação da cabeça (ver POSE_PARAMS e matrizPose).
-// Sem ela (opts.corrigirPose = false) o resultado é idêntico ao do código original.
+// Uma etapa NÃO existe no código original: a correção da inclinação da cabeça (ver POSE_PARAMS e matrizPose), que é
+// o padrão do app e das normas. Sem ela (opts.corrigirPose = false) o resultado é idêntico ao do código original.
 
 import { zoomsFromAffine } from './nifti.js';
 import { medeCabeca } from './cabeca.js';
 
-// Inclinação da cabeça (arfagem). A rede foi treinada com a cabeça numa faixa de inclinação e falha fora dela: o
-// mesmo exame, girado 20 graus com a frente para baixo, teve o volume medido reduzido de 60 para 6 mm³ (modelos
-// sagitais zerados); girado 20 graus com a frente para cima, não mudou. O código original só realinha a imagem aos
-// eixos do aparelho quando precisa mudar a resolução; um exame que já vem em 0,8 mm entra na rede na grade em que foi
-// adquirido, e protocolos com a grade inclinada (ou cabeças muito fletidas) caem fora da faixa.
-// A pose é medida pela arfagem do eixo maior da cavidade craniana (cabeca.js, poseCavidade). Se estiver fora de
-// [minGraus, maxGraus], a imagem é reamostrada uma única vez, a partir dos dados originais, numa grade em que a pose
-// vale alvoGraus. Os limites vêm dos exames públicos usados nas normas (normativos/README.md).
-export const POSE_PARAMS = { alvoGraus: 20, minGraus: 10, maxGraus: 32, versao: 1 };
+// Inclinação da cabeça (arfagem). As redes foram treinadas com a cabeça numa faixa de inclinação e o volume medido
+// depende dela: o mesmo exame, girado 20 graus com a frente para baixo, teve o volume reduzido de 60 para 6 mm³
+// (modelos sagitais zerados). O código original só realinha a imagem aos eixos do aparelho quando precisa mudar a
+// resolução; um exame que já vem em 0,8 mm entra na rede na grade em que foi adquirido, e protocolos com a grade
+// inclinada (ou cabeças muito fletidas) dão volumes subestimados.
+// Aqui a pose é medida pela arfagem do eixo maior da cavidade craniana (cabeca.js, poseCavidade) e TODO exame é
+// reamostrado uma única vez, a partir dos dados originais, numa grade de 0,8 mm em que a pose vale alvoGraus
+// (minGraus = maxGraus = alvoGraus; com minGraus < maxGraus só os exames fora da faixa seriam corrigidos).
+//   alvoGraus     pose em que o volume medido foi máximo e a concordância entre os modelos, melhor (calibração em
+//                 16 exames públicos girados para 8, 14, 20, 26, 32 e 38 graus — normativos/README.md)
+//   ordem         interpolação da reamostragem: 3 = cúbica de Catmull-Rom (borra menos que a trilinear)
+//   grade         orientação da grade corrigida: 'LAS', a dos exames de 0,8 mm com que as redes foram treinadas
+//   quedaMaxPct, razaoMin, limitesGraus   quando a medida da pose não é confiável (máscara da cavidade instável ou
+//                 cortada, corte sagital quase redondo, ângulo absurdo) o exame NÃO é girado e sai marcado
+// As normas (normas/normas_bulbo.json) foram feitas com estes mesmos parâmetros.
+export const POSE_PARAMS = { alvoGraus: 26, minGraus: 26, maxGraus: 26, ordem: 3, grade: 'LAS', quedaMaxPct: 15, razaoMin: 1.15, limitesGraus: [-20, 60], versao: 2 };
+
+/** Motivo pelo qual a pose medida não serve para corrigir a inclinação ('' = serve). c = saída de medeCabeca. */
+export function poseNaoConfiavel(c, PP = POSE_PARAMS) {
+  if (!c || typeof c.arfagem_cavidade_graus !== 'number' || !c.centro_cavidade_vox) return 'pose não medida';
+  if (c.arfagem_cavidade_graus < PP.limitesGraus[0] || c.arfagem_cavidade_graus > PP.limitesGraus[1]) return 'ângulo medido fora do plausível';
+  if (typeof c.razao_eixos_sagital === 'number' && c.razao_eixos_sagital < PP.razaoMin) return 'cavidade craniana quase redonda no corte sagital (eixo maior mal definido)';
+  if (typeof c.queda_limiar_pct === 'number' && c.queda_limiar_pct > PP.quedaMaxPct) return 'máscara da cavidade craniana instável';
+  if (typeof c.vic_ml === 'number' && (c.vic_ml < 1000 || c.vic_ml > 2000)) return 'volume da cavidade craniana fora do plausível';
+  if ((c.alertas || []).some((a) => a.startsWith('cavidade craniana encosta na borda'))) return 'cavidade craniana cortada pelo campo de visão';
+  return '';
+}
 
 export const LOC_MODELS = [
   { name: 'v1_split_4_FastSurferCNN_axial', plane: 'axial' },
@@ -437,13 +455,14 @@ export function computeStats({ labels, crop, cropDims, cropAffine, perModel, cmR
 }
 
 /**
- * Pré-processamento: reorienta (LAS), normaliza as intensidades, reamostra para 0,8 mm se preciso, mede a cabeça e
- * corrige a inclinação se a pose estiver fora da faixa. Devolve a grade em que as redes rodam.
+ * Pré-processamento: reorienta (LAS), normaliza as intensidades, mede a cabeça e leva a imagem para a grade de 0,8 mm
+ * em que as redes rodam, com a inclinação da cabeça corrigida (ver POSE_PARAMS).
  * opts: { cabeca: false para não medir a cabeça (e, com isso, não corrigir a pose),
  *         corrigirPose: false para não corrigir a inclinação (comportamento do código original),
  *         poseFixa: { corrigida, giro_graus, centro_vox } — repete a correção já feita num processamento anterior, sem
  *                   medir de novo (usado para reabrir a grade do pipeline de um exame já segmentado) }
  * Com correção, t2.affine fica no "mundo virtual" (o mundo do aparelho girado por V); V leva do aparelho ao virtual.
+ * pose.motivo diz por que um exame não foi corrigido ('' quando foi, ou quando a correção está desligada).
  */
 export function preparaT2(native, opts = {}, P = () => {}) {
   P('pre', 0, 'Reorientando (LAS) e normalizando intensidades');
@@ -452,26 +471,33 @@ export function preparaT2(native, opts = {}, P = () => {}) {
   const inputZooms = zoomsFromAffine(conf.affine);
   let t2 = conf, resampled = false;
   if (needsResample(conf.affine)) { P('pre', 0.5, 'Reamostrando para 0,8 mm isotrópico'); t2 = resampleToOutput(conf, [0.8, 0.8, 0.8]); resampled = true; }
-  // tamanho da cabeça e pose, medidos na grade que a rede veria
-  let cabeca = null, V = null;
+  // tamanho da cabeça e pose, medidos na grade do código original
+  let cabeca = null, V = null, aplicar = false;
   const PP = { ...POSE_PARAMS, ...(opts.pose || {}) }; // opts.pose só é usado nos experimentos de calibração
-  const pose = { arfagem_graus: null, giro_graus: 0, corrigida: false, centro_vox: null, faixa: [PP.minGraus, PP.maxGraus], alvo_graus: PP.alvoGraus, versao: PP.versao };
+  const pose = { arfagem_graus: null, giro_graus: 0, corrigida: false, motivo: '', centro_vox: null, faixa: [PP.minGraus, PP.maxGraus], alvo_graus: PP.alvoGraus, versao: PP.versao };
   const fixa = opts.poseFixa;
   if (fixa) {
-    Object.assign(pose, { arfagem_graus: fixa.arfagem_graus ?? null, giro_graus: fixa.corrigida ? fixa.giro_graus : 0, centro_vox: fixa.centro_vox || null });
+    Object.assign(pose, { arfagem_graus: fixa.arfagem_graus ?? null, giro_graus: fixa.corrigida ? fixa.giro_graus : 0, centro_vox: fixa.centro_vox || null, motivo: fixa.motivo || '' });
+    aplicar = !!fixa.corrigida && !!fixa.centro_vox;
   } else if (opts.cabeca !== false) {
     P('pre', 0.6, 'Medindo a cabeça');
     try { cabeca = medeCabeca(t2); } catch (e) { cabeca = { erro: e.message || String(e), alertas: [] }; }
     if (typeof cabeca.arfagem_cavidade_graus === 'number') { pose.arfagem_graus = cabeca.arfagem_cavidade_graus; pose.centro_vox = cabeca.centro_cavidade_vox; }
-    if (opts.corrigirPose !== false && pose.arfagem_graus !== null && (pose.arfagem_graus < PP.minGraus || pose.arfagem_graus > PP.maxGraus)) {
-      pose.giro_graus = Math.round((PP.alvoGraus - pose.arfagem_graus) * 10) / 10;
+    if (opts.corrigirPose !== false) {
+      pose.motivo = poseNaoConfiavel(cabeca, PP);
+      const sempre = PP.minGraus >= PP.maxGraus;
+      if (!pose.motivo && (sempre || pose.arfagem_graus < PP.minGraus || pose.arfagem_graus > PP.maxGraus)) {
+        pose.giro_graus = Math.round((PP.alvoGraus - pose.arfagem_graus) * 10) / 10;
+        aplicar = true;
+      }
     }
   }
-  if (pose.giro_graus !== 0 && pose.centro_vox) {
+  if (aplicar) {
     P('pre', 0.8, 'Corrigindo a inclinação da cabeça');
     V = matrizPose(t2.affine, pose.centro_vox, pose.giro_graus);
     t2 = resampleToOutput({ dims: conf.dims, affine: matMul(V, conf.affine), data: conf.data }, [0.8, 0.8, 0.8], PP.ordem || 1);
-    resampled = true; pose.corrigida = true;
+    if (PP.grade === 'LAS') t2 = reorientLAS(t2); // a orientação de grade dos exames de 0,8 mm do treinamento
+    resampled = resampled || pose.giro_graus !== 0; pose.corrigida = true;
   } else pose.giro_graus = 0;
   return { t2, resampled, inputZooms, cabeca, pose, V };
 }
