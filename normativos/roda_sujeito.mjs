@@ -1,5 +1,6 @@
 // roda_sujeito.mjs — executa o MESMO js/pipeline.js do aplicativo fora do navegador (Node + ONNX Runtime nativo).
-// Uso: node roda_sujeito.mjs <t2.nii[.gz]> <saida.json> [--labels saida_labels.nii.gz] [--qc pasta_qc] [--mode all|1..4] [--threads N]
+// Uso: node roda_sujeito.mjs <t2.nii[.gz]> <saida.json> [--labels saida_labels.nii.gz] [--qc pasta_qc] [--mode all|1..4] [--threads N] [--sem-pose] [--pose-alvo G]
+// --sem-pose desliga a correção da inclinação da cabeça (resultado idêntico ao do código original).
 // Grava volumes, estatísticas do ensemble e métricas de qualidade (inclusive checagem de desfiguração perto do bulbo).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,13 +37,16 @@ async function runner(name, input, n) {
   return d instanceof Float32Array ? d : Float32Array.from(d);
 }
 
+// --pose-alvo G: experimento de calibração — leva a cabeça à pose G (graus), seja qual for a pose de origem
+const alvoExp = opt('--pose-alvo', null);
+const poseExp = alvoExp === null ? undefined : { alvoGraus: Number(alvoExp), minGraus: Number(alvoExp), maxGraus: Number(alvoExp) };
 const t0 = Date.now();
 const raw = fs.readFileSync(img);
 const buf = await gunzipIfNeeded(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
 const vol = parseNifti(buf);
 const inputZooms = zoomsFromAffine(vol.affine);
 const tempos = {}; let estagio = null, tEst = Date.now();
-const res = await runPipeline(vol, { mode, localization: 'auto', runner, batchLoc: 8, batchSeg: Number(opt('--batch-seg', 2)),
+const res = await runPipeline(vol, { mode, localization: 'auto', runner, batchLoc: 8, batchSeg: Number(opt('--batch-seg', 2)), corrigirPose: !args.includes('--sem-pose'), pose: poseExp,
   onProgress: (p) => { if (p.stage !== estagio) { if (estagio) tempos[estagio] = +((Date.now() - tEst) / 1000).toFixed(1); estagio = p.stage; tEst = Date.now(); } } });
 
 // ---- métricas de qualidade adicionais (não alteram o resultado do pipeline) ----
@@ -75,8 +79,9 @@ if (bb) {
 }
 const R = res.stats.rows;
 // 4) tamanho da cabeça (mesmo código do aplicativo)
-let cabeca = null;
-try { cabeca = medeCabeca(res.t2); } catch (e) { cabeca = { erro: String(e.message || e) }; }
+// (o pipeline já mediu a cabeça antes de corrigir a inclinação; só mede aqui se ele não mediu)
+let cabeca = res.cabeca;
+if (!cabeca) { try { cabeca = medeCabeca(res.t2); } catch (e) { cabeca = { erro: String(e.message || e) }; } }
 
 const out = {
   arquivo: path.basename(img), dims_entrada: vol.dims, voxel_entrada_mm: inputZooms.map((z) => +z.toFixed(4)), reamostrado: res.resampled,
@@ -91,6 +96,7 @@ const out = {
   loc_xyz_08: res.xyz, loc_ras: res.cmRas.slice(0, 3).map((v) => +v.toFixed(2)), loc_roi_nvox: res.locInfo.roiNVoxels,
   recorte_fora_fov_nvox: res.outsideVoxels, recorte_frac_zero: +(zeroCrop / crop.length).toFixed(5),
   bulbo_viz_frac_zero: zeroNear === null ? null : +zeroNear.toFixed(5), bulbo_dist_bloco_zero_mm: distZero === null ? null : +distZero.toFixed(2), bulbo_toca_borda: toca,
+  pose_arfagem_graus: res.pose.arfagem_graus, pose_giro_graus: res.pose.giro_graus, pose_corrigida: res.pose.corrigida, pose_versao: res.pose.versao,
   cabeca, tempos, segundos: +((Date.now() - t0) / 1000).toFixed(1),
 };
 fs.writeFileSync(outJson, JSON.stringify(out, null, 1));
