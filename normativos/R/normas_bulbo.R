@@ -8,7 +8,7 @@
 # Modelo: volume = b0 + b_idade*(idade - c_idade) + b_sexoM*(sexo == "M") + b_vic*(VIC - c_vic) + erro,
 # com intercepto aleatório por conjunto de dados (lme4). O escore z de um exame novo usa os efeitos fixos e o
 # desvio-padrão total (entre conjuntos + residual), porque um exame novo vem de um aparelho que não está na amostra.
-# Termos extras (idade², idade×sexo) só entram se melhorarem o BIC do modelo linear.
+# Termos extras (idade², idade×sexo) só entram se baixarem o BIC do modelo linear em mais de 2 unidades (MARGEM_BIC).
 
 suppressPackageStartupMessages({ library(lme4); library(mgcv); library(quantreg); library(ggplot2); library(jsonlite) })
 invisible(suppressWarnings(Sys.setlocale("LC_CTYPE", "C.UTF-8"))); options(width = 220)
@@ -50,13 +50,17 @@ c_idade <- 50; c_vic <- round(mean(dv$vic_ml), 0)
 for (x in c("d", "dv")) { t <- get(x); t$idc <- t$idade - c_idade; t$vicc <- (t$vic_ml - c_vic) / 100; assign(x, t) }  # VIC em centenas de mL
 diz(sprintf("\n== Modelos (idade centrada em %d anos; VIC centrado em %d mL, em unidades de 100 mL) ==", c_idade, c_vic))
 
+MARGEM_BIC <- 2
 escolhe <- function(y, dados, com_vic) {
   base <- if (com_vic) "idc + sexo + vicc" else "idc + sexo"
   cand <- c(linear = base, quadratico = paste(base, "+ I(idc^2)"), interacao = paste(base, "+ idc:sexo"))
   fits <- lapply(cand, function(f) lm(as.formula(paste(y, "~", f)), dados))
   bic <- sapply(fits, BIC)
+  # um termo extra só entra se baixar o BIC em mais de MARGEM_BIC unidades; diferença menor que 2 não é evidência
+  # (Kass e Raftery, 1995), e sem a margem três exames a mais ou a menos trocavam a forma de um dos modelos
+  melhor <- if (min(bic[-1]) < bic[["linear"]] - MARGEM_BIC) names(which.min(bic[-1])) else "linear"
   g <- gam(as.formula(paste(y, "~ s(idc) + sexo", if (com_vic) "+ vicc" else "")), data = dados, method = "REML")
-  list(bic = bic, melhor = names(which.min(bic)), fits = fits, edf_idade = summary(g)$s.table[1, "edf"], aic_gam = AIC(g), aic_linear = AIC(fits$linear))
+  list(bic = bic, melhor = melhor, fits = fits, edf_idade = summary(g)$s.table[1, "edf"], aic_gam = AIC(g), aic_linear = AIC(fits$linear))
 }
 ajusta <- function(y, dados, com_vic, forma) {
   fx <- paste(if (com_vic) "idc + sexo + vicc" else "idc + sexo", if (forma == "quadratico") "+ I(idc^2)" else "", if (forma == "interacao") "+ idc:sexo" else "")
@@ -80,10 +84,16 @@ for (nm in names(medidas)) {
   y <- medidas[[nm]]
   s1 <- escolhe(y, dv, TRUE); s0 <- escolhe(y, d, FALSE)
   if (nm == "total") {
-    diz("Seleção da forma (BIC, modelo linear simples), volume total com VIC:"); mostra(round(s1$bic, 1))
+    diz("Seleção da forma (BIC do modelo linear simples; um termo extra só entra se baixar o BIC em mais de ", MARGEM_BIC, " unidades), volume total:")
+    mostra(round(rbind(com_vic = s1$bic, sem_vic = s0$bic), 1))
     diz(sprintf("GAM s(idade): edf = %.2f; AIC GAM %.1f × linear %.1f", s1$edf_idade, s1$aic_gam, s1$aic_linear))
     forma1 <- s1$melhor; forma0 <- s0$melhor
     diz("Forma escolhida: com VIC = ", forma1, "; sem VIC = ", forma0, " (a mesma forma é usada para esquerdo e direito)")
+    # registro do termo que mais se aproximou de entrar: idade × sexo no modelo sem VIC
+    mi <- lmer(total ~ idc * sexo + (1 | conjunto), d, REML = TRUE); ci_i <- summary(mi)$coefficients["idc:sexoM", ]
+    bm <- sapply(c(linear = "idc + sexo", interacao = "idc * sexo"), function(f) BIC(lmer(as.formula(paste("total ~", f, "+ (1 | conjunto)")), d, REML = FALSE)))
+    diz(sprintf("Termo idade × sexo no modelo sem VIC (não incluído): %.4f mm³/ano a mais de queda nos homens (EP %.4f; t = %.2f); BIC do modelo misto (ML): linear %.1f × interação %.1f",
+      ci_i[["Estimate"]], ci_i[["Std. Error"]], ci_i[["t value"]], bm[["linear"]], bm[["interacao"]]))
   }
   modelos[[nm]] <- list(com_vic = ajusta(y, dv, TRUE, forma1), sem_vic = ajusta(y, d, FALSE, forma0))
   for (v in c("com_vic", "sem_vic")) {

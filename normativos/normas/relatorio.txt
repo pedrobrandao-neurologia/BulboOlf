@@ -1,0 +1,306 @@
+== Amostra ==
+Exames processados: 802; incluídos: 577; com volume intracraniano válido: 514
+Exclusões por motivo:
+
+        erro_localizacao inclinacao_nao_corrigida          medida_instavel          pessoa_repetida          qc_visual_falha       sem_bulbo_rotulado         sexo_conflitante 
+                      14                        9                      156                       20                       19                        5                        2 
+         conjunto   n mulheres idade_min idade_mediana idade_max total_media total_dp vic_media
+ds000113 ds000113  16        6      22.5          27.5      37.5        45.7     13.8      1463
+ds000224 ds000224   9        5      24.0          28.0      34.0        42.2      9.6      1464
+ds001740 ds001740  18       14      19.0          24.0      73.0        44.7     15.2      1356
+ds001771 ds001771  35       25      18.0          23.0      41.0        46.8     15.3      1408
+ds002382 ds002382  38       22      19.0          66.0      81.0        35.2     12.0      1421
+ds003404 ds003404   5        1      26.0          45.0      55.0        42.6      6.9      1464
+ds003452 ds003452   1        0      39.0          39.0      39.0        74.2       NA       NaN
+ds003465 ds003465   9        8      19.0          30.0      35.0        48.4     12.7      1267
+ds003653 ds003653  43       33      19.3          26.9      44.3        37.4     13.6      1372
+ds003701 ds003701  59       31      18.0          22.0      38.0        41.9     14.1      1276
+ds003717 ds003717  26       23      18.0          22.5      34.0        36.7     11.7      1371
+ds003814 ds003814   7        3      29.0          30.0      40.0        40.2     12.0      1440
+ds004078 ds004078  12        4      23.0          25.0      30.0        61.8     15.8      1491
+ds004285 ds004285  52       42      19.0          25.5      81.0        36.3     12.6      1377
+ds004466 ds004466  20       15      18.0          33.0      68.0        42.7     12.0      1375
+ds005595 ds005595 177       96      36.0          60.4      89.8        34.7     11.9      1397
+ds007182 ds007182  21       12      18.8          21.1      24.9        50.6     17.3      1480
+ds007862 ds007862   5        3      21.0          26.0      34.0        47.0     12.2      1417
+ds008826 ds008826  24       10      51.0          61.0      70.0        27.5     10.2      1481
+Idade: 41.5 ± 21.2 (18–90); mulheres: 353 (61.2%)
+Volume (mm³): esquerdo 19.5 ± 7.5 (mediana 18.9; 0.0–48.1) | direito 19.6 ± 7.9 (mediana 18.9; 0.0–49.2) | total 39.0 ± 14.2 (mediana 37.9; 7.2–97.3)
+Assimetria direita − esquerda: 0.12 mm³ (t pareado p = 0.616)
+VIC (mL) por sexo: F 1359.3 ± 125.8 (mediana 1351.9; 1045.2–1796.9) | M 1474.8 ± 132.9 (mediana 1483.3; 1097.3–1825.3)
+
+Volume total por faixa etária e sexo (valores brutos):
+   faixa sexo   n media   dp p5_empirico mediana
+1  18-29    F 178  40.7 13.7        19.4    39.7
+2  30-39    F  37  38.0 11.9        17.5    36.4
+3  40-49    F  25  36.4 13.1        19.4    38.4
+4  50-59    F  23  29.2  9.7        16.4    29.2
+5  60-69    F  41  35.2 11.7        22.0    33.3
+6  70-79    F  28  36.2 12.6        17.2    35.6
+7    80+    F  21  28.8  9.4        17.4    26.6
+8  18-29    M  83  47.9 16.5        21.7    46.6
+9  30-39    M  39  44.5 15.5        23.3    44.0
+10 40-49    M  19  38.3 12.6        24.2    35.8
+11 50-59    M  23  35.3 13.0        17.3    37.4
+12 60-69    M  20  32.2  8.9        18.3    33.0
+13 70-79    M  23  34.1 11.1        16.5    33.8
+14   80+    M  17  31.8 12.0        19.3    27.6
+
+== Modelos (idade centrada em 50 anos; VIC centrado em 1403 mL, em unidades de 100 mL) ==
+Seleção da forma (BIC do modelo linear simples; um termo extra só entra se baixar o BIC em mais de 2 unidades), volume total:
+        linear quadratico interacao
+com_vic   4114     4116.6    4119.3
+sem_vic   4658     4662.8    4657.3
+GAM s(idade): edf = 2.21; AIC GAM 4091.4 × linear 4092.8
+Forma escolhida: com VIC = linear; sem VIC = linear (a mesma forma é usada para esquerdo e direito)
+Termo idade × sexo no modelo sem VIC (não incluído): -0.1132 mm³/ano a mais de queda nos homens (EP 0.0531; t = -2.13); BIC do modelo misto (ML): linear 4640.4 × interação 4642.2
+
+-- total, com_vic (n = 514) --
+            Estimate Std. Error t value
+(Intercept)  39.4926     1.7078 23.1250
+idc          -0.1195     0.0352 -3.3925
+sexoM         0.2149     1.2532  0.1715
+vicc          2.6452     0.4323  6.1184
+              2.5 %  97.5 %
+(Intercept) 36.1454 42.8398
+idc         -0.1886 -0.0505
+sexoM       -2.2414  2.6712
+vicc         1.7978  3.4925
+DP residual 12.25; DP entre conjuntos 5.65; DP total 13.49 mm³ | modelo linear simples: DP 12.89, R² 0.171
+
+-- total, sem_vic (n = 577) --
+            Estimate Std. Error t value
+(Intercept)  38.7382     1.7243 22.4659
+idc          -0.1263     0.0364 -3.4678
+sexoM         3.8829     1.1367  3.4159
+              2.5 %  97.5 %
+(Intercept) 35.3586 42.1178
+idc         -0.1976 -0.0549
+sexoM        1.6550  6.1108
+DP residual 12.81; DP entre conjuntos 5.87; DP total 14.09 mm³ | modelo linear simples: DP 13.44, R² 0.113
+
+-- esquerdo, com_vic (n = 514) --
+            Estimate Std. Error t value
+(Intercept)  19.5800     0.7932 24.6862
+idc          -0.0758     0.0188 -4.0253
+sexoM        -0.2211     0.6839 -0.3233
+vicc          1.1235     0.2357  4.7662
+              2.5 %  97.5 %
+(Intercept) 18.0254 21.1345
+idc         -0.1128 -0.0389
+sexoM       -1.5615  1.1192
+vicc         0.6615  1.5855
+DP residual 6.70; DP entre conjuntos 2.37; DP total 7.11 mm³ | modelo linear simples: DP 6.92, R² 0.139
+
+-- esquerdo, sem_vic (n = 577) --
+            Estimate Std. Error t value
+(Intercept)  19.2172     0.8095 23.7408
+idc          -0.0754     0.0193 -3.9080
+sexoM         1.4589     0.6117  2.3849
+              2.5 %  97.5 %
+(Intercept) 17.6307 20.8038
+idc         -0.1132 -0.0376
+sexoM        0.2599  2.6578
+DP residual 6.92; DP entre conjuntos 2.54; DP total 7.37 mm³ | modelo linear simples: DP 7.15, R² 0.095
+
+-- direito, com_vic (n = 514) --
+            Estimate Std. Error t value
+(Intercept)  19.7169     0.9737 20.2487
+idc          -0.0482     0.0199 -2.4220
+sexoM         0.4688     0.7067  0.6634
+vicc          1.5254     0.2438  6.2565
+              2.5 %  97.5 %
+(Intercept) 17.8084 21.6254
+idc         -0.0872 -0.0092
+sexoM       -0.9163  1.8540
+vicc         1.0476  2.0033
+DP residual 6.91; DP entre conjuntos 3.24; DP total 7.63 mm³ | modelo linear simples: DP 7.29, R² 0.154
+
+-- direito, sem_vic (n = 577) --
+            Estimate Std. Error t value
+(Intercept)  19.2965     0.9553 20.1996
+idc          -0.0553     0.0204 -2.7165
+sexoM         2.4561     0.6366  3.8582
+              2.5 %  97.5 %
+(Intercept) 17.4242 21.1689
+idc         -0.0953 -0.0154
+sexoM        1.2084  3.7037
+DP residual 7.18; DP entre conjuntos 3.24; DP total 7.87 mm³ | modelo linear simples: DP 7.52, R² 0.099
+
+Efeito padronizado no volume total (por DP do preditor): idade -2.55 mm³; VIC 3.70 mm³; sexo (M − F, a igual idade e VIC) 0.21 mm³
+Sem ajuste pela cabeça, a diferença M − F é 3.88 mm³; com o ajuste, 0.21 mm³.
+
+== Diagnósticos do modelo do volume total com VIC ==
+z na própria amostra: média -0.135, DP 0.961; assimetria 0.47; Shapiro-Wilk p = 7.02e-05
+Heterocedasticidade: |z| ~ idade, inclinação -0.0033 por ano (p = 0.00818); ~ sexo M 0.104 (p = 0.058)
+Abaixo de z = -1,645 (esperado 5%): 4.9%; abaixo de -1,282 (esperado 10%): 11.7%; acima de +1,645: 4.3%
+Validação deixando um conjunto de fora (z dos exames do conjunto retirado):
+   conjunto   n z_media z_dp pct_abaixo_p5
+1  ds000113  16    0.15 0.80           0.0
+2  ds000224   9   -0.12 0.65           0.0
+3  ds001740  18    0.31 1.02           0.0
+4  ds001771  35    0.32 1.09           2.9
+5  ds002382  38   -0.38 0.80           0.0
+6  ds003653  43   -0.31 0.92           7.0
+7  ds003701  11   -0.14 0.97           9.1
+8  ds003717  26   -0.40 0.90          15.4
+9  ds004078  12    1.41 1.25           0.0
+10 ds004285  52   -0.24 0.99          11.5
+11 ds004466  20    0.15 0.73           0.0
+12 ds005595 172   -0.24 0.84           2.9
+13 ds007182  21    0.45 1.27           9.5
+14 ds008826  22   -1.02 0.71          22.7
+Média ponderada de |z_media| entre conjuntos: 0.33
+Calibração nessa validação, em % dos exames (esperado: 5, 10 e 5); as colunas dp_idade são do modelo alternativo abaixo:
+      faixa   n abaixo_p5 abaixo_p10 acima_p95 abaixo_p5_dp_idade acima_p95_dp_idade
+      todas 495       5.5       12.1       4.8                6.7                5.1
+18-30 18-30 212       7.1       11.8       8.5                4.7                7.5
+31-45 31-45  80       6.2       13.8       3.8                6.2                3.8
+46-60 46-60  58       6.9       19.0       1.7               10.3                3.4
+61+     61+ 145       2.1        9.0       1.4                8.3                2.8
+Modelo alternativo (DP residual variando com a idade, exp(delta × (idade − 50))): delta = -0.00516 por ano (IC95% -0.00800 a -0.00231); razão de verossimilhança p = 0.000512
+  DP total nesse modelo aos 20, 50 e 80 anos: 14.7, 12.9 e 11.4 mm³ (o modelo das normas usa 13.5 em todas as idades); idade -0.1217 mm³/ano, VIC 2.657 por 100 mL
+  P5 de uma mulher com VIC médio, modelo das normas × alternativo: 20 anos 19.7 × 17.6; 50 anos 16.1 × 16.9; 80 anos 12.6 × 15.7 mm³
+Regressão quantílica (5, 50 e 95):
+            tau= 0.05 tau= 0.50 tau= 0.95
+(Intercept)    18.389    36.882    58.098
+idc            -0.031    -0.169    -0.294
+sexoM          -1.236     0.096     3.339
+vicc            1.695     2.783     3.460
+
+Sensibilidade do modelo do volume total com VIC à escolha da amostra:
+                                                  amostra   n media_bruta    b0   idade sexoM vic_por_100mL dp_residual dp_entre_conjuntos dp_total
+1                                      amostra das normas 514       38.58 39.49 -0.1195  0.21         2.645       12.25               5.65    13.49
+2                                       leitura visual ok 361       42.05 41.45 -0.1480  0.80         2.455       11.49               4.82    12.46
+3                                  CV do ensemble <= 0.20 456       40.07 40.16 -0.1464  1.16         2.467       11.71               4.98    12.72
+4                                  CV do ensemble <= 0.15 359       42.21 42.13 -0.1480  1.16         2.431       11.34               4.65    12.25
+5                                  CV do ensemble <= 0.10 185       46.77 46.48 -0.1438  2.00         2.239       11.46               3.99    12.14
+6                                    sem o conjunto maior 342       40.53 39.41 -0.1351  0.29         3.104       12.59               5.65    13.80
+7                                sem ds005595 (HCP-Aging) 342       40.53 39.41 -0.1351  0.29         3.104       12.59               5.65    13.80
+8  sem ds002382, ds003717 e ds004285 (desfiguração baixa) 398       39.32 39.67 -0.1625  0.60         2.843       12.27               5.64    13.50
+9                                       idade até 60 anos 369       40.56 35.38 -0.2929  1.22         2.508       12.89               5.22    13.91
+10                                 idade acima de 60 anos 145       33.53 37.48 -0.1833 -1.26         2.492       10.53               2.56    10.84
+11          sem o limite de CV (inclui medidas instáveis) 651       34.49 35.68 -0.0677  0.55         1.677       14.01               8.10    16.19
+
+Referência externa (Rhineland Study, n = 5605, código original): 52.3 ± 15.0 mm³. Esta amostra: 39.0 ± 14.2 mm³ (idade média 41.5).
+Por conjunto (z pelo modelo com VIC):
+         conjunto   n idade_media total_media total_dp z_media z_dp cv_mediano
+ds000113 ds000113  16        27.8        45.7     13.8    0.14 0.80      0.148
+ds000224 ds000224   9        28.9        42.2      9.6   -0.12 0.66      0.164
+ds001740 ds001740  18        29.8        44.7     15.2    0.29 1.02      0.113
+ds001771 ds001771  35        25.1        46.8     15.3    0.31 1.08      0.111
+ds002382 ds002382  38        50.7        35.2     12.0   -0.35 0.80      0.155
+ds003404 ds003404   5        40.4        42.6      6.9    0.01 0.45      0.110
+ds003465 ds003465   2        30.0        52.0      2.5    1.01 0.06      0.144
+ds003653 ds003653  43        28.1        37.4     13.6   -0.29 0.92      0.102
+ds003701 ds003701  11        21.7        37.8     13.5   -0.13 0.97      0.127
+ds003717 ds003717  26        23.3        36.7     11.7   -0.38 0.90      0.141
+ds003814 ds003814   7        32.6        40.2     12.0   -0.18 0.75      0.135
+ds004078 ds004078  12        25.5        61.8     15.8    1.25 1.19      0.074
+ds004285 ds004285  52        43.7        36.3     12.6   -0.24 0.97      0.134
+ds004466 ds004466  20        33.7        42.7     12.0    0.14 0.73      0.111
+ds005595 ds005595 172        60.5        34.7     11.9   -0.26 0.86      0.104
+ds007182 ds007182  21        21.4        50.6     17.3    0.41 1.25      0.082
+ds007862 ds007862   5        25.8        47.0     12.2    0.31 0.81      0.091
+ds008826 ds008826  22        60.0        27.7     10.7   -0.94 0.69      0.163
+
+== Antes × depois da correção de inclinação (605 exames com as duas medidas; estável = CV entre os modelos <= 0.25) ==
+Por pose da cabeça no aparelho (graus; a pose de referência é 26):
+      pose_no_aparelho_graus   n antes_mediana depois_mediana antes_zero depois_zero antes_cv_mediano depois_cv_mediano antes_pct_estavel depois_pct_estavel
+<4                        <4 119          14.8           33.3          9           0            0.576             0.116                 8                 92
+4-8                      4-8  41          20.0           34.3          1           0            0.440             0.106                32                 88
+8-12                    8-12  50          25.1           33.0          2           0            0.373             0.189                34                 64
+12-16                  12-16  95          30.7           32.8          1           0            0.272             0.173                43                 67
+16-20                  16-20 132          31.5           32.5          0           2            0.197             0.163                64                 75
+20-24                  20-24  62          36.6           37.1          0           0            0.159             0.151                76                 74
+24-28                  24-28  51          35.9           35.3          0           0            0.167             0.164                78                 80
+28-32                  28-32  40          44.5           44.3          1           1            0.131             0.122                78                 80
+>=32                    >=32  15          37.4           38.4          0           0            0.126             0.134                67                 80
+Por conjunto:
+         conjunto pose_mediana   n antes_mediana depois_mediana antes_zero depois_zero antes_cv_mediano depois_cv_mediano antes_pct_estavel depois_pct_estavel
+ds000113 ds000113         26.5  16          37.1           44.3          0           0            0.185             0.148                75                 75
+ds000224 ds000224         27.5   8          41.6           41.0          0           0            0.151             0.169                75                 88
+ds001740 ds001740         29.8  21          48.6           45.6          0           0            0.126             0.125                86                 81
+ds001771 ds001771         26.9  31          45.6           42.5          0           0            0.122             0.126                94                 87
+ds002382 ds002382         17.0  46          27.4           30.7          0           0            0.239             0.194                59                 70
+ds003404 ds003404         16.1   5          23.9           34.8          0           0            0.268             0.148                40                 60
+ds003452 ds003452         10.3   1          73.7           74.2          0           0            0.286             0.197                 0                100
+ds003465 ds003465         14.1  11          39.4           35.3          1           0            0.328             0.306                36                 45
+ds003653 ds003653         18.4  42          34.3           34.3          0           0            0.136             0.105                83                 90
+ds003701 ds003701         18.4  47          37.2           40.4          0           0            0.199             0.147                70                 79
+ds003717 ds003717         14.8  46          17.7           20.7          1           1            0.387             0.272                26                 46
+ds003814 ds003814         12.5   7          30.2           35.8          0           0            0.210             0.178                57                 86
+ds004078 ds004078         21.9  10          60.9           56.8          0           0            0.103             0.078               100                100
+ds004285 ds004285         16.4  58          33.0           33.0          0           0            0.207             0.148                59                 86
+ds004466 ds004466         17.5  18          41.7           41.2          1           1            0.177             0.129                67                 89
+ds005595 ds005595          1.7 157          16.4           33.8         10           0            0.563             0.112                12                 92
+ds007182 ds007182         16.9  20          43.3           46.8          0           0            0.138             0.088                75                 95
+ds007862 ds007862         22.5   7          23.0           29.2          0           0            0.292             0.291                43                 43
+ds008826 ds008826         22.4  54          16.4           17.7          1           1            0.297             0.264                33                 44
+Correlação de Spearman entre a pose no aparelho e o volume total: 0.441 antes, 0.131 depois
+Dentro dos conjuntos (585 exames; pose e volume centrados na média do conjunto): 0.172 antes, 0.105 depois
+
+== Percentis do volume total (mm³) por idade e sexo, no VIC médio de cada sexo ==
+   idade sexo vic_ml esperado   p5  p10  p25  p50  p75  p90  p95
+1     20    F   1359     41.9 19.7 24.6 32.8 41.9 51.0 59.2 64.1
+2     25    F   1359     41.3 19.1 24.0 32.2 41.3 50.4 58.6 63.5
+3     30    F   1359     40.7 18.5 23.4 31.6 40.7 49.8 58.0 62.9
+4     35    F   1359     40.1 17.9 22.8 31.0 40.1 49.2 57.4 62.3
+5     40    F   1359     39.5 17.3 22.2 30.4 39.5 48.6 56.8 61.7
+6     45    F   1359     38.9 16.7 21.6 29.8 38.9 48.0 56.2 61.1
+7     50    F   1359     38.3 16.1 21.0 29.2 38.3 47.4 55.6 60.5
+8     55    F   1359     37.7 15.5 20.4 28.6 37.7 46.8 55.0 59.9
+9     60    F   1359     37.1 14.9 19.8 28.0 37.1 46.2 54.4 59.3
+10    65    F   1359     36.5 14.3 19.2 27.4 36.5 45.6 53.8 58.7
+11    70    F   1359     35.9 13.7 18.6 26.8 35.9 45.0 53.2 58.1
+12    75    F   1359     35.3 13.1 18.1 26.2 35.3 44.4 52.6 57.5
+13    80    F   1359     34.7 12.6 17.5 25.6 34.7 43.8 52.0 56.9
+14    85    F   1359     34.1 12.0 16.9 25.0 34.1 43.2 51.4 56.3
+15    20    M   1475     45.2 23.0 27.9 36.1 45.2 54.3 62.5 67.4
+16    25    M   1475     44.6 22.4 27.3 35.5 44.6 53.7 61.9 66.8
+17    30    M   1475     44.0 21.8 26.7 34.9 44.0 53.1 61.3 66.2
+18    35    M   1475     43.4 21.2 26.1 34.3 43.4 52.5 60.7 65.6
+19    40    M   1475     42.8 20.6 25.5 33.7 42.8 51.9 60.1 65.0
+20    45    M   1475     42.2 20.0 24.9 33.1 42.2 51.3 59.5 64.4
+21    50    M   1475     41.6 19.4 24.3 32.5 41.6 50.7 58.9 63.8
+22    55    M   1475     41.0 18.8 23.7 31.9 41.0 50.1 58.3 63.2
+23    60    M   1475     40.4 18.2 23.1 31.3 40.4 49.5 57.7 62.6
+24    65    M   1475     39.8 17.6 22.5 30.7 39.8 48.9 57.1 62.0
+25    70    M   1475     39.2 17.0 21.9 30.1 39.2 48.3 56.5 61.4
+26    75    M   1475     38.6 16.4 21.3 29.5 38.6 47.7 55.9 60.8
+27    80    M   1475     38.0 15.8 20.7 28.9 38.0 47.1 55.3 60.2
+28    85    M   1475     37.4 15.2 20.1 28.3 37.4 46.5 54.7 59.6
+
+== Repetibilidade (pessoas com mais de um exame de T2) ==
+icc = correlação intraclasse; epm = erro-padrão da medida; dmd95 = diferença mínima detectável (95%); cv_pct = CV intraindivíduo
+            tipo      criterio   medida   icc    epm  dmd95 cv_pct pessoas exames
+1   mesmo_estudo com_limite_cv    total 0.715  5.569 15.436 13.453      16     52
+2   mesmo_estudo com_limite_cv esquerdo 0.800  2.807  7.781 13.429      16     52
+3   mesmo_estudo com_limite_cv  direito 0.545  3.874 10.737 18.905      16     52
+4   mesmo_estudo com_limite_cv   vic_ml 1.000  3.154  8.742  0.219      16     51
+5   mesmo_estudo sem_limite_cv    total 0.411  9.957 27.599 26.238      19     68
+6   mesmo_estudo sem_limite_cv esquerdo 0.470  5.479 15.188 29.029      19     68
+7   mesmo_estudo sem_limite_cv  direito 0.393  5.305 14.705 27.816      19     68
+8  entre_estudos com_limite_cv    total 0.538  8.390 23.256 21.417      19     39
+9  entre_estudos com_limite_cv esquerdo 0.631  3.965 10.989 19.973      19     39
+10 entre_estudos com_limite_cv  direito 0.400  6.040 16.741 31.254      19     39
+11 entre_estudos com_limite_cv   vic_ml 0.990 16.370 45.375  1.165      19     39
+12 entre_estudos sem_limite_cv    total 0.471 10.785 29.895 31.484      31     64
+13 entre_estudos sem_limite_cv esquerdo 0.460  5.841 16.190 33.277      31     64
+14 entre_estudos sem_limite_cv  direito 0.481  6.112 16.940 36.587      31     64
+Volume total, mesmo estudo, conforme o limite de CV entre os modelos:
+   limite_cv   icc   epm  dmd95 cv_pct pessoas exames
+1       0.10 0.000 3.929 10.891  7.674       4     10
+2       0.15 0.812 3.799 10.529  8.764       9     26
+3       0.20 0.736 5.021 13.917 11.572      16     43
+4       0.25 0.715 5.569 15.436 13.453      16     52
+5       0.30 0.604 7.181 19.905 17.830      17     56
+6       0.40 0.454 9.093 25.204 23.489      19     66
+7 sem limite 0.411 9.957 27.599 26.238      19     68
+Mesmos exames (mesmo_estudo, sem nenhuma exclusão, 20 pessoas, 67 exames): ICC 0.541 sem a correção de inclinação, 0.499 com ela; erro-padrão da medida 10.00 e 9.09 mm³
+
+== Volume intracraniano no T2 × referência do FreeSurfer no T1 (conjunto ds006736) ==
+n = 59; r com o volume da máscara cerebral (MaskVol) = 0.986 (IC95% 0.976–0.991); diferença média -36.7 mL (-2.6%), DP da diferença 20.9 mL
+r com o eTIV do FreeSurfer = 0.828 (o eTIV é estimado pela escala do registro; o próprio eTIV × MaskVol dá r = 0.849)
+
+Arquivos gravados em normativos/normas
