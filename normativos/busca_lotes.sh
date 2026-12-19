@@ -4,11 +4,14 @@
 # As figuras de controle de qualidade (qc/*.jpg, ~100 kB cada) ficam só nos ramos dos lotes; com um segundo argumento
 # elas são extraídas para a pasta indicada (fora do repositório), para releitura.
 # Uso: bash normativos/busca_lotes.sh "00 01 02 ... r0 r1 20 21" [pasta_para_figuras]
+# Um item "RAMO=LOTE" busca a pasta lote_LOTE no ramo <ramo>-lote-RAMO (passada final: a sessão do ramo 00 grava
+# lote_x00, a do ramo r0 grava lote_x11 etc.): bash normativos/busca_lotes.sh "00=x00 r0=x11 p0=x18"
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
 BASE="$(git rev-parse --abbrev-ref HEAD)"
-for KK in $1; do
-  R="${BASE}-lote-${KK}"
+for ITEM in $1; do
+  RAMO="${ITEM%%=*}"; KK="${ITEM##*=}"
+  R="${BASE}-lote-${RAMO}"
   if ! git fetch -q origin "$R" 2>/dev/null; then echo "lote $KK: ramo ainda não existe"; continue; fi
   D="normativos/resultados/lote_${KK}"
   if ! git cat-file -e "FETCH_HEAD:$D/resumo.csv" 2>/dev/null; then echo "lote $KK: sem resumo.csv"; continue; fi

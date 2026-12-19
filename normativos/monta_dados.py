@@ -42,7 +42,7 @@ from collections import Counter
 
 
 QUEDA_MAX = 5.0  # % — o mesmo limite de CABECA_PARAMS.quedaMaxPct em js/cabeca.js
-POSE = ('pose_arfagem_graus', 'pose_giro_graus', 'pose_corrigida', 'pose_versao')
+POSE = ('pose_arfagem_graus', 'pose_giro_graus', 'pose_corrigida', 'pose_motivo', 'pose_versao')
 # colunas que guardam o resultado da primeira passada (sem correção de inclinação) dos exames reprocessados
 SEM_CORRECAO = {'vol_total_sem_correcao_mm3': 'OB_total_vol_mm3', 'cv_sem_correcao': 'OB_total_cv', 'vol_sagital_sem_correcao_mm3': 'vol_sagital_mm3',
                 'vol_coronal_sem_correcao_mm3': 'vol_coronal_mm3', 'vol_axial_sem_correcao_mm3': 'vol_axial_mm3'}

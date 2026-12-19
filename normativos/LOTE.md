@@ -86,8 +86,9 @@ Não abra pull request.
 
 ## Passada final (lotes `lote_xKK`)
 
-Depois da primeira passada, o pipeline ganhou a correção da inclinação da cabeça (ver `normativos/README.md`). A
-passada final refaz todos os exames com o pipeline corrigido, a partir de um manifesto único
+Depois da primeira passada, o pipeline ganhou a correção da inclinação da cabeça (ver `normativos/README.md`): todo
+exame é reamostrado uma vez para a mesma pose de referência (`POSE_PARAMS` em `js/pipeline.js`, versão 2). A
+passada final refaz todos os exames com esse pipeline, a partir de um manifesto único
 (`normativos/manifesto_final.csv`, 854 exames: as três ondas e o reteste), e grava em `normativos/resultados/lote_xKK/`.
 Os passos são os mesmos acima, com `/tmp/bulbo_x` como pasta de trabalho:
 
@@ -97,4 +98,5 @@ python3 normativos/guarda_lote.py /tmp/bulbo_x normativos/resultados/lote_xKK no
 ```
 
 Na montagem dos dados (`monta_dados.py`), os lotes `lote_x*` valem sobre os da primeira passada, que ficam como
-registro do resultado sem a correção. A leitura visual (passo 4) é feita sobre as figuras de `lote_xKK`.
+registro do resultado sem a correção. A leitura visual (passo 4) é feita sobre as figuras de `lote_xKK`. Cada sessão
+envia a pasta `lote_xKK` no ramo que já usava; `busca_lotes.sh "RAMO=xKK ..."` recolhe tudo.
