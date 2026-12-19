@@ -1,0 +1,22 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC03,ok,ok,ok,ok,ok,
+ds001740_08,ok,ok,ok,ok,ok,
+ds001771_11,ok,ok,duvida,ok,parcial,contorno direito pequeno e fragmentado
+ds001771_32,ok,ok,ok,ok,ok,
+ds001771_35,ok,ok,ok,ok,ok,
+ds002382_11,ok,duvida,duvida,ok,parcial,contornos mínimos e fragmentados dos dois lados; bulbos pouco definidos na imagem
+ds002382_42,ok,ok,duvida,ok,parcial,contorno direito fragmentado em pontos nos cortes posteriores
+ds002382_49,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado no sagital e no axial
+ds003653_718318,ok,ok,duvida,ok,parcial,contorno direito reduzido a pontos isolados nos coronais
+ds003653_719362,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado no sagital e no axial
+ds003701_049,ok,ok,duvida,ok,parcial,contorno direito pequeno e fragmentado
+ds003701_129,ok,duvida,ok,ok,parcial,contorno esquerdo em pontos isolados em dois coronais
+ds003717_13,ok,ok,ok,ok,ok,
+ds004285_33,ok,ok,duvida,ok,parcial,contorno direito em pontos isolados em vários coronais
+ds005595_003,ok,ok,ok,ok,ok,
+ds005595_037,ok,ok,ok,ok,ok,
+ds005595_050,ok,ok,duvida,ok,parcial,contorno direito fragmentado
+ds005595_152,ok,ok,ok,ok,ok,
+ds005595_188,ok,ok,ok,ok,ok,
+ds007182_018,ok,ok,ok,ok,ok,
+ds007862_pnr947,ok,duvida,duvida,ok,parcial,contorno direito quase ausente (um ponto) e esquerdo fino; bulbo direito pouco definido na imagem
