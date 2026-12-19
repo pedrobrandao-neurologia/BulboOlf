@@ -204,18 +204,19 @@ async function select(u) {
 }
 
 // ---------------- inclinação da cabeça ----------------
-// pose = arfagem do eixo maior da cavidade craniana na grade que as redes veem; fora da faixa o pipeline gira a imagem
-function poseFora(a) {
+// pose = arfagem do eixo maior da cavidade craniana; o pipeline gira todo exame para a mesma pose (POSE_PARAMS em
+// pipeline.js), a não ser que a medida não seja confiável ou que a correção esteja desligada
+function poseSemCorrecao(a) {
   const p = a?.pose;
-  return p && Number.isFinite(p.arfagem_graus) && !p.corrigida && (p.arfagem_graus < p.faixa[0] || p.arfagem_graus > p.faixa[1]);
+  return !!p && !p.corrigida;
 }
 function poseHtml(a) {
   const p = a.pose;
   if (!p) return '<div>Inclinação da cabeça</div><div>não medida (exame processado antes desta etapa)</div>';
-  if (!Number.isFinite(p.arfagem_graus)) return '<div>Inclinação da cabeça</div><div>não medida</div>';
-  const t = p.corrigida ? `corrigida (giro de ${fmt(p.giro_graus, 1)}° para ${fmt(p.alvo_graus, 0)}°)`
-    : poseFora(a) ? `fora da faixa de ${p.faixa[0]}° a ${p.faixa[1]}°, sem correção` : 'dentro da faixa, sem correção';
-  return `<div>Inclinação da cabeça</div><div>${fmt(p.arfagem_graus, 1)}° · ${t}</div>`;
+  const ang = Number.isFinite(p.arfagem_graus) ? `${fmt(p.arfagem_graus, 1)}° · ` : '';
+  const t = p.corrigida ? `corrigida para ${fmt(p.alvo_graus, 0)}° (giro de ${fmt(p.giro_graus, 1)}°)`
+    : p.motivo ? `sem correção (${esc(p.motivo)})` : 'sem correção (desligada)';
+  return `<div>Inclinação da cabeça</div><div>${ang}${t}</div>`;
 }
 
 // ---------------- dados normativos ----------------
@@ -306,7 +307,11 @@ function renderDetails() {
     if (a.stats.flag) h += `<div class="flag bad">${esc(a.stats.flag)}</div>`;
     if (a.outsideVoxels > 0) h += `<div class="flag">O recorte de 96³ ultrapassou a borda da imagem (${a.outsideVoxels} voxels preenchidos com zero).</div>`;
     if (rows.Total_OB.CV > 0.2) h += '<div class="flag">CV alto entre os modelos do ensemble — revisar visualmente.</div>';
-    if (poseFora(a)) h += '<div class="flag">A cabeça está inclinada fora da faixa em que as redes funcionam bem e a correção está desligada: o volume tende a sair subestimado.</div>';
+    if (poseSemCorrecao(a)) {
+      h += a.pose.motivo
+        ? `<div class="flag bad">A inclinação da cabeça não pôde ser medida com segurança (${esc(a.pose.motivo)}) e o exame foi segmentado sem a correção: o volume depende da posição da cabeça e não deve ser comparado com as normas.</div>`
+        : '<div class="flag">A correção da inclinação da cabeça está desligada: o resultado segue o código original, depende da posição da cabeça e não deve ser comparado com as normas.</div>';
+    }
     h += normaHtml(s);
   }
   if (s.corrected) {
