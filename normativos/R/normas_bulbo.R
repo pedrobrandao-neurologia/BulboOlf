@@ -1,0 +1,213 @@
+#!/usr/bin/env Rscript
+# normas_bulbo.R — dados normativos do volume do bulbo olfatório medido pelo BulboOlf
+# Normatização por idade, sexo e tamanho da cabeça (volume intracraniano medido no próprio T2).
+#
+# Uso: Rscript normativos/R/normas_bulbo.R <dados/bulbo_normativo.csv> <pasta_saida> [dados/reteste.csv] [vic_validacao.csv]
+# Saídas: normas_bulbo.json (coeficientes usados pelo app), relatorio.txt, tabelas CSV e figuras PNG.
+#
+# Modelo: volume = b0 + b_idade*(idade - c_idade) + b_sexoM*(sexo == "M") + b_vic*(VIC - c_vic) + erro,
+# com intercepto aleatório por conjunto de dados (lme4). O escore z de um exame novo usa os efeitos fixos e o
+# desvio-padrão total (entre conjuntos + residual), porque um exame novo vem de um aparelho que não está na amostra.
+# Termos extras (idade², idade×sexo) só entram se melhorarem o BIC do modelo linear.
+
+suppressPackageStartupMessages({ library(lme4); library(mgcv); library(quantreg); library(ggplot2); library(jsonlite) })
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) < 2) stop("uso: Rscript normas_bulbo.R <bulbo_normativo.csv> <pasta_saida> [reteste.csv] [vic_validacao.csv]")
+arq <- args[1]; saida <- args[2]
+dir.create(saida, showWarnings = FALSE, recursive = TRUE)
+rel <- file(file.path(saida, "relatorio.txt"), open = "wt")
+diz <- function(...) { txt <- paste0(...); cat(txt, "\n", sep = ""); cat(txt, "\n", sep = "", file = rel) }
+mostra <- function(x) { out <- capture.output(print(x)); cat(out, sep = "\n"); cat(out, sep = "\n", file = rel) }
+
+d0 <- read.csv(arq, stringsAsFactors = FALSE)
+d0$idade <- as.numeric(d0$idade); d0$vic_ml <- suppressWarnings(as.numeric(d0$vic_ml))
+d <- subset(d0, incluir == 1 & sexo %in% c("F", "M") & !is.na(idade))
+d$sexo <- factor(d$sexo, levels = c("F", "M")); d$conjunto <- factor(d$conjunto)
+d$total <- d$OB_total_vol_mm3; d$esq <- d$OB_E_vol_mm3; d$dir <- d$OB_D_vol_mm3
+
+diz("== Amostra ==")
+diz(sprintf("Exames processados: %d; incluídos: %d; com volume intracraniano válido: %d", nrow(d0), nrow(d), sum(!is.na(d$vic_ml))))
+if (nrow(d0) > nrow(d)) { diz("Exclusões por motivo:"); mostra(table(d0$motivo_exclusao[d0$incluir != 1], useNA = "ifany")) }
+tab1 <- do.call(rbind, lapply(split(d, d$conjunto), function(x) data.frame(conjunto = x$conjunto[1], n = nrow(x), mulheres = sum(x$sexo == "F"),
+  idade_min = min(x$idade), idade_mediana = median(x$idade), idade_max = max(x$idade), total_media = round(mean(x$total), 1),
+  total_dp = round(sd(x$total), 1), vic_media = round(mean(x$vic_ml, na.rm = TRUE), 0))))
+mostra(tab1); write.csv(tab1, file.path(saida, "tabela_conjuntos.csv"), row.names = FALSE)
+diz(sprintf("Idade: %.1f ± %.1f (%.0f–%.0f); mulheres: %d (%.1f%%)", mean(d$idade), sd(d$idade), min(d$idade), max(d$idade), sum(d$sexo == "F"), 100 * mean(d$sexo == "F")))
+desc <- function(x) sprintf("%.1f ± %.1f (mediana %.1f; %.1f–%.1f)", mean(x), sd(x), median(x), min(x), max(x))
+diz("Volume (mm³): esquerdo ", desc(d$esq), " | direito ", desc(d$dir), " | total ", desc(d$total))
+diz(sprintf("Assimetria direita − esquerda: %.2f mm³ (t pareado p = %.3g)", mean(d$dir - d$esq), t.test(d$dir, d$esq, paired = TRUE)$p.value))
+diz("VIC (mL) por sexo: F ", desc(d$vic_ml[d$sexo == "F" & !is.na(d$vic_ml)]), " | M ", desc(d$vic_ml[d$sexo == "M" & !is.na(d$vic_ml)]))
+d$faixa <- cut(d$idade, c(17, 29, 39, 49, 59, 69, 79, 120), labels = c("18-29", "30-39", "40-49", "50-59", "60-69", "70-79", "80+"))
+tabf <- aggregate(total ~ faixa + sexo, d, function(x) c(n = length(x), media = round(mean(x), 1), dp = round(sd(x), 1), p5 = round(quantile(x, .05), 1), mediana = round(median(x), 1)))
+tabf <- do.call(data.frame, tabf); names(tabf) <- c("faixa", "sexo", "n", "media", "dp", "p5_empirico", "mediana")
+diz("\nVolume total por faixa etária e sexo (valores brutos):"); mostra(tabf); write.csv(tabf, file.path(saida, "tabela_bruta_faixa_sexo.csv"), row.names = FALSE)
+
+# ---------------- modelos ----------------
+dv <- subset(d, !is.na(vic_ml))
+c_idade <- 50; c_vic <- round(mean(dv$vic_ml), 0)
+for (x in c("d", "dv")) { t <- get(x); t$idc <- t$idade - c_idade; t$vicc <- (t$vic_ml - c_vic) / 100; assign(x, t) }  # VIC em centenas de mL
+diz(sprintf("\n== Modelos (idade centrada em %d anos; VIC centrado em %d mL, em unidades de 100 mL) ==", c_idade, c_vic))
+
+escolhe <- function(y, dados, com_vic) {
+  base <- if (com_vic) "idc + sexo + vicc" else "idc + sexo"
+  cand <- c(linear = base, quadratico = paste(base, "+ I(idc^2)"), interacao = paste(base, "+ idc:sexo"))
+  fits <- lapply(cand, function(f) lm(as.formula(paste(y, "~", f)), dados))
+  bic <- sapply(fits, BIC)
+  g <- gam(as.formula(paste(y, "~ s(idc) + sexo", if (com_vic) "+ vicc" else "")), data = dados, method = "REML")
+  list(bic = bic, melhor = names(which.min(bic)), fits = fits, edf_idade = summary(g)$s.table[1, "edf"], aic_gam = AIC(g), aic_linear = AIC(fits$linear))
+}
+ajusta <- function(y, dados, com_vic, forma) {
+  fx <- paste(if (com_vic) "idc + sexo + vicc" else "idc + sexo", if (forma == "quadratico") "+ I(idc^2)" else "", if (forma == "interacao") "+ idc:sexo" else "")
+  m_lm <- lm(as.formula(paste(y, "~", fx)), dados)
+  m_mm <- lmer(as.formula(paste(y, "~", fx, "+ (1 | conjunto)")), dados, REML = TRUE)
+  vc <- as.data.frame(VarCorr(m_mm)); s_conj <- sqrt(vc$vcov[vc$grp == "conjunto"]); s_res <- sqrt(vc$vcov[vc$grp == "Residual"])
+  b <- fixef(m_mm); se <- sqrt(diag(as.matrix(vcov(m_mm))))
+  pega <- function(n) if (n %in% names(b)) unname(b[n]) else 0
+  list(lm = m_lm, mm = m_mm, coef = list(b0 = pega("(Intercept)"), idade = pega("idc"), idade2 = pega("I(idc^2)"), sexoM = pega("sexoM"),
+    idade_sexoM = pega("idc:sexoM"), vic_por_100mL = pega("vicc")), ep = as.list(round(se, 4)),
+    dp_residual = s_res, dp_conjunto = s_conj, dp_total = sqrt(s_res^2 + s_conj^2), dp_lm = summary(m_lm)$sigma,
+    r2_lm = summary(m_lm)$r.squared, n = nrow(dados), forma = forma)
+}
+prev <- function(co, idade, sexo, vic = NA) {
+  idc <- idade - c_idade
+  co$b0 + co$idade * idc + co$idade2 * idc^2 + (sexo == "M") * (co$sexoM + co$idade_sexoM * idc) + if (all(is.na(vic))) 0 else co$vic_por_100mL * (vic - c_vic) / 100
+}
+
+medidas <- list(total = "total", esquerdo = "esq", direito = "dir"); modelos <- list()
+for (nm in names(medidas)) {
+  y <- medidas[[nm]]
+  s1 <- escolhe(y, dv, TRUE); s0 <- escolhe(y, d, FALSE)
+  if (nm == "total") {
+    diz("Seleção da forma (BIC, modelo linear simples), volume total com VIC:"); mostra(round(s1$bic, 1))
+    diz(sprintf("GAM s(idade): edf = %.2f; AIC GAM %.1f × linear %.1f", s1$edf_idade, s1$aic_gam, s1$aic_linear))
+    forma1 <- s1$melhor; forma0 <- s0$melhor
+    diz("Forma escolhida: com VIC = ", forma1, "; sem VIC = ", forma0, " (a mesma forma é usada para esquerdo e direito)")
+  }
+  modelos[[nm]] <- list(com_vic = ajusta(y, dv, TRUE, forma1), sem_vic = ajusta(y, d, FALSE, forma0))
+  for (v in c("com_vic", "sem_vic")) {
+    m <- modelos[[nm]][[v]]
+    diz(sprintf("\n-- %s, %s (n = %d) --", nm, v, m$n)); mostra(round(summary(m$mm)$coefficients, 4))
+    ci <- suppressMessages(confint(m$mm, method = "Wald")); mostra(round(ci[!grepl("sig", rownames(ci)), , drop = FALSE], 4))
+    diz(sprintf("DP residual %.2f; DP entre conjuntos %.2f; DP total %.2f mm³ | modelo linear simples: DP %.2f, R² %.3f", m$dp_residual, m$dp_conjunto, m$dp_total, m$dp_lm, m$r2_lm))
+  }
+}
+mt <- modelos$total$com_vic
+diz(sprintf("\nEfeito padronizado no volume total (por DP do preditor): idade %.2f mm³; VIC %.2f mm³; sexo (M − F, a igual idade e VIC) %.2f mm³",
+  mt$coef$idade * sd(dv$idade), mt$coef$vic_por_100mL * sd(dv$vic_ml) / 100, mt$coef$sexoM))
+m_sv <- modelos$total$sem_vic
+diz(sprintf("Sem ajuste pela cabeça, a diferença M − F é %.2f mm³; com o ajuste, %.2f mm³.", m_sv$coef$sexoM, mt$coef$sexoM))
+
+# ---------------- diagnósticos ----------------
+diz("\n== Diagnósticos do modelo do volume total com VIC ==")
+dv$esperado <- prev(mt$coef, dv$idade, dv$sexo, dv$vic_ml); dv$z <- (dv$total - dv$esperado) / mt$dp_total
+sw <- shapiro.test(dv$z); assim <- mean((dv$z - mean(dv$z))^3) / sd(dv$z)^3
+diz(sprintf("z na própria amostra: média %.3f, DP %.3f; assimetria %.2f; Shapiro-Wilk p = %.3g", mean(dv$z), sd(dv$z), assim, sw$p.value))
+het <- summary(lm(abs(z) ~ idade + sexo, dv))$coefficients
+diz(sprintf("Heterocedasticidade: |z| ~ idade, inclinação %.4f por ano (p = %.3g); ~ sexo M %.3f (p = %.3g)", het["idade", 1], het["idade", 4], het["sexoM", 1], het["sexoM", 4]))
+diz(sprintf("Abaixo de z = -1,645 (esperado 5%%): %.1f%%; abaixo de -1,282 (esperado 10%%): %.1f%%; acima de +1,645: %.1f%%", 100 * mean(dv$z < -1.645), 100 * mean(dv$z < -1.282), 100 * mean(dv$z > 1.645)))
+# deixa um conjunto de fora por vez: as normas servem para um aparelho que não participou do ajuste?
+lodo <- do.call(rbind, lapply(levels(droplevels(dv$conjunto)), function(cj) {
+  tr <- subset(dv, conjunto != cj); te <- subset(dv, conjunto == cj)
+  if (nrow(te) < 8 || length(unique(tr$conjunto)) < 3) return(NULL)
+  a <- ajusta("total", tr, TRUE, forma1); z <- (te$total - prev(a$coef, te$idade, te$sexo, te$vic_ml)) / a$dp_total
+  data.frame(conjunto = cj, n = nrow(te), z_media = round(mean(z), 2), z_dp = round(sd(z), 2), pct_abaixo_p5 = round(100 * mean(z < -1.645), 1))
+}))
+if (!is.null(lodo)) { diz("Validação deixando um conjunto de fora (z dos exames do conjunto retirado):"); mostra(lodo); write.csv(lodo, file.path(saida, "validacao_conjunto_fora.csv"), row.names = FALSE)
+  diz(sprintf("Média ponderada de |z_media| entre conjuntos: %.2f", weighted.mean(abs(lodo$z_media), lodo$n))) }
+# regressão quantílica como conferência não paramétrica do percentil 5
+rq5 <- tryCatch(rq(total ~ idc + sexo + vicc, tau = c(.05, .5, .95), data = dv), error = function(e) NULL)
+if (!is.null(rq5)) { diz("Regressão quantílica (5, 50 e 95):"); mostra(round(coef(rq5), 3)) }
+# sensibilidade: só exames com leitura visual "ok" e só com CV do ensemble até 0,2
+sens <- function(rot, sub) if (nrow(sub) > 40 && length(unique(sub$conjunto)) > 2) { a <- ajusta("total", sub, TRUE, forma1)
+  diz(sprintf("Sensibilidade (%s, n = %d): intercepto %.2f; idade %.4f; sexo M %.2f; VIC/100 mL %.3f; DP total %.2f", rot, nrow(sub), a$coef$b0, a$coef$idade, a$coef$sexoM, a$coef$vic_por_100mL, a$dp_total)) }
+if ("qc_nota" %in% names(dv) && any(dv$qc_nota == "ok")) sens("leitura visual ok", subset(dv, qc_nota == "ok"))
+sens("CV do ensemble <= 0,2", subset(dv, OB_total_cv <= 0.2))
+sens("sem o conjunto maior", subset(dv, conjunto != names(which.max(table(dv$conjunto)))))
+
+# ---------------- tabela de percentis ----------------
+vic_sexo <- tapply(dv$vic_ml, dv$sexo, mean)
+grade <- expand.grid(idade = seq(20, 85, 5), sexo = c("F", "M"), stringsAsFactors = FALSE)
+grade$vic_ml <- round(vic_sexo[grade$sexo]); grade$esperado <- prev(mt$coef, grade$idade, grade$sexo, grade$vic_ml)
+for (p in c(5, 10, 25, 50, 75, 90, 95)) grade[[paste0("p", p)]] <- round(grade$esperado + qnorm(p / 100) * mt$dp_total, 1)
+grade$esperado <- round(grade$esperado, 1)
+grade <- subset(grade, idade >= floor(min(dv$idade)) & idade <= max(dv$idade))
+diz("\n== Percentis do volume total (mm³) por idade e sexo, no VIC médio de cada sexo =="); mostra(grade)
+write.csv(grade, file.path(saida, "percentis_total_idade_sexo.csv"), row.names = FALSE)
+
+# ---------------- repetibilidade (teste-reteste) ----------------
+rep_out <- NULL
+if (length(args) >= 3 && file.exists(args[3])) {
+  r <- subset(read.csv(args[3], stringsAsFactors = FALSE), incluir == 1)
+  r$vic_ml <- suppressWarnings(as.numeric(r$vic_ml))
+  r <- r[r$pessoa %in% names(which(table(r$pessoa) > 1)), ]
+  if (nrow(r) > 5) {
+    diz("\n== Repetibilidade (pessoas com mais de um exame de T2) ==")
+    rep_out <- list()
+    vars <- c(total = "OB_total_vol_mm3", esquerdo = "OB_E_vol_mm3", direito = "OB_D_vol_mm3", vic_ml = "vic_ml")
+    for (nmv in names(vars)) {
+      v <- vars[[nmv]]; x <- r[!is.na(r[[v]]), ]; x <- x[x$pessoa %in% names(which(table(x$pessoa) > 1)), ]
+      m <- lmer(as.formula(paste(v, "~ 1 + (1 | pessoa)")), x); vc <- as.data.frame(VarCorr(m)); sb <- vc$vcov[1]; swv <- vc$vcov[2]
+      o <- c(icc = sb / (sb + swv), epm = sqrt(swv), dmd95 = 1.96 * sqrt(2) * sqrt(swv), cv_pct = 100 * sqrt(swv) / mean(x[[v]]), pessoas = length(unique(x$pessoa)), exames = nrow(x))
+      rep_out[[nmv]] <- as.list(round(o, 3))
+      diz(sprintf("%-18s ICC %.3f; erro-padrão da medida %.2f; diferença mínima detectável (95%%) %.2f; CV intraindivíduo %.1f%%; %d pessoas, %d exames", v, o["icc"], o["epm"], o["dmd95"], o["cv_pct"], o["pessoas"], o["exames"]))
+    }
+    write.csv(r[, intersect(c("pessoa", "id", "OB_E_vol_mm3", "OB_D_vol_mm3", "OB_total_vol_mm3", "OB_total_cv", "vic_ml", "qc_nota"), names(r))], file.path(saida, "reteste_exames.csv"), row.names = FALSE)
+  }
+}
+
+# ---------------- validação do volume intracraniano ----------------
+vic_out <- NULL
+if (length(args) >= 4 && file.exists(args[4])) {
+  v <- read.csv(args[4], stringsAsFactors = FALSE); v <- subset(v, !is.na(vic_ml) & !is.na(mask_ml) & (is.na(alertas) | alertas == ""))
+  if (nrow(v) > 5) {
+    ct <- cor.test(v$vic_ml, v$mask_ml); dif <- v$vic_ml - v$mask_ml
+    vic_out <- list(n = nrow(v), r_mascara_freesurfer = unname(round(ct$estimate, 3)), ic95 = round(ct$conf.int, 3), vies_medio_ml = round(mean(dif), 1), dp_diferenca_ml = round(sd(dif), 1),
+      vies_pct = round(100 * mean(dif) / mean(v$mask_ml), 2), r_etiv_freesurfer = round(cor(v$vic_ml, v$etiv_ml, use = "complete.obs"), 3), r_mascara_etiv = round(cor(v$mask_ml, v$etiv_ml, use = "complete.obs"), 3))
+    diz("\n== Volume intracraniano no T2 × referência do FreeSurfer no T1 (conjunto ds006736) ==")
+    diz(sprintf("n = %d; r com o volume da máscara cerebral (MaskVol) = %.3f (IC95%% %.3f–%.3f); diferença média %.1f mL (%.1f%%), DP da diferença %.1f mL",
+      vic_out$n, vic_out$r_mascara_freesurfer, vic_out$ic95[1], vic_out$ic95[2], vic_out$vies_medio_ml, vic_out$vies_pct, vic_out$dp_diferenca_ml))
+    diz(sprintf("r com o eTIV do FreeSurfer = %.3f (o eTIV é estimado pela escala do registro; o próprio eTIV × MaskVol dá r = %.3f)", vic_out$r_etiv_freesurfer, vic_out$r_mascara_etiv))
+    pv <- ggplot(v, aes(mask_ml, vic_ml)) + geom_abline(slope = 1, intercept = 0, colour = "grey60", linetype = 2) + geom_point(alpha = .7) + geom_smooth(method = "lm", se = FALSE, colour = "#0f3d3e", linewidth = .6, formula = y ~ x) +
+      labs(x = "Volume da máscara cerebral do FreeSurfer no T1 (mL)", y = "Volume intracraniano do BulboOlf no T2 (mL)", title = sprintf("Tamanho da cabeça: r = %.3f (n = %d)", vic_out$r_mascara_freesurfer, vic_out$n)) + theme_minimal(base_size = 11)
+    ggsave(file.path(saida, "fig_vic_validacao.png"), pv, width = 5, height = 4.6, dpi = 160)
+  }
+}
+
+# ---------------- figuras ----------------
+cores <- c(F = "#b5482f", M = "#1f6f8b")
+curva <- expand.grid(idade = seq(floor(min(dv$idade)), ceiling(max(dv$idade)), 1), sexo = c("F", "M"), stringsAsFactors = FALSE)
+curva$vic_ml <- vic_sexo[curva$sexo]; curva$esp <- prev(mt$coef, curva$idade, curva$sexo, curva$vic_ml)
+curva$p5 <- curva$esp + qnorm(.05) * mt$dp_total; curva$p95 <- curva$esp + qnorm(.95) * mt$dp_total
+p1 <- ggplot(dv, aes(idade, total, colour = sexo)) + geom_ribbon(data = curva, aes(idade, ymin = p5, ymax = p95, fill = sexo), inherit.aes = FALSE, alpha = .12) +
+  geom_point(alpha = .55, size = 1.3) + geom_line(data = curva, aes(idade, esp, colour = sexo), linewidth = .9) +
+  geom_line(data = curva, aes(idade, p5, colour = sexo), linetype = 2, linewidth = .5) +
+  scale_colour_manual(values = cores, labels = c(F = "Mulheres", M = "Homens"), name = NULL) + scale_fill_manual(values = cores, guide = "none") +
+  labs(x = "Idade (anos)", y = "Volume total do bulbo olfatório (mm³)", title = "Volume do bulbo olfatório por idade e sexo",
+    subtitle = sprintf("n = %d; linha: esperado no VIC médio do sexo; faixa: percentis 5 a 95; tracejado: percentil 5", nrow(dv))) + theme_minimal(base_size = 11) + theme(legend.position = "bottom")
+ggsave(file.path(saida, "fig_volume_idade_sexo.png"), p1, width = 7.5, height = 5, dpi = 160)
+p2 <- ggplot(dv, aes(vic_ml, total, colour = sexo)) + geom_point(alpha = .55, size = 1.3) + geom_smooth(method = "lm", se = TRUE, linewidth = .7, formula = y ~ x) +
+  scale_colour_manual(values = cores, labels = c(F = "Mulheres", M = "Homens"), name = NULL) +
+  labs(x = "Volume intracraniano medido no T2 (mL)", y = "Volume total do bulbo olfatório (mm³)", title = "Volume do bulbo e tamanho da cabeça") + theme_minimal(base_size = 11) + theme(legend.position = "bottom")
+ggsave(file.path(saida, "fig_volume_vic.png"), p2, width = 6, height = 4.8, dpi = 160)
+p3 <- ggplot(dv, aes(reorder(conjunto, z, median), z)) + geom_hline(yintercept = c(-1.645, 0, 1.645), linetype = c(2, 1, 2), colour = "grey55") + geom_boxplot(outlier.shape = NA, width = .55) +
+  geom_jitter(width = .15, height = 0, alpha = .4, size = .9) + coord_flip() + labs(x = NULL, y = "Escore z (idade, sexo e VIC)", title = "Escore z por conjunto de dados") + theme_minimal(base_size = 11)
+ggsave(file.path(saida, "fig_z_por_conjunto.png"), p3, width = 6.5, height = 5, dpi = 160)
+png(file.path(saida, "fig_z_qq.png"), width = 760, height = 720, res = 150); qqnorm(dv$z, main = "Escore z: quantis observados × normais", xlab = "Quantil teórico", ylab = "Quantil observado", pch = 16, cex = .6); qqline(dv$z, col = "#b5482f"); invisible(dev.off())
+
+# ---------------- exportação para o app ----------------
+arr <- function(m) { co <- lapply(m$coef, function(x) signif(x, 6)); c(co, list(dp = signif(m$dp_total, 5), dp_residual = signif(m$dp_residual, 5), dp_entre_conjuntos = signif(m$dp_conjunto, 5), n = m$n, forma = m$forma)) }
+normas <- list(
+  formato = 1, gerado_em = as.character(Sys.Date()),
+  descricao = "Dados normativos do volume do bulbo olfatório medido pelo BulboOlf (12 modelos, grade de 0,8 mm) em adultos saudáveis de conjuntos públicos de T2 3D de 0,7–0,8 mm.",
+  formula = "esperado = b0 + idade*(a - c_idade) + idade2*(a - c_idade)^2 + [sexo M]*(sexoM + idade_sexoM*(a - c_idade)) + vic_por_100mL*(VIC - c_vic)/100; z = (medido - esperado)/dp",
+  centro = list(idade = c_idade, vic_ml = c_vic),
+  amostra = list(n = nrow(d), n_com_vic = nrow(dv), mulheres = sum(d$sexo == "F"), homens = sum(d$sexo == "M"), idade_min = min(d$idade), idade_max = max(d$idade),
+    conjuntos = as.list(table(as.character(d$conjunto))), vic_ml = list(media_F = round(unname(vic_sexo["F"])), media_M = round(unname(vic_sexo["M"])), dp = round(sd(dv$vic_ml)))),
+  validade = list(idade = c(floor(min(d$idade)), floor(max(d$idade))), vic_ml = unname(round(quantile(dv$vic_ml, c(.005, .995))))),
+  medidas = lapply(modelos, function(m) list(com_vic = arr(m$com_vic), sem_vic = arr(m$sem_vic))),
+  repetibilidade = rep_out, validacao_vic = vic_out,
+  aviso = "Uso em pesquisa. Vale para T2 3D isotrópico de 0,7–0,8 mm processado pelo BulboOlf com 12 modelos; não vale para outros métodos de medida nem para imagens desfiguradas na fossa olfatória.")
+writeLines(toJSON(normas, auto_unbox = TRUE, pretty = TRUE, digits = NA, null = "null"), file.path(saida, "normas_bulbo.json"))
+write.csv(dv[, c("id", "conjunto", "idade", "sexo", "vic_ml", "esq", "dir", "total", "esperado", "z")], file.path(saida, "z_amostra.csv"), row.names = FALSE)
+diz("\nArquivos gravados em ", saida)
+close(rel)
