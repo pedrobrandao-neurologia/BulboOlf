@@ -55,6 +55,12 @@
             <option value="manual">Manual (clique no centro dos bulbos)</option>
           </select>
         </label>
+        <label title="As redes subestimam o bulbo quando a cabeça aparece inclinada na imagem. O aplicativo mede a inclinação e, fora da faixa, gira a imagem antes de segmentar. Sem a correção o resultado é idêntico ao do código original.">Inclinação da cabeça
+          <select id="optPose">
+            <option value="sim" selected>Corrigir quando fora da faixa (padrão)</option>
+            <option value="nao">Não corrigir (código original)</option>
+          </select>
+        </label>
         <label>Motor
           <select id="optEngine">
             <option value="auto" selected>Automático (GPU se houver)</option>

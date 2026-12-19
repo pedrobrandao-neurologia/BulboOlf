@@ -14,6 +14,8 @@ Uso: python3 monta_dados.py <pasta_resultados> <pasta_saida> [manifesto1.csv,man
   como pessoa_repetida e vão para a tabela de reteste (tipo entre_estudos). Se o sexo declarado diverge entre os
   exames do grupo, todos saem (sexo_conflitante).
   inclinacao.csv (id,arfagem_graus,...): inclinação da grade de aquisição (mede_inclinacao.py); só acrescenta colunas.
+  Os lotes lote_x* (reprocessamento com a correção de inclinação da cabeça) valem sobre os demais; o resultado da
+  primeira passada fica nas colunas *_sem_correcao.
 Saída em <pasta_saida>:
   bulbo_normativo.csv  um exame por pessoa (manifesto principal), com a coluna incluir (1/0) e motivo_exclusao
   reteste.csv          todos os exames das pessoas com mais de um T2 (inclui o exame principal de cada uma)
@@ -41,6 +43,9 @@ from collections import Counter
 
 QUEDA_MAX = 5.0  # % — o mesmo limite de CABECA_PARAMS.quedaMaxPct em js/cabeca.js
 POSE = ('pose_arfagem_graus', 'pose_giro_graus', 'pose_corrigida', 'pose_versao')
+# colunas que guardam o resultado da primeira passada (sem correção de inclinação) dos exames reprocessados
+SEM_CORRECAO = {'vol_total_sem_correcao_mm3': 'OB_total_vol_mm3', 'cv_sem_correcao': 'OB_total_cv', 'vol_sagital_sem_correcao_mm3': 'vol_sagital_mm3',
+                'vol_coronal_sem_correcao_mm3': 'vol_coronal_mm3', 'vol_axial_sem_correcao_mm3': 'vol_axial_mm3'}
 
 
 def le(f):
@@ -82,10 +87,16 @@ def main():
     inclinacao = {r['id']: r for r in le(sys.argv[7])} if len(sys.argv) > 7 and os.path.exists(sys.argv[7]) else {}
     os.makedirs(saida, exist_ok=True)
     rows, qcs, erros = {}, {}, {}
-    for f in sorted(glob.glob(os.path.join(res, 'lote_*', 'resumo.csv'))):
+    # os lotes lote_x* são o reprocessamento com a correção de inclinação da cabeça: valem sobre os demais, e o
+    # resultado anterior (sem correção) fica guardado em colunas próprias
+    arqs = sorted(glob.glob(os.path.join(res, 'lote_*', 'resumo.csv')), key=lambda f: (os.path.basename(os.path.dirname(f)).startswith('lote_x'), f))
+    for f in arqs:
         lote = os.path.basename(os.path.dirname(f))
         for r in le(f):
             r['lote'] = lote
+            ant = rows.get(r['id']) if lote.startswith('lote_x') else None
+            for k, c in SEM_CORRECAO.items():
+                r[k] = (ant or {}).get(c, '') if ant and not ant.get('lote', '').startswith('lote_x') else (ant or {}).get(k, '')
             # volume médio dos 4 modelos de cada plano (ordem dos modelos: 4 axiais, 4 coronais, 4 sagitais)
             r['vol_axial_mm3'] = r['vol_coronal_mm3'] = r['vol_sagital_mm3'] = r['vol_mediana_modelos_mm3'] = ''
             # pose da cabeça medida pelo pipeline e giro aplicado (vazio nos lotes anteriores à correção de inclinação)
@@ -105,10 +116,21 @@ def main():
         q = os.path.join(os.path.dirname(f), 'qc_visual.csv')
         if os.path.exists(q):
             for x in le(q):
-                qcs[x['id'].strip()] = {k: (v or '').strip() for k, v in x.items() if k}
+                qcs[x['id'].strip()] = {**{k: (v or '').strip() for k, v in x.items() if k}, '_lote': lote}
         for e in glob.glob(os.path.join(os.path.dirname(f), 'erros', '*.txt')):
             erros[os.path.basename(e)[:-4]] = open(e, errors='replace').read()
-    colunas = list(next(iter(rows.values())).keys()) if rows else ['id']
+    # a leitura visual vale para a segmentação que foi lida: a de uma primeira passada não serve para o exame reprocessado
+    for sid, r in rows.items():
+        q = qcs.get(sid)
+        r['qc_nota_sem_correcao'] = ''
+        if q and r['lote'].startswith('lote_x') and not q['_lote'].startswith('lote_x'):
+            r['qc_nota_sem_correcao'] = q.get('nota', '')
+            del qcs[sid]
+    colunas = []
+    for r in rows.values():
+        for k in r:
+            if k not in colunas:
+                colunas.append(k)
     for r in rows.values():
         r.setdefault('queda_limiar_pct', '')
     for m in manifestos:
@@ -192,15 +214,20 @@ def main():
             if rows[i].get('grupo') != 'reteste':
                 x = dict(rows[i]); x['pessoa'] = g; x['tipo_reteste'] = 'entre_estudos'
                 reteste.append(x)
-    cols = list(principal[0].keys()) if principal else ['id']
+    cols = []  # união das colunas, na ordem em que aparecem (lotes mais novos trazem colunas que os antigos não têm)
+    for r in principal + reteste:
+        for k in r:
+            if k not in cols:
+                cols.append(k)
+    cols = cols or ['id']
     with open(os.path.join(saida, 'bulbo_normativo.csv'), 'w', newline='') as fo:
-        w = csv.DictWriter(fo, fieldnames=cols, extrasaction='ignore')
+        w = csv.DictWriter(fo, fieldnames=[c for c in cols if c not in ('pessoa', 'tipo_reteste')], extrasaction='ignore', restval='')
         w.writeheader()
         w.writerows(principal)
     if reteste:
         reteste.sort(key=lambda r: (r['pessoa'], r['id']))
         with open(os.path.join(saida, 'reteste.csv'), 'w', newline='') as fo:
-            w = csv.DictWriter(fo, fieldnames=['pessoa', 'tipo_reteste'] + [c for c in cols if c != 'pessoa'], extrasaction='ignore')
+            w = csv.DictWriter(fo, fieldnames=['pessoa', 'tipo_reteste'] + [c for c in cols if c not in ('pessoa', 'tipo_reteste')], extrasaction='ignore', restval='')
             w.writeheader()
             w.writerows(reteste)
     with open(os.path.join(saida, 'exclusoes.csv'), 'w', newline='') as fo:

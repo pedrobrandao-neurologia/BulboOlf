@@ -5,6 +5,9 @@ BulboOlf (roda_sujeito.mjs), gera a figura de controle de qualidade e apaga a im
 Uso:
   python3 roda_lote.py <manifesto.csv> <pasta_saida> --modelos <pasta dos modelos otimizados>
                        [--paralelo 1] [--threads 4] [--fatia i/n] [--limite N] [--todos]
+                       [--pose cabeca.csv --so-fora | --so-dentro]
+--so-fora processa só os exames cuja pose (inclinação da cabeça) está fora da faixa de POSE_PARAMS, isto é, os que a
+correção de inclinação do pipeline altera; --so-dentro, só os demais. O filtro vem depois da fatia.
 Por padrão só processa linhas com ok_protocolo=1; com --todos, processa todas as linhas.
 Saída: <pasta_saida>/json/<id>.json, labels/<id>_labels.nii.gz, qc/<id>.jpg, erros/<id>.txt
 """
@@ -12,6 +15,7 @@ import argparse
 import concurrent.futures as cf
 import csv
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -21,6 +25,13 @@ import urllib.request
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 B = 'https://s3.amazonaws.com/openneuro.org/'
+
+
+def faixa_pose():
+    """Faixa de pose (graus) em que o pipeline não corrige a inclinação: lida de POSE_PARAMS em js/pipeline.js."""
+    txt = open(os.path.join(AQUI, '..', 'js', 'pipeline.js'), encoding='utf-8').read()
+    m = re.search(r'POSE_PARAMS\s*=\s*\{[^}]*minGraus:\s*(-?[\d.]+)[^}]*maxGraus:\s*(-?[\d.]+)', txt)
+    return float(m.group(1)), float(m.group(2))
 
 
 def ident(row):
@@ -85,6 +96,9 @@ def main():
     ap.add_argument('--limite', type=int, default=0)
     ap.add_argument('--todos', action='store_true')
     ap.add_argument('--guarda-recorte', dest='guarda_recorte', action='store_true', help='mantém os recortes 96³ crus (0,9 MB por sujeito)')
+    ap.add_argument('--pose', help='tabela com a pose de cada exame (id, arfagem_cavidade_graus), para --so-fora e --so-dentro')
+    ap.add_argument('--so-fora', dest='so_fora', action='store_true', help='só os exames com pose fora da faixa de POSE_PARAMS (os que a correção de inclinação altera)')
+    ap.add_argument('--so-dentro', dest='so_dentro', action='store_true', help='só os exames com pose dentro da faixa (resultado igual com ou sem a correção)')
     a = ap.parse_args()
     for d in ('json', 'labels', 'qc', 'qc_raw', 'erros', 'tmp'):
         os.makedirs(os.path.join(a.saida, d), exist_ok=True)
@@ -93,6 +107,14 @@ def main():
         rows = [r for r in rows if str(r.get('ok_protocolo', '1')) == '1']
     i, n = (int(x) for x in a.fatia.split('/'))
     rows = [r for k, r in enumerate(rows) if k % n == i]
+    if a.so_fora or a.so_dentro:  # filtro aplicado depois da fatia, para que as fatias sejam as mesmas da primeira passada
+        lo, hi = faixa_pose()
+        pose = {r['id']: r.get('arfagem_cavidade_graus', '') for r in csv.DictReader(open(a.pose, newline=''))}
+
+        def fora(r):
+            v = pose.get(ident(r), '')
+            return v == '' or not (lo <= float(v) <= hi)  # sem medida: vai com os de fora (o pipeline decide)
+        rows = [r for r in rows if fora(r) == bool(a.so_fora)]
     if a.limite:
         rows = rows[: a.limite]
     print(f'{len(rows)} sujeitos nesta fatia', flush=True)

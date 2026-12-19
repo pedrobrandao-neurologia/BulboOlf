@@ -83,3 +83,18 @@ git add normativos/resultados/lote_KK && git commit -m "Normativos: lote KK comp
 Depois avise a sessão coordenadora (o identificador vem na tarefa) com: fatia, quantos exames terminaram, quantos
 falharam e por quê, quantos ficaram com nota `ok`, `parcial` e `falha`, o tempo médio por exame e o nome do ramo.
 Não abra pull request.
+
+## Passada final (lotes `lote_xKK`)
+
+Depois da primeira passada, o pipeline ganhou a correção da inclinação da cabeça (ver `normativos/README.md`). A
+passada final refaz todos os exames com o pipeline corrigido, a partir de um manifesto único
+(`normativos/manifesto_final.csv`, 854 exames: as três ondas e o reteste), e grava em `normativos/resultados/lote_xKK/`.
+Os passos são os mesmos acima, com `/tmp/bulbo_x` como pasta de trabalho:
+
+```bash
+python3 normativos/roda_lote.py normativos/manifesto_final.csv /tmp/bulbo_x --modelos normativos/.modelos_cpu --paralelo 2 --threads 2 --fatia K/N
+python3 normativos/guarda_lote.py /tmp/bulbo_x normativos/resultados/lote_xKK normativos/manifesto_final.csv
+```
+
+Na montagem dos dados (`monta_dados.py`), os lotes `lote_x*` valem sobre os da primeira passada, que ficam como
+registro do resultado sem a correção. A leitura visual (passo 4) é feita sobre as figuras de `lote_xKK`.
