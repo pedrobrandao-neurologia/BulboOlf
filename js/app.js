@@ -525,7 +525,7 @@ function csv() {
     'inclinacao_cabeca_graus', 'inclinacao_corrigida',
     'OB_E_vol_mm3', 'OB_D_vol_mm3', 'OB_total_vol_mm3', 'OB_E_nvox', 'OB_D_nvox', 'OB_E_entropia', 'OB_D_entropia', 'OB_total_entropia', 'OB_E_CV', 'OB_D_CV', 'OB_total_CV',
     'OB_E_intensidade_media', 'OB_D_intensidade_media', 'dist_loc_seg_mm', 'alerta',
-    'vic_ml', 'cabeca_alerta', 'norma_modelo', 'OB_total_esperado_mm3', 'OB_total_z', 'OB_total_percentil', 'OB_E_z', 'OB_D_z', 'OB_total_ajustado_vic_mm3',
+    'vic_ml', 'cabeca_alerta', 'norma_modelo', 'norma_nao_comparada', 'OB_total_esperado_mm3', 'OB_total_z', 'OB_total_percentil', 'OB_E_z', 'OB_D_z', 'OB_total_ajustado_vic_mm3',
     'OB_E_vol_revisado_mm3', 'OB_D_vol_revisado_mm3', 'OB_total_vol_revisado_mm3', 'grade_revisao', 'sulco_E_mm', 'sulco_D_mm', 'notas', 'data_processamento', 'serie_dicom', 'dicom_TE_ms', 'dicom_TR_ms'];
   const q = (v) => { if (v === undefined || v === null || Number.isNaN(v)) return ''; const t = String(v); return /[",\n;]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
   const lines = [cols.join(',')];
@@ -536,7 +536,7 @@ function csv() {
       a?.pose?.arfagem_graus, a?.pose ? (a.pose.corrigida ? 'sim' : 'nao') : '',
       R?.Left_OB.Volume_mm3, R?.Right_OB.Volume_mm3, R?.Total_OB.Volume_mm3, R?.Left_OB.NVoxels, R?.Right_OB.NVoxels, R?.Left_OB.Entropy, R?.Right_OB.Entropy, R?.Total_OB.Entropy,
       R?.Left_OB.CV, R?.Right_OB.CV, R?.Total_OB.CV, R?.Left_OB.normMean, R?.Right_OB.normMean, a?.stats.locSegDist, a?.stats.flag,
-      a?.cabeca?.vic_ml, a?.cabeca ? (a.cabeca.erro || (a.cabeca.alertas || []).join('; ')) : '', nr?.ok ? nr.modelo : '', r3(nm.total?.esperado), r3(nm.total?.z),
+      a?.cabeca?.vic_ml, a?.cabeca ? (a.cabeca.erro || (a.cabeca.alertas || []).join('; ')) : '', nr?.ok ? nr.modelo : '', nr?.nao_comparavel ? nr.motivo : '', r3(nm.total?.esperado), r3(nm.total?.z),
       nm.total ? nm.total.percentil.toFixed(1) : '', r3(nm.esquerdo?.z), r3(nm.direito?.z), r3(nm.total?.ajustado_vic),
       c ? c.L.toFixed(3) : '', c ? c.R.toFixed(3) : '', c ? (c.L + c.R).toFixed(3) : '', c?.grid, s.os?.L?.depth?.toFixed(3), s.os?.R?.depth?.toFixed(3), s.notes, a?.date,
       s.dicom ? `${s.dicom.seriesNumber ?? ''} ${s.dicom.seriesDescription}`.trim() : '', s.dicom?.te, s.dicom?.tr].map(q).join(','));
