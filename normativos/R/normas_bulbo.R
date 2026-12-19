@@ -162,6 +162,10 @@ if (all(c("vol_total_sem_correcao_mm3", "pose_arfagem_graus", "pose_corrigida") 
     diz(sprintf("\n== Antes × depois da correção de inclinação (%d exames com as duas medidas; estável = CV entre os modelos <= %.2f) ==", nrow(a), lim))
     diz("Por pose da cabeça no aparelho (graus; a pose de referência é 26):"); mostra(tp); diz("Por conjunto:"); mostra(tc)
     diz(sprintf("Correlação de Spearman entre a pose no aparelho e o volume total: %.3f antes, %.3f depois", cor(a$pose_arfagem_graus, a$vol_total_sem_correcao_mm3, method = "spearman"), cor(a$pose_arfagem_graus, a$OB_total_vol_mm3, method = "spearman")))
+    # dentro de cada conjunto (pose e volume centrados na média do conjunto): tira da conta as diferenças entre conjuntos
+    cen <- function(v) v - ave(v, a$conjunto); gr <- a$conjunto %in% names(which(table(a$conjunto) >= 8))
+    diz(sprintf("Dentro dos conjuntos (%d exames; pose e volume centrados na média do conjunto): %.3f antes, %.3f depois", sum(gr),
+      cor(cen(a$pose_arfagem_graus)[gr], cen(a$vol_total_sem_correcao_mm3)[gr], method = "spearman"), cor(cen(a$pose_arfagem_graus)[gr], cen(a$OB_total_vol_mm3)[gr], method = "spearman")))
     write.csv(tp, file.path(saida, "antes_depois_por_pose.csv"), row.names = FALSE); write.csv(tc, file.path(saida, "antes_depois_por_conjunto.csv"), row.names = FALSE)
     al <- rbind(data.frame(pose = a$pose_arfagem_graus, volume = a$vol_total_sem_correcao_mm3, passada = "Código original"), data.frame(pose = a$pose_arfagem_graus, volume = a$OB_total_vol_mm3, passada = "Com a correção de inclinação"))
     pa <- ggplot(al, aes(pose, volume)) + geom_point(alpha = .3, size = .9) + geom_smooth(method = "loess", se = TRUE, colour = "#b5482f", linewidth = .8, formula = y ~ x) + facet_wrap(~passada) +
