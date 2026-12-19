@@ -1,0 +1,28 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC03_struct02-run01,ok,duvida,duvida,ruido,parcial,contornos fragmentados dos dois lados; imagem granulada
+ds001771_18,ok,duvida,ok,ok,parcial,contorno esquerdo em três fragmentos no sagital
+ds002382_21,ok,ok,ok,ok,ok,
+ds002382_43,ok,ok,ok,ok,ok,
+ds003701_033,ok,ok,ok,ok,ok,
+ds003701_111,ok,ok,duvida,outro,parcial,faixa zerada cerca de 3-4 mm abaixo da fossa sem cortar os bulbos; contorno direito pequeno
+ds003717_27,ok,ok,duvida,ok,parcial,contorno direito pequeno e fragmentado
+ds003717_33,ok,ok,ok,ok,ok,
+ds003717_50,ok,ok,duvida,ok,parcial,contorno direito em fragmentos pequenos
+ds003717_57,ok,ok,duvida,ok,parcial,contorno direito curto diante do esquerdo longo; anatomia assimétrica
+ds003814_ident04_run02,ok,ok,duvida,outro,parcial,região zerada cerca de 5 mm abaixo da fossa sem cortar os bulbos; contorno direito em dois pedaços
+ds004285_10,ok,duvida,duvida,ruido,parcial,imagem borrada e granulada; limites dos bulbos pouco nítidos
+ds004285_42,ok,duvida,ok,ok,parcial,contorno esquerdo em dois pedaços com intervalo
+ds004285_45,ok,ok,ok,ok,ok,
+ds004466_CISC30616,ok,ok,ok,ok,ok,
+ds005595_011,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado
+ds005595_029,ok,ok,ok,ok,ok,
+ds005595_048,ok,duvida,duvida,ok,parcial,contorno direito em fileira de pontos e esquerdo mínimo
+ds005595_076,ok,ok,ok,ok,ok,
+ds005595_080,ok,ok,ok,ok,ok,
+ds005595_088,ok,duvida,ok,ok,parcial,contorno esquerdo mínimo diante do direito amplo
+ds005595_126,ok,ok,ok,ok,ok,
+ds005595_138,ok,ok,ok,ok,ok,
+ds005595_155,ok,ok,ok,ok,ok,
+ds005595_174,ok,duvida,duvida,ok,parcial,contornos pequenos; esquerdo em pontos isolados
+ds008826_HepBleu,ok,duvida,duvida,ok,parcial,contornos em pontos isolados dos dois lados
+ds008826_SomeNip,ok,ok,ok,ok,ok,
