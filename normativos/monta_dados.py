@@ -15,7 +15,9 @@ Uso: python3 monta_dados.py <pasta_resultados> <pasta_saida> [manifesto1.csv,man
   exames do grupo, todos saem (sexo_conflitante).
   inclinacao.csv (id,arfagem_graus,...): inclinação da grade de aquisição (mede_inclinacao.py); só acrescenta colunas.
   Os lotes lote_x* (reprocessamento com a correção de inclinação da cabeça) valem sobre os demais; o resultado da
-  primeira passada fica nas colunas *_sem_correcao.
+  primeira passada fica nas colunas *_sem_correcao. Havendo lotes lote_x*, só eles valem como medida: o exame que
+  não tem resultado neles sai como erro_localizacao, erro_pipeline ou nao_processado, mesmo que a primeira passada
+  tenha dado um volume (que fica só nas colunas *_sem_correcao).
 Saída em <pasta_saida>:
   bulbo_normativo.csv  um exame por pessoa (manifesto principal), com a coluna incluir (1/0) e motivo_exclusao
   reteste.csv          todos os exames das pessoas com mais de um T2 (inclui o exame principal de cada uma)
@@ -31,7 +33,8 @@ entre os modelos, nunca do volume medido:
                                desfiguração ou movimento na região dos bulbos)
   5. inclinacao_nao_corrigida  a pose da cabeça não pôde ser medida com segurança e o exame não foi levado à pose de
                                referência (só nos lotes da passada final)
-  6. desfiguracao_sob_a_fossa  a desfiguração apagou a imagem logo abaixo da região dos bulbos (ZERO_ABAIXO_MAX)
+  6. desfiguracao_sob_a_fossa  a desfiguração apagou a imagem logo abaixo da região dos bulbos (ZERO_ABAIXO_MAX).
+                               Desligada (ZERO_ABAIXO_MAX = None): a medida não separou os exames ruins dos bons
   7. medida_instavel           os 12 modelos discordam: CV do volume total acima de CV_MAX. O app aplica o mesmo
                                limite antes de comparar um exame com as normas (o limite vai no arquivo de normas)
 Antes delas: erro_localizacao (a rede de localização não achou a região dos bulbos, em geral por desfiguração),
@@ -144,6 +147,24 @@ def main():
         if q and r['lote'].startswith('lote_x') and not q['_lote'].startswith('lote_x'):
             r['qc_nota_sem_correcao'] = q.get('nota', '')
             del qcs[sid]
+    # depois da passada final só os lotes lote_x* valem como medida: o exame que só tem resultado da primeira passada
+    # (falhou ou não foi refeito com a correção de inclinação) guarda esse resultado nas colunas *_sem_correcao e sai
+    # como erro_localizacao, erro_pipeline ou nao_processado
+    if any(r['lote'].startswith('lote_x') for r in rows.values()):
+        erros_x = {os.path.basename(e)[:-4]: open(e, errors='replace').read() for e in glob.glob(os.path.join(res, 'lote_x*', 'erros', '*.txt'))}
+        mantem = {'id', 'conjunto', 'participant_id', 'idade', 'sexo', 'grupo', 'voxel_entrada_mm'}
+        for sid, r in rows.items():
+            if r['lote'].startswith('lote_x'):
+                continue
+            antes = {k: r.get(c, '') for k, c in SEM_CORRECAO.items()}
+            q = qcs.pop(sid, None)
+            for k in list(r):
+                if k not in mantem:
+                    r[k] = ''
+            r.update(antes)
+            r['qc_nota_sem_correcao'] = (q or {}).get('nota', '')
+            txt = erros_x.get(sid)
+            r['erro'] = 'nao_processado' if txt is None else ('erro_localizacao' if 'rede de localização não encontrou' in txt else 'erro_pipeline')
     colunas = []
     for r in rows.values():
         for k in r:
