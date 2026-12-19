@@ -1,5 +1,6 @@
 """
-roda_cabeca.py — mede só o tamanho da cabeça (volume intracraniano, js/cabeca.js) nos exames de um manifesto.
+roda_cabeca.py — mede só o tamanho da cabeça (volume intracraniano, js/cabeca.js) e a pose da cabeça na grade
+(arfagem do eixo maior da cavidade craniana) nos exames de um manifesto.
 Serve para refazer a medida da cabeça sem repetir a segmentação dos bulbos (segundos por exame, em vez de minutos).
 
 Uso: python3 roda_cabeca.py <manifesto.csv>[,<manifesto2.csv>] <saida.csv> [--paralelo 3] [--tmp pasta] [--fatia K/N]
@@ -18,7 +19,8 @@ import urllib.request
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 B = 'https://s3.amazonaws.com/openneuro.org/'
-COLS = ['id', 'vic_ml', 'largura_mm', 'comprimento_mm', 'altura_mm', 'limiar', 'otsu', 'queda_limiar_pct', 'alertas', 'versao', 'erro']
+COLS = ['id', 'vic_ml', 'largura_mm', 'comprimento_mm', 'altura_mm', 'limiar', 'otsu', 'queda_limiar_pct', 'arfagem_cavidade_graus',
+        'razao_eixos_sagital', 'reamostrado', 'alertas', 'versao', 'erro']
 
 
 def um(args):
@@ -37,7 +39,8 @@ def um(args):
         if r.returncode != 0:
             raise RuntimeError((r.stderr or '').strip().splitlines()[-1][:160] if r.stderr else 'falhou')
         J = json.loads(r.stdout.strip().splitlines()[-1])
-        row.update({k: J.get(k, '') for k in ('vic_ml', 'largura_mm', 'comprimento_mm', 'altura_mm', 'limiar', 'otsu', 'queda_limiar_pct', 'versao')})
+        row.update({k: J.get(k, '') for k in ('vic_ml', 'largura_mm', 'comprimento_mm', 'altura_mm', 'limiar', 'otsu', 'queda_limiar_pct',
+                                       'arfagem_cavidade_graus', 'razao_eixos_sagital', 'reamostrado', 'versao')})
         row['alertas'] = '; '.join(J.get('alertas', []))
     except Exception as e:  # noqa
         row['erro'] = str(e)[:160]
