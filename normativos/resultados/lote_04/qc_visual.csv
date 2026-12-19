@@ -1,0 +1,56 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_01,ok,ok,duvida,ok,parcial,contorno direito fragmentado no sagital
+ds000113_07,ok,ok,ok,ok,ok,
+ds000113_16,ok,ok,ok,ok,ok,
+ds000224_MSC02,ok,duvida,ok,ruido,parcial,imagem ruidosa; contorno esquerdo fragmentado
+ds001771_03,ok,ok,ok,ok,ok,
+ds001771_10,ok,ok,ok,ok,ok,
+ds001771_12,ok,duvida,duvida,ok,parcial,contornos fragmentados dos dois lados
+ds001771_20,ok,ok,ok,ok,ok,
+ds001771_24,ok,ok,ok,ok,ok,
+ds001771_26,ok,ok,duvida,ok,parcial,contorno direito em três fragmentos; região zerada logo abaixo da fossa sem cobrir os bulbos
+ds002382_11,ok,sub,sub,ok,parcial,contornos de poucos voxels com bulbos visíveis no axial
+ds002382_28,ok,ok,duvida,ok,parcial,contorno direito reduzido a pontos no coronal
+ds002382_55,ok,ok,ok,ok,ok,
+ds003404_C39,ok,ok,ok,ok,ok,
+ds003465_f5094na,ok,ok,ok,ok,ok,
+ds003653_718321,ok,duvida,ok,ruido,parcial,imagem ruidosa; contorno esquerdo pequeno e fragmentado
+ds003653_719315,ok,ok,ok,ok,ok,
+ds003653_719332,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado
+ds003653_720316,ok,ok,ok,ok,ok,
+ds003653_720320,ok,ok,ok,ok,ok,
+ds003701_018,ok,duvida,duvida,ok,parcial,bulbos mal definidos; direito com contorno mínimo e esquerdo fragmentado
+ds003701_047,ok,ok,ok,ok,ok,
+ds003701_048,ok,ok,duvida,ok,parcial,contorno direito em vários fragmentos
+ds003701_088,ok,duvida,ok,ok,parcial,contorno esquerdo pequeno e fragmentado
+ds003701_125,ok,ok,ok,ok,ok,
+ds003701_135,ok,ok,ok,ok,ok,
+ds003701_136,ok,ok,ok,ok,ok,
+ds003717_13,ok,ok,ok,ok,ok,
+ds003717_28,ok,ok,ok,ok,ok,
+ds003717_32,ok,sub,ok,ok,parcial,bulbo esquerdo visível no axial quase sem contorno; região zerada logo abaixo da fossa
+ds003717_33,ok,ok,duvida,ok,parcial,contorno direito fino e em pontos
+ds003717_35,ok,ok,ok,ok,ok,
+ds003717_54,ok,sub,sub,ok,parcial,contornos de poucos voxels com bulbos visíveis; região zerada logo abaixo da fossa
+ds005595_010,ok,ok,sub,ok,parcial,bulbo direito visível com contorno de poucos voxels
+ds005595_016,ok,duvida,ok,ok,parcial,contorno esquerdo em pontos isolados
+ds005595_028,ok,ok,duvida,ok,parcial,contorno direito fragmentado
+ds005595_038,ok,sub,ausente,ok,falha,lado direito sem contorno e esquerdo com um ponto; bulbos visíveis no axial
+ds005595_045,ok,sub,sub,ok,parcial,contornos de poucos voxels dos dois lados
+ds005595_049,ok,ok,ok,ok,ok,
+ds005595_052,ok,ok,ok,ok,ok,
+ds005595_053,ok,duvida,ok,ok,parcial,contorno esquerdo em pontos isolados
+ds005595_056,ok,duvida,duvida,ok,parcial,contornos mínimos dos dois lados; bulbos pouco nítidos
+ds005595_060,ok,duvida,ok,ok,parcial,contorno esquerdo pequeno e fragmentado
+ds005595_075,ok,ok,ok,ok,ok,
+ds005595_098,sem_rotulo,ausente,ausente,ok,falha,nenhum contorno; bulbos não identificáveis com segurança no recorte
+ds005595_109,ok,duvida,ok,ok,parcial,contorno esquerdo em pontos isolados
+ds005595_117,ok,duvida,ok,ok,parcial,contorno esquerdo mínimo
+ds005595_126,ok,duvida,duvida,ok,parcial,contornos mínimos dos dois lados
+ds005595_129,ok,ok,ok,ok,ok,
+ds005595_141,ok,ok,ok,ok,ok,
+ds005595_173,ok,duvida,ok,ok,parcial,contorno esquerdo em pontos isolados
+ds005595_182,ok,ok,ok,ok,ok,
+ds005595_189,ok,ok,duvida,ok,parcial,contorno direito mínimo
+ds005595_190,ok,duvida,duvida,ok,parcial,contornos mínimos dos dois lados
+ds005595_191,ok,duvida,duvida,ok,parcial,contornos mínimos e fragmentados dos dois lados
