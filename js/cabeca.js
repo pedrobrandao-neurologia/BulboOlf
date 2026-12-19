@@ -18,11 +18,12 @@
 //   7. fechamento morfológico de FECHA voxels e preenchimento de buracos (substância branca escura, tronco
 //      escurecido pela bobina, vasos, núcleos com ferro);
 //   8. teste de estabilidade: a segmentação é refeita com o limiar 25% mais alto. Numa imagem boa o volume quase não
-//      muda (mediana de 1% nos exames de validação); se cair mais de QUEDA_MAX %, a máscara estava vazando para o couro
-//      cabeludo ou a imagem tem movimento/ruído, e a medida recebe um alerta (o app passa a comparar só por idade e sexo).
+//      muda (mediana de 1% e máximo de 4% nos exames de validação bem medidos; 9% nos dois em que a máscara falhou).
+//      Se cair mais de QUEDA_MAX (5%), a máscara estava vazando para o couro cabeludo ou a imagem tem movimento ou
+//      ruído: a medida recebe um alerta e o app passa a comparar só por idade e sexo.
 import { zoomsFromAffine } from './nifti.js';
 
-export const CABECA_PARAMS = { fator: 0.5, fatorP5: 0.6, raioMm: 4.0, areaCorteMm2: 600, fechaMm: 4.0, fatorEstab: 1.25, quedaMaxPct: 4.0, versao: 2 };
+export const CABECA_PARAMS = { fator: 0.5, fatorP5: 0.6, raioMm: 4.0, areaCorteMm2: 600, fechaMm: 4.0, fatorEstab: 1.25, quedaMaxPct: 5.0, versao: 2 };
 
 function otsu(data) {
   const h = new Float64Array(256);

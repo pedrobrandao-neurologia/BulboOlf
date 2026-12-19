@@ -30,6 +30,9 @@ import sys
 from collections import Counter
 
 
+QUEDA_MAX = 5.0  # % — o mesmo limite de CABECA_PARAMS.quedaMaxPct em js/cabeca.js
+
+
 def le(f):
     return list(csv.DictReader(open(f, newline='')))
 
@@ -70,6 +73,8 @@ def main():
         for e in glob.glob(os.path.join(os.path.dirname(f), 'erros', '*.txt')):
             erros[os.path.basename(e)[:-4]] = open(e, errors='replace').read()
     colunas = list(next(iter(rows.values())).keys()) if rows else ['id']
+    for r in rows.values():
+        r.setdefault('queda_limiar_pct', '')
     for m in manifestos:
         for r in le(m):
             if r['id'] in rows:
@@ -81,10 +86,17 @@ def main():
             rows[r['id']] = v
     for r in rows.values():
         c = cabeca.get(r['id'])
-        if c:
+        if c and not c.get('erro'):
             r['vic_ml'], r['cabeca_alertas'] = c.get('vic_ml', ''), c.get('alertas', '')
-            for k in ('largura_mm', 'comprimento_mm', 'altura_mm'):
+            for k in ('largura_mm', 'comprimento_mm', 'altura_mm', 'queda_limiar_pct'):
                 r[k] = c.get(k, r.get(k, ''))
+        # o alerta de instabilidade é refeito a partir do número, com um único limite (QUEDA_MAX), seja qual for a
+        # versão do js/cabeca.js que mediu o exame
+        outros = [x.strip() for x in (r.get('cabeca_alertas') or '').split(';') if x.strip() and 'medida instável' not in x]
+        q = r.get('queda_limiar_pct', '')
+        if q not in ('', None) and float(q) > QUEDA_MAX:
+            outros.append(f'medida instável (queda de {float(q):.1f}% com o limiar 25% mais alto)')
+        r['cabeca_alertas'] = '; '.join(outros)
     forcada = {}
     for c in correcoes:
         if c['id'] not in rows:
