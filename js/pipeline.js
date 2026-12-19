@@ -165,7 +165,9 @@ export function conformIntensity(data) {
 }
 
 // [nibabel.processing.resample_to_output(img, voxel_sizes, order=1)] — grade alinhada ao mundo (RAS+)
-export function resampleToOutput(vol, vox) {
+// ordem 1 = trilinear (a do código original). ordem 3 = cúbica de Catmull-Rom, que borra menos a imagem; só é usada
+// na correção da inclinação da cabeça, etapa que não existe no código original.
+export function resampleToOutput(vol, vox, ordem = 1) {
   const [nx, ny, nz] = vol.dims;
   const corners = [];
   for (const a of [0, nx - 1]) for (const b of [0, ny - 1]) for (const c of [0, nz - 1]) corners.push(matVec(vol.affine, [a, b, c, 1]));
@@ -186,6 +188,7 @@ export function resampleToOutput(vol, vox) {
     for (let i = 0; i < ox; i++, o++) {
       const x = bx + M[0][0] * i, y = by + M[1][0] * i, z = bz + M[2][0] * i;
       if (x < -eps || y < -eps || z < -eps || x > nx - 1 + eps || y > ny - 1 + eps || z > nz - 1 + eps) continue;
+      if (ordem === 3) { out[o] = cubica(src, nx, ny, nz, x, y, z); continue; }
       let x0 = Math.floor(x), y0 = Math.floor(y), z0 = Math.floor(z);
       if (x0 < 0) x0 = 0; if (y0 < 0) y0 = 0; if (z0 < 0) z0 = 0;
       if (x0 > nx - 1) x0 = nx - 1; if (y0 > ny - 1) y0 = ny - 1; if (z0 > nz - 1) z0 = nz - 1;
@@ -202,6 +205,38 @@ export function resampleToOutput(vol, vox) {
     }
   }
   return { dims: outDims, affine: outAff, data: out };
+}
+
+// Interpolação cúbica de Catmull-Rom (Keys, a = -0,5) em (x, y, z), com as bordas repetidas e o resultado limitado
+// à faixa dos 64 vizinhos (sem ultrapassagem perto de transições bruscas).
+const _wx = new Float64Array(4), _wy = new Float64Array(4), _wz = new Float64Array(4);
+function pesosCR(t, w) {
+  const t2 = t * t, t3 = t2 * t;
+  w[0] = -0.5 * t3 + t2 - 0.5 * t; w[1] = 1.5 * t3 - 2.5 * t2 + 1; w[2] = -1.5 * t3 + 2 * t2 + 0.5 * t; w[3] = 0.5 * t3 - 0.5 * t2;
+}
+function cubica(src, nx, ny, nz, x, y, z) {
+  const x0 = Math.floor(x), y0 = Math.floor(y), z0 = Math.floor(z);
+  pesosCR(x - x0, _wx); pesosCR(y - y0, _wy); pesosCR(z - z0, _wz);
+  const sxy = nx * ny;
+  let acc = 0, lo = Infinity, hi = -Infinity;
+  for (let c = 0; c < 4; c++) {
+    let zz = z0 - 1 + c; zz = zz < 0 ? 0 : zz > nz - 1 ? nz - 1 : zz;
+    let az = 0;
+    for (let b = 0; b < 4; b++) {
+      let yy = y0 - 1 + b; yy = yy < 0 ? 0 : yy > ny - 1 ? ny - 1 : yy;
+      const base = nx * yy + sxy * zz;
+      let ay = 0;
+      for (let a = 0; a < 4; a++) {
+        let xx = x0 - 1 + a; xx = xx < 0 ? 0 : xx > nx - 1 ? nx - 1 : xx;
+        const v = src[base + xx];
+        if (v < lo) lo = v; if (v > hi) hi = v;
+        ay += _wx[a] * v;
+      }
+      az += _wy[b] * ay;
+    }
+    acc += _wz[c] * az;
+  }
+  return acc < lo ? lo : acc > hi ? hi : acc;
 }
 
 // Matriz 4x4 que leva o mundo do aparelho a um "mundo virtual" em que o conteúdo aparece girado de giroGraus em
@@ -402,38 +437,61 @@ export function computeStats({ labels, crop, cropDims, cropAffine, perModel, cmR
 }
 
 /**
+ * Pré-processamento: reorienta (LAS), normaliza as intensidades, reamostra para 0,8 mm se preciso, mede a cabeça e
+ * corrige a inclinação se a pose estiver fora da faixa. Devolve a grade em que as redes rodam.
+ * opts: { cabeca: false para não medir a cabeça (e, com isso, não corrigir a pose),
+ *         corrigirPose: false para não corrigir a inclinação (comportamento do código original),
+ *         poseFixa: { corrigida, giro_graus, centro_vox } — repete a correção já feita num processamento anterior, sem
+ *                   medir de novo (usado para reabrir a grade do pipeline de um exame já segmentado) }
+ * Com correção, t2.affine fica no "mundo virtual" (o mundo do aparelho girado por V); V leva do aparelho ao virtual.
+ */
+export function preparaT2(native, opts = {}, P = () => {}) {
+  P('pre', 0, 'Reorientando (LAS) e normalizando intensidades');
+  const las = reorientLAS(native);
+  const conf = { dims: las.dims, affine: las.affine, data: conformIntensity(las.data) };
+  const inputZooms = zoomsFromAffine(conf.affine);
+  let t2 = conf, resampled = false;
+  if (needsResample(conf.affine)) { P('pre', 0.5, 'Reamostrando para 0,8 mm isotrópico'); t2 = resampleToOutput(conf, [0.8, 0.8, 0.8]); resampled = true; }
+  // tamanho da cabeça e pose, medidos na grade que a rede veria
+  let cabeca = null, V = null;
+  const PP = { ...POSE_PARAMS, ...(opts.pose || {}) }; // opts.pose só é usado nos experimentos de calibração
+  const pose = { arfagem_graus: null, giro_graus: 0, corrigida: false, centro_vox: null, faixa: [PP.minGraus, PP.maxGraus], alvo_graus: PP.alvoGraus, versao: PP.versao };
+  const fixa = opts.poseFixa;
+  if (fixa) {
+    Object.assign(pose, { arfagem_graus: fixa.arfagem_graus ?? null, giro_graus: fixa.corrigida ? fixa.giro_graus : 0, centro_vox: fixa.centro_vox || null });
+  } else if (opts.cabeca !== false) {
+    P('pre', 0.6, 'Medindo a cabeça');
+    try { cabeca = medeCabeca(t2); } catch (e) { cabeca = { erro: e.message || String(e), alertas: [] }; }
+    if (typeof cabeca.arfagem_cavidade_graus === 'number') { pose.arfagem_graus = cabeca.arfagem_cavidade_graus; pose.centro_vox = cabeca.centro_cavidade_vox; }
+    if (opts.corrigirPose !== false && pose.arfagem_graus !== null && (pose.arfagem_graus < PP.minGraus || pose.arfagem_graus > PP.maxGraus)) {
+      pose.giro_graus = Math.round((PP.alvoGraus - pose.arfagem_graus) * 10) / 10;
+    }
+  }
+  if (pose.giro_graus !== 0 && pose.centro_vox) {
+    P('pre', 0.8, 'Corrigindo a inclinação da cabeça');
+    V = matrizPose(t2.affine, pose.centro_vox, pose.giro_graus);
+    t2 = resampleToOutput({ dims: conf.dims, affine: matMul(V, conf.affine), data: conf.data }, [0.8, 0.8, 0.8], PP.ordem || 1);
+    resampled = true; pose.corrigida = true;
+  } else pose.giro_graus = 0;
+  return { t2, resampled, inputZooms, cabeca, pose, V };
+}
+
+/** A mesma grade com o affine de volta às coordenadas do aparelho (oblíquo quando houve correção de inclinação). */
+export function t2NoAparelho(prep) {
+  return prep.V ? { dims: prep.t2.dims, affine: matMul(matInv(prep.V), prep.t2.affine), data: prep.t2.data } : prep.t2;
+}
+
+/**
  * Pipeline completo.
  * opts: { mode: 'all'|1..4, localization: 'auto'|{ ras:[x,y,z] }, runner, batchLoc, batchSeg, onProgress, signal,
- *         cabeca: false para não medir a cabeça (e, com isso, não corrigir a pose),
- *         corrigirPose: false para não corrigir a inclinação da cabeça (comportamento do código original) }
+ *         e as opções de preparaT2 (cabeca, corrigirPose, poseFixa) }
  */
 export async function runPipeline(native, opts) {
   const P = (stage, frac, msg) => opts.onProgress?.({ stage, frac, msg });
   const t0 = performance.now();
-  // 1) conform
-  P('pre', 0, 'Reorientando (LAS) e normalizando intensidades');
-  const las = reorientLAS(native);
-  const conf = { dims: las.dims, affine: las.affine, data: conformIntensity(las.data) };
-  // 2) reamostrar para 0,8 mm se necessário
-  const inputZooms = zoomsFromAffine(conf.affine);
-  let t2 = conf, resampled = false;
-  if (needsResample(conf.affine)) { P('pre', 0.5, 'Reamostrando para 0,8 mm isotrópico'); t2 = resampleToOutput(conf, [0.8, 0.8, 0.8]); resampled = true; }
-  // 2b) tamanho da cabeça e pose, medidos na grade que a rede veria; correção da inclinação se estiver fora da faixa
-  let cabeca = null, V = null;
-  const PP = { ...POSE_PARAMS, ...(opts.pose || {}) }; // opts.pose só é usado nos experimentos de calibração
-  const pose = { arfagem_graus: null, giro_graus: 0, corrigida: false, faixa: [PP.minGraus, PP.maxGraus], alvo_graus: PP.alvoGraus, versao: PP.versao };
-  if (opts.cabeca !== false) {
-    P('pre', 0.6, 'Medindo a cabeça');
-    try { cabeca = medeCabeca(t2); } catch (e) { cabeca = { erro: e.message || String(e), alertas: [] }; }
-    if (typeof cabeca.arfagem_cavidade_graus === 'number') pose.arfagem_graus = cabeca.arfagem_cavidade_graus;
-  }
-  if (opts.corrigirPose !== false && pose.arfagem_graus !== null && (pose.arfagem_graus < PP.minGraus || pose.arfagem_graus > PP.maxGraus)) {
-    P('pre', 0.8, 'Corrigindo a inclinação da cabeça');
-    pose.giro_graus = Math.round((PP.alvoGraus - pose.arfagem_graus) * 10) / 10;
-    V = matrizPose(t2.affine, cabeca.centro_cavidade_vox, pose.giro_graus);
-    t2 = resampleToOutput({ dims: conf.dims, affine: matMul(V, conf.affine), data: conf.data }, [0.8, 0.8, 0.8]);
-    resampled = true; pose.corrigida = true;
-  }
+  // 1) e 2) conform, reamostragem para 0,8 mm se necessário, medida da cabeça e correção da inclinação
+  const prep = preparaT2(native, opts, P);
+  const { t2, resampled, inputZooms, cabeca, pose, V } = prep;
   // (daqui até o fim, se houve correção, t2.affine está no mundo virtual; as saídas voltam ao mundo do aparelho no final)
   // 3) localização
   let xyz, cmRas, locInfo = {};
@@ -496,10 +554,11 @@ export async function runPipeline(native, opts) {
   const stats = computeStats({ labels, crop, cropDims: [S, S, S], cropAffine, perModel, cmRas, zeroXYZ, locXYZ: xyz });
   P('done', 1, 'Concluído');
   // de volta ao mundo do aparelho: os affines de saída ficam oblíquos, mas a máscara cai no lugar certo sobre o exame
-  let cropAffineOut = cropAffine, t2Out = t2, cmRasOut = cmRas;
+  let cropAffineOut = cropAffine, cmRasOut = cmRas;
+  const t2Out = t2NoAparelho(prep);
   if (V) {
     const Vi = matInv(V);
-    cropAffineOut = matMul(Vi, cropAffine); t2Out = { dims: t2.dims, affine: matMul(Vi, t2.affine), data: t2.data }; cmRasOut = matVec(Vi, cmRas);
+    cropAffineOut = matMul(Vi, cropAffine); cmRasOut = matVec(Vi, cmRas);
     if (locInfo.locAffine) locInfo.locAffine = matMul(Vi, locInfo.locAffine);
   }
   return {
