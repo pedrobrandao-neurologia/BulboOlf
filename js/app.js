@@ -4,6 +4,7 @@ import { parseNifti, gunzipIfNeeded, writeNifti, gzip, zoomsFromAffine } from '.
 import { axCodes } from './pipeline.js';
 import { store } from './store.js';
 import { scanFile, groupSeries, convertToNifti, candidateWarnings, maybeDicom, filesFromDataTransfer } from './dicom.js';
+import { carregaNormas, comparaComNormas, textoPercentil } from './normas.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -202,6 +203,61 @@ async function select(u) {
   await showViewer();
 }
 
+// ---------------- inclinação da cabeça ----------------
+// pose = arfagem do eixo maior da cavidade craniana; o pipeline gira todo exame para a mesma pose (POSE_PARAMS em
+// pipeline.js), a não ser que a medida não seja confiável ou que a correção esteja desligada
+function poseSemCorrecao(a) {
+  const p = a?.pose;
+  return !!p && !p.corrigida;
+}
+function poseHtml(a) {
+  const p = a.pose;
+  if (!p) return '<div>Inclinação da cabeça</div><div>não medida (exame processado antes desta etapa)</div>';
+  const ang = Number.isFinite(p.arfagem_graus) ? `${fmt(p.arfagem_graus, 1)}° · ` : '';
+  const t = p.corrigida ? `corrigida para ${fmt(p.alvo_graus, 0)}° (giro de ${fmt(p.giro_graus, 1)}°)`
+    : p.motivo ? `sem correção (${esc(p.motivo)})` : 'sem correção (desligada)';
+  return `<div>Inclinação da cabeça</div><div>${ang}${t}</div>`;
+}
+
+// ---------------- dados normativos ----------------
+// VIC válido = medida sem erro e sem alerta; com alerta o valor aparece, mas a comparação usa só idade e sexo
+function vicValido(a) {
+  const c = a?.cabeca;
+  return c && !c.erro && Number.isFinite(c.vic_ml) && !(c.alertas || []).length ? c.vic_ml : null;
+}
+function norma(s) {
+  const a = s.auto, R = a?.stats.rows;
+  if (!R) return null;
+  return comparaComNormas(state.normas, { idade: s.age, sexo: s.sex, vic_ml: vicValido(a),
+    volumes: { total: R.Total_OB.Volume_mm3, esquerdo: R.Left_OB.Volume_mm3, direito: R.Right_OB.Volume_mm3 } });
+}
+function normaHtml(s) {
+  const a = s.auto, c = a.cabeca, N = state.normas;
+  let h = '<h3>Comparação com dados normativos</h3>';
+  if (c && !c.erro) {
+    h += `<div class="kv"><div>Volume intracraniano (medido no T2)</div><div>${fmt(c.vic_ml, 0)} mL</div>
+      <div>Cavidade craniana (L × C × A)</div><div>${fmt(c.largura_mm, 0)} × ${fmt(c.comprimento_mm, 0)} × ${fmt(c.altura_mm, 0)} mm</div></div>`;
+    (c.alertas || []).forEach((w) => { h += `<div class="flag">Medida da cabeça: ${esc(w)}. A comparação abaixo usa só idade e sexo.</div>`; });
+  } else if (c?.erro) {
+    h += `<div class="flag">Medida da cabeça indisponível: ${esc(c.erro)}</div>`;
+  } else if (s.file) {
+    h += '<div class="flag">Exame processado antes de existir a medida da cabeça. <button class="btn small" id="btnCabeca">Medir a cabeça</button></div>';
+  }
+  if (!N) return h + '<p class="muted">Arquivo de dados normativos não carregado.</p>';
+  const r = norma(s);
+  if (!r.ok) return h + `<p class="muted">${esc(r.motivo)}</p>`;
+  const linha = (rot, m) => (m ? `<tr><td>${rot}</td><td>${fmt(m.esperado)}</td><td>${fmt(m.p5)}</td><td>${fmt(m.z, 2)}</td><td>${textoPercentil(m.percentil)}</td></tr>` : '');
+  h += `<table class="res-table"><thead><tr><th></th><th>Esperado</th><th>P5</th><th>z</th><th>Percentil</th></tr></thead><tbody>
+    ${linha('<span class="dot l"></span>Esquerdo', r.medidas.esquerdo)}${linha('<span class="dot r"></span>Direito', r.medidas.direito)}${linha('<b>Total</b>', r.medidas.total)}
+  </tbody></table>
+  <p class="muted" style="font-size:11.5px;margin:0 0 6px">Esperado e percentil 5 (P5) em mm³, para ${esc(s.sex === 'F' ? 'mulher' : 'homem')} de ${esc(s.age)} anos${r.modelo === 'com_vic' ? ` com volume intracraniano de ${fmt(a.cabeca.vic_ml, 0)} mL` : ' (sem ajuste pelo tamanho da cabeça)'}.
+    Amostra normativa: ${N.amostra.n} adultos saudáveis de ${N.validade.idade[0]} a ${N.validade.idade[1]} anos, exames públicos de T2 3D de 0,7–0,8 mm medidos por este mesmo método. Uso em pesquisa: não é critério diagnóstico.</p>`;
+  r.avisos.forEach((w) => { h += `<div class="flag">${esc(w)}</div>`; });
+  if (a.nModels !== 12) h += '<div class="flag">As normas foram geradas com o ensemble de 12 modelos; com menos modelos a comparação é aproximada.</div>';
+  if (r.medidas.total && r.medidas.total.z < -1.645) h += '<div class="flag">Volume total abaixo do percentil 5 para idade, sexo' + (r.modelo === 'com_vic' ? ' e tamanho da cabeça' : '') + '. Confira a segmentação antes de interpretar.</div>';
+  return h;
+}
+
 // ---------------- detalhes ----------------
 function renderDetails() {
   const s = cur(), el = $('#details');
@@ -245,11 +301,18 @@ function renderDetails() {
       <div>Localização</div><div>${a.locMode === 'auto' ? 'automática' : 'manual'}</div>
       <div>Distância localização–segmentação</div><div>${fmt(a.stats.locSegDist, 2)} mm</div>
       <div>Reamostrado para 0,8 mm</div><div>${a.resampled ? 'sim' : 'não'}</div>
+      ${poseHtml(a)}
       <div>Motor / tempo</div><div>${a.backend} · ${fmt(a.seconds, 0)} s</div>
     </div>`;
     if (a.stats.flag) h += `<div class="flag bad">${esc(a.stats.flag)}</div>`;
     if (a.outsideVoxels > 0) h += `<div class="flag">O recorte de 96³ ultrapassou a borda da imagem (${a.outsideVoxels} voxels preenchidos com zero).</div>`;
     if (rows.Total_OB.CV > 0.2) h += '<div class="flag">CV alto entre os modelos do ensemble — revisar visualmente.</div>';
+    if (poseSemCorrecao(a)) {
+      h += a.pose.motivo
+        ? `<div class="flag bad">A inclinação da cabeça não pôde ser medida com segurança (${esc(a.pose.motivo)}) e o exame foi segmentado sem a correção: o volume depende da posição da cabeça e não deve ser comparado com as normas.</div>`
+        : '<div class="flag">A correção da inclinação da cabeça está desligada: o resultado segue o código original, depende da posição da cabeça e não deve ser comparado com as normas.</div>';
+    }
+    h += normaHtml(s);
   }
   if (s.corrected) {
     const c = s.corrected;
@@ -268,7 +331,18 @@ function renderDetails() {
   el.innerHTML = h;
   el.querySelectorAll('[data-k]').forEach((inp) => inp.addEventListener('change', async () => {
     s[inp.dataset.k] = inp.value; await store.put(s); renderTable();
+    if (inp.dataset.k === 'age' || inp.dataset.k === 'sex') renderDetails(); // refaz a comparação normativa
   }));
+  const bc = $('#btnCabeca');
+  if (bc) bc.onclick = async () => {
+    bc.disabled = true; bc.textContent = 'Medindo…';
+    try {
+      const buf = await s.file.arrayBuffer();
+      s.auto.cabeca = (await call('cabeca', { buffer: buf }, [buf])).cabeca;
+      await store.put(s);
+    } catch (e) { hint('Erro ao medir a cabeça: ' + e.message); }
+    renderDetails();
+  };
   $('#btnRemove').onclick = async () => {
     state.subjects = state.subjects.filter((x) => x.uid !== s.uid); await store.del(s.uid);
     state.sel = state.subjects[0]?.uid || null; renderTable(); renderDetails(); showViewer();
@@ -283,6 +357,7 @@ function opts(s) {
     mode: $('#optMode').value === 'all' ? 'all' : Number($('#optMode').value),
     localization: loc === 'auto' ? 'auto' : { ras: s.center },
     batchLoc: 4, batchSeg: gpu ? 1 : 2,
+    corrigirPose: $('#optPose').value !== 'nao',
   };
 }
 async function process(s) {
@@ -303,6 +378,7 @@ async function process(s) {
     stats: r.stats, labels: r.labels, cropAffine: r.cropAffine, cropDims: r.cropDims, zeroXYZ: r.zeroXYZ, xyz: r.xyz, cmRas: r.cmRas,
     t2dims: r.t2.dims, t2affine: r.t2.affine, resampled: r.resampled, inputZooms: r.inputZooms, nModels: r.nModels, mode: r.mode,
     seconds: r.seconds, backend: r.backend, outsideVoxels: r.outsideVoxels, locMode: o.localization === 'auto' ? 'auto' : 'manual',
+    cabeca: r.cabeca, pose: r.pose,
     date: new Date().toISOString(),
   };
   s.status = 'ok';
@@ -334,7 +410,7 @@ async function getT2(s) {
   if (!s.file) throw new Error('Arquivo de imagem indisponível: adicione o NIfTI novamente.');
   const buf = await s.file.arrayBuffer();
   $('#progMsg').textContent = `${s.id}: reconstruindo a grade do pipeline…`;
-  const r = await call('prep', { buffer: buf }, [buf]);
+  const r = await call('prep', { buffer: buf, pose: s.auto?.pose }, [buf]); // repete a correção de inclinação do processamento
   state.t2cache.set(s.uid, r.t2);
   return r.t2;
 }
@@ -446,16 +522,22 @@ function download(name, data, mime) {
 }
 function csv() {
   const cols = ['sub_id', 'arquivo', 'grupo', 'idade', 'sexo', 'escore_olfativo', 'qc', 'n_modelos', 'localizacao', 'motor', 'reamostrado_0.8mm', 'voxel_entrada_mm',
+    'inclinacao_cabeca_graus', 'inclinacao_corrigida',
     'OB_E_vol_mm3', 'OB_D_vol_mm3', 'OB_total_vol_mm3', 'OB_E_nvox', 'OB_D_nvox', 'OB_E_entropia', 'OB_D_entropia', 'OB_total_entropia', 'OB_E_CV', 'OB_D_CV', 'OB_total_CV',
     'OB_E_intensidade_media', 'OB_D_intensidade_media', 'dist_loc_seg_mm', 'alerta',
+    'vic_ml', 'cabeca_alerta', 'norma_modelo', 'OB_total_esperado_mm3', 'OB_total_z', 'OB_total_percentil', 'OB_E_z', 'OB_D_z', 'OB_total_ajustado_vic_mm3',
     'OB_E_vol_revisado_mm3', 'OB_D_vol_revisado_mm3', 'OB_total_vol_revisado_mm3', 'grade_revisao', 'sulco_E_mm', 'sulco_D_mm', 'notas', 'data_processamento', 'serie_dicom', 'dicom_TE_ms', 'dicom_TR_ms'];
   const q = (v) => { if (v === undefined || v === null || Number.isNaN(v)) return ''; const t = String(v); return /[",\n;]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
   const lines = [cols.join(',')];
   for (const s of state.subjects) {
     const a = s.auto, R = a?.stats.rows, c = s.corrected;
+    const nr = a ? norma(s) : null, nm = nr?.ok ? nr.medidas : {}, r3 = (v) => (Number.isFinite(v) ? v.toFixed(3) : '');
     lines.push([s.id, s.fileName, s.group, s.age, s.sex, s.smell, s.qc, a?.nModels, a?.locMode, a?.backend, a ? (a.resampled ? 'sim' : 'nao') : '', s.info?.zooms.map((v) => v.toFixed(3)).join('x'),
+      a?.pose?.arfagem_graus, a?.pose ? (a.pose.corrigida ? 'sim' : 'nao') : '',
       R?.Left_OB.Volume_mm3, R?.Right_OB.Volume_mm3, R?.Total_OB.Volume_mm3, R?.Left_OB.NVoxels, R?.Right_OB.NVoxels, R?.Left_OB.Entropy, R?.Right_OB.Entropy, R?.Total_OB.Entropy,
       R?.Left_OB.CV, R?.Right_OB.CV, R?.Total_OB.CV, R?.Left_OB.normMean, R?.Right_OB.normMean, a?.stats.locSegDist, a?.stats.flag,
+      a?.cabeca?.vic_ml, a?.cabeca ? (a.cabeca.erro || (a.cabeca.alertas || []).join('; ')) : '', nr?.ok ? nr.modelo : '', r3(nm.total?.esperado), r3(nm.total?.z),
+      nm.total ? nm.total.percentil.toFixed(1) : '', r3(nm.esquerdo?.z), r3(nm.direito?.z), r3(nm.total?.ajustado_vic),
       c ? c.L.toFixed(3) : '', c ? c.R.toFixed(3) : '', c ? (c.L + c.R).toFixed(3) : '', c?.grid, s.os?.L?.depth?.toFixed(3), s.os?.R?.depth?.toFixed(3), s.notes, a?.date,
       s.dicom ? `${s.dicom.seriesNumber ?? ''} ${s.dicom.seriesDescription}`.trim() : '', s.dicom?.te, s.dicom?.tr].map(q).join(','));
   }
@@ -552,6 +634,7 @@ $('#btnSaveSeg').onclick = saveSeg;
 
 // ---------------- restaurar sessão local ----------------
 state.subjects = (await store.all()).map((s) => ({ ...s, status: s.auto ? 'ok' : s.status === 'erro' ? 'erro' : 'novo' }));
+carregaNormas().then((n) => { state.normas = n; if (n) renderDetails(); }); // dados normativos (idade, sexo e tamanho da cabeça)
 renderTable();
 if (state.subjects.length) select(state.subjects[0].uid);
 window.__bulbo = { state, nv }; // depuração
