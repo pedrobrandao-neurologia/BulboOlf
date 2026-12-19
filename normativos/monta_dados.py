@@ -1,8 +1,12 @@
 """
 monta_dados.py — junta os resultados dos lotes na tabela usada pelo modelo normativo.
 
-Uso: python3 monta_dados.py <pasta_resultados> <pasta_saida>
-  <pasta_resultados> contém lote_*/resumo.csv (do guarda_lote.py) e, quando a leitura visual foi feita, lote_*/qc_visual.csv.
+Uso: python3 monta_dados.py <pasta_resultados> <pasta_saida> [manifesto1.csv,manifesto2.csv] [correcoes.csv] [cabeca.csv]
+  <pasta_resultados> contém lote_*/resumo.csv (do guarda_lote.py), lote_*/erros/ e, quando a leitura visual foi feita,
+  lote_*/qc_visual.csv. Com os manifestos, os exames sem resultado também entram na tabela (excluídos, com o motivo).
+  correcoes.csv (id,campo,valor,fonte): correções vindas da verificação independente; campo "excluir" retira o exame
+  (o valor é o motivo), qualquer outro campo substitui o valor da coluna (idade, sexo...).
+  cabeca.csv (id,vic_ml,alertas,...): medida da cabeça refeita à parte (so_cabeca.mjs); substitui a do lote.
 Saída em <pasta_saida>:
   bulbo_normativo.csv  um exame por pessoa (manifesto principal), com a coluna incluir (1/0) e motivo_exclusao
   reteste.csv          todos os exames das pessoas com mais de um T2 (inclui o exame principal de cada uma)
@@ -14,6 +18,8 @@ Regras de exclusão, fixadas antes de olhar os volumes (a primeira que se aplica
   3. desfiguracao_no_bulbo  há bloco zerado (desfiguração) a menos de 2,4 mm (3 voxels) do bulbo rotulado
   4. qc_visual_falha        a leitura visual deu nota "falha" (local errado, lado sem rótulo com bulbo visível,
                             desfiguração ou movimento na região dos bulbos)
+Antes delas: erro_localizacao (a rede de localização não achou a região dos bulbos, em geral por desfiguração),
+erro_pipeline (outro erro), nao_processado, e as exclusões de correcoes.csv (por exemplo, pessoa repetida em dois conjuntos).
 O tamanho da cabeça (vic_ml) fica vazio quando a medida gerou alerta; esses exames continuam valendo para o modelo
 sem tamanho da cabeça.
 """
@@ -47,8 +53,11 @@ def motivo(r, qc):
 
 def main():
     res, saida = sys.argv[1], sys.argv[2]
+    manifestos = sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else []
+    correcoes = le(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] and os.path.exists(sys.argv[4]) else []
+    cabeca = {r['id']: r for r in le(sys.argv[5])} if len(sys.argv) > 5 and os.path.exists(sys.argv[5]) else {}
     os.makedirs(saida, exist_ok=True)
-    rows, qcs = {}, {}
+    rows, qcs, erros = {}, {}, {}
     for f in sorted(glob.glob(os.path.join(res, 'lote_*', 'resumo.csv'))):
         lote = os.path.basename(os.path.dirname(f))
         for r in le(f):
@@ -57,11 +66,37 @@ def main():
         q = os.path.join(os.path.dirname(f), 'qc_visual.csv')
         if os.path.exists(q):
             for x in le(q):
-                qcs[x['id'].strip()] = {k: (v or '').strip() for k, v in x.items()}
+                qcs[x['id'].strip()] = {k: (v or '').strip() for k, v in x.items() if k}
+        for e in glob.glob(os.path.join(os.path.dirname(f), 'erros', '*.txt')):
+            erros[os.path.basename(e)[:-4]] = open(e, errors='replace').read()
+    colunas = list(next(iter(rows.values())).keys()) if rows else ['id']
+    for m in manifestos:
+        for r in le(m):
+            if r['id'] in rows:
+                continue
+            txt = erros.get(r['id'])
+            v = {c: '' for c in colunas}
+            v.update({k: r.get(k, '') for k in ('id', 'conjunto', 'participant_id', 'idade', 'sexo', 'grupo')})
+            v['erro'] = 'nao_processado' if txt is None else ('erro_localizacao' if 'rede de localização não encontrou' in txt else 'erro_pipeline')
+            rows[r['id']] = v
+    for r in rows.values():
+        c = cabeca.get(r['id'])
+        if c:
+            r['vic_ml'], r['cabeca_alertas'] = c.get('vic_ml', ''), c.get('alertas', '')
+            for k in ('largura_mm', 'comprimento_mm', 'altura_mm'):
+                r[k] = c.get(k, r.get(k, ''))
+    forcada = {}
+    for c in correcoes:
+        if c['id'] not in rows:
+            continue
+        if c['campo'] == 'excluir':
+            forcada[c['id']] = c['valor']
+        else:
+            rows[c['id']][c['campo']] = c['valor']
     principal, reteste, conta = [], [], Counter()
     for sid, r in sorted(rows.items()):
         qc = qcs.get(sid)
-        m = motivo(r, qc)
+        m = forcada.get(sid) or r.get('erro') or motivo(r, qc)
         r['qc_local'], r['qc_E'], r['qc_D'], r['qc_imagem'], r['qc_nota'], r['qc_obs'] = [(qc or {}).get(k, '') for k in ('local', 'bulbo_E', 'bulbo_D', 'imagem', 'nota', 'obs')]
         r['incluir'] = 0 if m else 1
         r['motivo_exclusao'] = m

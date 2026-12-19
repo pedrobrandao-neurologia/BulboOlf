@@ -2,6 +2,12 @@
 import * as ort from '../vendor/ort.webgpu.min.mjs';
 import { parseNifti, gunzipIfNeeded } from './nifti.js';
 import { runPipeline, reorientLAS, conformIntensity, needsResample, resampleToOutput } from './pipeline.js';
+import { medeCabeca } from './cabeca.js';
+
+// tamanho da cabeça (volume intracraniano) na grade do pipeline; uma falha aqui não invalida a segmentação
+function cabecaSegura(t2) {
+  try { return medeCabeca(t2); } catch (e) { return { erro: e.message || String(e), alertas: [] }; }
+}
 
 const base = new URL('../', import.meta.url).href;
 ort.env.wasm.wasmPaths = base + 'vendor/';
@@ -66,6 +72,8 @@ self.onmessage = async (ev) => {
         ...m.opts, runner, signal: abort.signal,
         onProgress: (p) => postMessage({ type: 'progress', id: m.id, ...p }),
       });
+      postMessage({ type: 'progress', id: m.id, stage: 'cabeca', frac: 1, msg: 'medindo o tamanho da cabeça' });
+      const cabeca = cabecaSegura(res.t2);
       const t2u8 = new Uint8Array(res.t2.data.length);
       for (let i = 0; i < t2u8.length; i++) t2u8[i] = Math.round(res.t2.data[i]);
       const heat = res.locInfo.heat; delete res.locInfo.heat;
@@ -74,6 +82,7 @@ self.onmessage = async (ev) => {
         labels: res.labels, cropAffine: res.cropAffine, cropDims: res.cropDims, zeroXYZ: res.zeroXYZ, xyz: res.xyz, cmRas: res.cmRas,
         t2: { dims: res.t2.dims, affine: res.t2.affine, data: t2u8 }, resampled: res.resampled, inputZooms: res.inputZooms,
         stats: res.stats, locInfo: res.locInfo, nModels: res.nModels, mode: res.mode, seconds: res.seconds, outsideVoxels: res.outsideVoxels,
+        cabeca,
         inputInfo: { dims: vol.dims, nVolumes: vol.nVolumes },
       };
       postMessage(payload, [res.labels.buffer, t2u8.buffer]);
@@ -86,6 +95,12 @@ self.onmessage = async (ev) => {
       const u8 = new Uint8Array(t2.data.length);
       for (let i = 0; i < u8.length; i++) u8[i] = Math.round(t2.data[i]);
       postMessage({ type: 'prep', id: m.id, t2: { dims: t2.dims, affine: t2.affine, data: u8 } }, [u8.buffer]);
+    } else if (m.type === 'cabeca') { // só a medida da cabeça (exames processados antes de ela existir)
+      const vol = parseNifti(await gunzipIfNeeded(m.buffer));
+      let t2 = reorientLAS(vol);
+      t2 = { dims: t2.dims, affine: t2.affine, data: conformIntensity(t2.data) };
+      if (needsResample(t2.affine)) t2 = resampleToOutput(t2, [0.8, 0.8, 0.8]);
+      postMessage({ type: 'cabeca', id: m.id, cabeca: cabecaSegura(t2) });
     } else if (m.type === 'selftest') {
       const report = [];
       for (const t of m.tests) {

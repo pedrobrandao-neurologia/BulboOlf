@@ -1,6 +1,6 @@
 // sw.js — cache offline + cabeçalhos COOP/COEP (permitem WASM multithread no GitHub Pages)
-const CACHE = 'bulboolf-v2';
-const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/pipeline.js', 'js/nifti.js', 'js/dicom.js', 'js/worker.js', 'js/store.js',
+const CACHE = 'bulboolf-v3';
+const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/pipeline.js', 'js/nifti.js', 'js/dicom.js', 'js/worker.js', 'js/store.js', 'js/cabeca.js', 'js/normas.js',
   'vendor/niivue.js', 'vendor/ort.webgpu.min.mjs', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -26,7 +26,7 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const isCode = /\.(html|js|mjs|css|webmanifest)$/.test(url.pathname) || url.pathname.endsWith('/');
+    const isCode = /\.(html|js|mjs|css|webmanifest|json)$/.test(url.pathname) || url.pathname.endsWith('/'); // json: dados normativos
     if (isCode) { // rede primeiro (atualizações), cache como reserva
       try {
         const res = await fetch(req);
