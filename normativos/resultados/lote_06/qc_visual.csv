@@ -1,0 +1,59 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_06,ok,ok,ok,ok,ok,
+ds000113_08,ok,ok,duvida,ok,parcial,contorno direito fragmentado em pontos pequenos
+ds000113_12,ok,ok,ok,ok,ok,
+ds001771_17,ok,ok,duvida,ok,parcial,contorno direito ausente nos cortes posteriores onde o esquerdo aparece
+ds001771_21,ok,ok,ok,ok,ok,
+ds001771_34,ok,duvida,duvida,ruido,parcial,imagem ruidosa e contornos pequenos e fragmentados nos dois lados
+ds002382_25,ok,duvida,duvida,ok,parcial,contornos fragmentados; direito reduzido a pontos
+ds002382_36,ok,duvida,duvida,ok,parcial,contornos puntiformes nos dois lados; bulbos mal definidos
+ds002382_56,ok,ausente,ok,ok,falha,lado esquerdo sem contorno com estrutura compatível com bulbo visível nos coronais y=52-53
+ds002382_57,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado e fino
+ds002382_61,ok,ok,ok,ok,ok,
+ds003653_718315,ok,ok,ok,ok,ok,
+ds003653_718318,ok,ok,duvida,ok,parcial,contorno direito fragmentado em pontos
+ds003653_718322,ok,duvida,duvida,ok,parcial,cabeça inclinada; contornos puntiformes nos dois lados
+ds003653_719362,ok,duvida,ok,ok,parcial,contorno esquerdo fino e fragmentado
+ds003653_720318,ok,ok,ok,ok,ok,
+ds003701_023,ok,duvida,ok,ruido,parcial,imagem ruidosa; contorno esquerdo pequeno
+ds003701_045,ok,duvida,ok,ruido,parcial,imagem ruidosa; contorno esquerdo pequeno
+ds003701_068,ok,duvida,duvida,desfigurada,falha,bloco zerado chega logo abaixo e à frente da fossa olfatória na altura dos bulbos; contornos fragmentados
+ds003701_070,ok,duvida,ok,ruido,parcial,imagem ruidosa; contorno esquerdo em pontos
+ds003701_097,ok,ok,ok,ok,ok,
+ds003701_106,ok,ok,ok,ok,ok,
+ds003701_120,ok,ok,ok,ok,ok,
+ds003701_132,ok,ok,duvida,ok,parcial,contorno direito reduzido a pontos na maioria dos cortes
+ds003717_04,ok,super,ausente,ok,falha,os dois bulbos receberam o rótulo esquerdo (vermelho dos dois lados da linha média); direito sem rótulo próprio
+ds003717_09,ok,ok,ok,ok,ok,
+ds003717_14,ok,sub,ok,ok,parcial,esquerdo com um único ponto de contorno apesar de estrutura visível nos coronais anteriores
+ds003717_19,sem_rotulo,duvida,ausente,outro,falha,segmentação praticamente vazia (um ponto à esquerda); imagem borrada e bulbos não identificáveis com segurança
+ds003717_23,ok,ok,duvida,ok,parcial,contorno direito fragmentado
+ds003717_29,ok,duvida,duvida,ok,parcial,contornos muito pequenos nos dois lados dentro de líquor amplo
+ds003717_56,ok,ok,duvida,ok,parcial,cabeça inclinada; contorno direito fragmentado
+ds003814_ident04,ok,ok,ok,ok,ok,
+ds003814_ident07,ok,ok,ok,ok,ok,
+ds004466_CISC28866,ok,ok,ok,ok,ok,
+ds004466_CISC30946,ok,ok,ok,ok,ok,
+ds004466_CISC31039,ok,duvida,ok,ok,parcial,contorno esquerdo reduzido a pontos em parte dos cortes
+ds004466_CISC31467,ok,duvida,ok,ruido,parcial,imagem ruidosa; contorno esquerdo fragmentado
+ds005595_011,ok,duvida,duvida,ok,parcial,contornos puntiformes nos dois lados
+ds005595_031,ok,ok,ok,ok,ok,
+ds005595_055,ok,ok,duvida,ok,parcial,contorno direito fino e fragmentado
+ds005595_080,ok,duvida,duvida,ok,parcial,contornos pequenos e fragmentados nos dois lados
+ds005595_082,ok,ok,duvida,ok,parcial,contorno direito pequeno em relação à estrutura visível
+ds005595_083,ok,duvida,duvida,ok,parcial,contornos puntiformes nos dois lados
+ds005595_089,ok,duvida,ok,ok,parcial,contorno esquerdo em pontos
+ds005595_094,ok,duvida,duvida,ok,parcial,contornos fragmentados; esquerdo em pontos
+ds005595_095,ok,ok,ok,ok,ok,
+ds005595_099,sem_rotulo,ausente,ausente,ok,falha,nenhum contorno; recorte parece deslocado para a cavidade nasal
+ds005595_106,ok,ok,sub,ok,parcial,direito com apenas pontos em um corte apesar de sulco olfatório visível
+ds005595_107,ok,ok,ok,ok,ok,
+ds005595_121,ok,ok,ok,ok,ok,
+ds005595_130,ok,duvida,duvida,ok,parcial,contornos puntiformes nos dois lados; imagem pouco nítida
+ds005595_135,ok,ok,duvida,ok,parcial,contorno direito em pontos
+ds005595_136,ok,duvida,duvida,ok,parcial,esquerdo em pontos e direito com um único ponto
+ds005595_165,ok,ok,ok,ok,ok,
+ds005595_179,ok,duvida,ausente,ok,falha,lado direito sem contorno; cabeça inclinada e bulbo direito não identificável com segurança
+ds005595_194,ok,duvida,ausente,ok,falha,lado direito sem contorno; grande célula aérea junto à fossa à esquerda e contorno esquerdo pequeno
+ds007182_050,ok,ok,ok,ok,ok,
+ds007182_054,ok,ok,ok,ok,ok,
