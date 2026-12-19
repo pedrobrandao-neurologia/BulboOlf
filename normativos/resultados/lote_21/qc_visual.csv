@@ -1,0 +1,52 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds001740_01,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado dentro de líquor amplo
+ds001740_04,ok,ok,ok,ok,ok,
+ds001740_05,ok,ok,ok,ok,ok,
+ds001740_06,ok,duvida,duvida,ruido,parcial,contornos de poucos voxels dos dois lados em imagem ruidosa; bulbos mal definidos
+ds001740_07,ok,ok,ok,ok,ok,
+ds001740_08,ok,ok,ok,ok,ok,
+ds001740_10,ok,ok,ok,ok,ok,
+ds001740_14,ok,ok,ok,ok,ok,
+ds001740_15,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado em pedaços pequenos
+ds001740_16,ok,duvida,ok,ok,parcial,contorno esquerdo em pontos isolados ao longo do sulco
+ds001740_17,ok,ok,ok,ok,ok,
+ds001740_21,ok,ok,ok,ok,ok,
+ds001740_23,ok,ok,ok,ok,ok,
+ds001740_24,ok,ok,ok,ok,ok,
+ds001740_25,ok,ok,ok,ok,ok,
+ds004285_05,ok,duvida,duvida,ruido,parcial,contornos muito finos dos dois lados; bulbos pouco distintos em imagem ruidosa
+ds004285_06,ok,duvida,duvida,ok,parcial,contornos de poucos voxels dos dois lados; bulbo pouco distinto do líquor
+ds004285_07,ok,duvida,ok,ok,parcial,contorno esquerdo em pontos isolados
+ds004285_08,ok,ok,duvida,ok,parcial,contorno direito reduzido a poucos voxels
+ds004285_09,ok,duvida,ok,ok,parcial,contorno esquerdo em cadeia de pontos; sulcos assimétricos
+ds004285_10,ok,ok,ok,ok,ok,
+ds004285_15,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado em dois pedaços pequenos
+ds004285_16,ok,ok,ok,ok,ok,
+ds004285_17,ok,ok,duvida,ok,parcial,contorno direito pequeno e fragmentado
+ds004285_18,ok,duvida,duvida,ruido,parcial,só um ou dois voxels de contorno por lado; imagem ruidosa e bulbos não identificáveis com segurança
+ds004285_21,ok,ok,ok,ok,ok,
+ds004285_22,ok,ok,ok,ok,ok,
+ds004285_23,ok,ok,ok,ok,ok,
+ds004285_25,ok,ok,ok,ok,ok,
+ds004285_27,ok,ok,ok,ok,ok,
+ds004285_30,ok,ok,ok,ok,ok,
+ds004285_31,ok,ok,duvida,ok,parcial,contorno direito de poucos voxels
+ds004285_34,ok,ok,duvida,ok,parcial,contorno direito de um voxel por corte coronal
+ds004285_35,ok,ok,ok,ok,ok,
+ds004285_36,ok,ok,ok,ok,ok,
+ds004285_40,ok,ok,duvida,ok,parcial,contorno direito fragmentado em pontos e dois pedaços
+ds004285_41,ok,duvida,ok,ok,parcial,contorno esquerdo de poucos voxels
+ds004285_43,ok,ok,ok,ok,ok,
+ds004285_44,ok,ok,ok,ok,ok,
+ds004285_46,ok,ok,ok,ok,ok,
+ds004285_49,ok,ok,duvida,ok,parcial,contorno direito fragmentado com um pedaço mais alto dentro do líquor
+ds004285_50,ok,ok,ok,ok,ok,
+ds004285_52,ok,duvida,duvida,ok,parcial,contornos fragmentados dos dois lados
+ds004285_53,ok,ok,ok,ok,ok,
+ds004285_58,ok,ok,ok,ok,ok,
+ds004285_61,ok,duvida,ok,ok,parcial,contorno esquerdo de poucos voxels isolados
+ds004285_62,ok,ok,ok,ok,ok,
+ds004285_66,ok,ok,ok,ok,ok,
+ds004285_68,ok,ok,ok,ok,ok,
+ds004285_77,ok,ok,duvida,ok,parcial,contorno direito de poucos voxels isolados
+ds004285_78,ok,ok,ok,ok,ok,
