@@ -32,7 +32,7 @@ def main():
     else:
         cx = cy = cz = S // 2
         y0, y1 = cy - 8, cy + 8
-    w = 22  # meia-janela em voxels (17,6 mm)
+    w = 16  # meia-janela em voxels (12,8 mm)
     cl = lambda c: (max(0, min(S - 2 * w, c - w)), max(0, min(S - 2 * w, c - w)) + 2 * w)  # noqa: E731
     xa, xb = cl(cx)
     ya, yb = cl(cy)
@@ -75,9 +75,10 @@ def main():
         f"{os.path.basename(jf)[:-5]}   E (vermelho) {J['OB_E_vol_mm3']:.1f}  D (azul) {J['OB_D_vol_mm3']:.1f}  total {J['OB_total_vol_mm3']:.1f} mm³   "
         f"CV {J['OB_total_cv']}  entropia {J['OB_total_entropia']}  dist. loc–seg {J['dist_loc_seg']}  alerta '{J['alerta']}'\n"
         f"zeros na vizinhança {J['bulbo_viz_frac_zero']}  dist. a bloco zerado {J['bulbo_dist_bloco_zero_mm']} mm  toca borda {J['bulbo_toca_borda']}  "
-        f"voxel de entrada {J['voxel_entrada_mm']}  VIC {cab.get('vic_ml')} mL   (janela 35 mm; direita do sujeito à esquerda)", fontsize=9)
+        f"voxel de entrada {J['voxel_entrada_mm']}  VIC {cab.get('vic_ml')} mL   (janela 26 mm; direita do sujeito à esquerda)", fontsize=9)
     plt.tight_layout()
-    plt.savefig(out, dpi=60)
+    kw = {'pil_kwargs': {'quality': 72}} if out.lower().endswith(('.jpg', '.jpeg')) else {}
+    plt.savefig(out, dpi=90, **kw)
     plt.close(fig)
 
 

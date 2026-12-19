@@ -1,0 +1,19 @@
+conjunto,participant_id,sessao,idade,sexo,grupo,saudavel,t2_key,t2_bytes,obs,dim_x,dim_y,dim_z,voxel_x,voxel_y,voxel_z,n_vol,ok_protocolo
+ds001233,sub-01,ses-pre,,M,trained,1,ds001233/sub-01/ses-pre/anat/sub-01_ses-pre_T2w.nii.gz,14172150,idade ausente do conjunto; T2w da sessao pre-treino; pydeface,256,256,224,0.8047,0.8047,0.8,1,1
+ds001233,sub-02,ses-pre,,F,trained,1,ds001233/sub-02/ses-pre/anat/sub-02_ses-pre_T2w.nii.gz,13353546,idade ausente do conjunto; T2w da sessao pre-treino; pydeface,256,256,224,0.8047,0.8047,0.8,1,1
+ds001233,sub-03,ses-pre,,F,trained,1,ds001233/sub-03/ses-pre/anat/sub-03_ses-pre_T2w.nii.gz,23009565,idade ausente do conjunto; T2w da sessao pre-treino; pydeface,256,256,224,0.8047,0.8047,0.8,1,1
+ds001233,sub-04,ses-pre,,M,trained,1,ds001233/sub-04/ses-pre/anat/sub-04_ses-pre_T2w.nii.gz,13485518,idade ausente do conjunto; T2w da sessao pre-treino; pydeface,256,256,224,0.8047,0.8047,0.8,1,1
+ds001233,sub-05,ses-pre,,M,trained,1,ds001233/sub-05/ses-pre/anat/sub-05_ses-pre_T2w.nii.gz,12524400,idade ausente do conjunto; T2w da sessao pre-treino; pydeface,256,256,224,0.8047,0.8047,0.8,1,1
+ds001233,sub-06,ses-pre,,M,trained,1,ds001233/sub-06/ses-pre/anat/sub-06_ses-pre_T2w.nii.gz,13261337,idade ausente do conjunto; T2w da sessao pre-treino; pydeface,256,256,224,0.8047,0.8047,0.8,1,1
+ds001233,sub-07,ses-pre,,M,trained,1,ds001233/sub-07/ses-pre/anat/sub-07_ses-pre_T2w.nii.gz,12953224,idade ausente do conjunto; T2w da sessao pre-treino; pydeface,256,256,224,0.8047,0.8047,0.8,1,1
+ds001233,sub-08,ses-pre,,F,trained,1,ds001233/sub-08/ses-pre/anat/sub-08_ses-pre_T2w.nii.gz,12228183,idade ausente do conjunto; T2w da sessao pre-treino; pydeface,256,256,224,0.8047,0.8047,0.8,1,1
+ds001233,sub-09,ses-pre,,M,trained,1,ds001233/sub-09/ses-pre/anat/sub-09_ses-pre_T2w.nii.gz,12633977,idade ausente do conjunto; T2w da sessao pre-treino; pydeface,256,256,224,0.8047,0.8047,0.8,1,1
+ds001233,sub-10,ses-pre,,M,control,1,ds001233/sub-10/ses-pre/anat/sub-10_ses-pre_T2w.nii.gz,24663983,idade ausente do conjunto; T2w da sessao pre-treino; pydeface; participante inspecionado (espia),256,256,224,0.8047,0.8047,0.8,1,1
+ds001233,sub-11,ses-pre,,M,control,1,ds001233/sub-11/ses-pre/anat/sub-11_ses-pre_T2w.nii.gz,23677255,idade ausente do conjunto; T2w da sessao pre-treino; pydeface,256,256,224,0.8047,0.8047,0.8,1,1
+ds001233,sub-12,ses-pre,,M,control,1,ds001233/sub-12/ses-pre/anat/sub-12_ses-pre_T2w.nii.gz,13834445,idade ausente do conjunto; T2w da sessao pre-treino; pydeface,256,256,224,0.8047,0.8047,0.8,1,1
+ds001233,sub-13,ses-pre,,M,control,1,ds001233/sub-13/ses-pre/anat/sub-13_ses-pre_T2w.nii.gz,13090917,idade ausente do conjunto; T2w da sessao pre-treino; pydeface,256,256,224,0.8047,0.8047,0.8,1,1
+ds001233,sub-14,ses-pre,,F,control,1,ds001233/sub-14/ses-pre/anat/sub-14_ses-pre_T2w.nii.gz,11640347,idade ausente do conjunto; T2w da sessao pre-treino; pydeface,256,256,224,0.8047,0.8047,0.8,1,1
+ds001233,sub-15,ses-pre,,F,control,1,ds001233/sub-15/ses-pre/anat/sub-15_ses-pre_T2w.nii.gz,11950109,idade ausente do conjunto; T2w da sessao pre-treino; pydeface,256,256,224,0.8047,0.8047,0.8,1,1
+ds001233,sub-16,ses-pre,,M,control,1,ds001233/sub-16/ses-pre/anat/sub-16_ses-pre_T2w.nii.gz,13088985,idade ausente do conjunto; T2w da sessao pre-treino; pydeface,256,256,224,0.8047,0.8047,0.8,1,1
+ds001233,sub-17,ses-pre,,M,control,1,ds001233/sub-17/ses-pre/anat/sub-17_ses-pre_T2w.nii.gz,12966611,idade ausente do conjunto; T2w da sessao pre-treino; pydeface,256,256,224,0.8047,0.8047,0.8,1,1
+ds001233,sub-18,ses-pre,,F,control,1,ds001233/sub-18/ses-pre/anat/sub-18_ses-pre_T2w.nii.gz,12290806,idade ausente do conjunto; T2w da sessao pre-treino; pydeface,256,256,224,0.8047,0.8047,0.8,1,1

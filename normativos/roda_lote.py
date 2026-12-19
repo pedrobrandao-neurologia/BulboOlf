@@ -6,7 +6,7 @@ Uso:
   python3 roda_lote.py <manifesto.csv> <pasta_saida> --modelos <pasta dos modelos otimizados>
                        [--paralelo 1] [--threads 4] [--fatia i/n] [--limite N] [--todos]
 Por padrão só processa linhas com ok_protocolo=1; com --todos, processa todas as linhas.
-Saída: <pasta_saida>/json/<id>.json, labels/<id>_labels.nii.gz, qc/<id>.png, erros/<id>.txt
+Saída: <pasta_saida>/json/<id>.json, labels/<id>_labels.nii.gz, qc/<id>.jpg, erros/<id>.txt
 """
 import argparse
 import concurrent.futures as cf
@@ -60,7 +60,9 @@ def um(row, a):
         if r.returncode != 0 or not os.path.exists(jp):
             raise RuntimeError((r.stderr or r.stdout)[-800:])
         shutil.move(jp, jf)
-        subprocess.run([sys.executable, os.path.join(AQUI, 'figura_qc.py'), jf, qcraw, os.path.join(a.saida, 'qc', sid + '.png')], capture_output=True, timeout=300)
+        if os.path.exists(os.path.join(a.saida, 'erros', sid + '.txt')):
+            os.remove(os.path.join(a.saida, 'erros', sid + '.txt'))
+        subprocess.run([sys.executable, os.path.join(AQUI, 'figura_qc.py'), jf, qcraw, os.path.join(a.saida, 'qc', sid + '.jpg')], capture_output=True, timeout=300)
         if not a.guarda_recorte:
             for suf in ('_crop_u8.raw', '_lab_u8.raw'):
                 os.remove(os.path.join(qcraw, sid + suf))
@@ -98,6 +100,8 @@ def main():
     with cf.ThreadPoolExecutor(a.paralelo) as ex:
         for k, (sid, st) in enumerate(ex.map(lambda r: um(r, a), rows), 1):
             print(f'[{k}/{len(rows)}] {sid}: {st}  ({(time.time() - t0) / 60:.1f} min)', flush=True)
+    falta = [ident(r) for r in rows if not os.path.exists(os.path.join(a.saida, 'json', ident(r) + '.json'))]
+    print(f'FALTAM {len(falta)} de {len(rows)}' + (': ' + ' '.join(falta[:20]) if falta else ''), flush=True)
 
 
 if __name__ == '__main__':

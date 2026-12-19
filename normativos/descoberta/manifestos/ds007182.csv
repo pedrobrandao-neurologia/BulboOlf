@@ -1,0 +1,64 @@
+conjunto,participant_id,sessao,idade,sexo,grupo,saudavel,t2_key,t2_bytes,obs,dim_x,dim_y,dim_z,voxel_x,voxel_y,voxel_z,n_vol,ok_protocolo
+ds007182,sub-001,,26.2,M,autism,0,ds007182/sub-001/anat/sub-001_run-01_T2w.nii.gz,20561919,autismo(dx 2017),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-002,,19.5,F,comparison,1,ds007182/sub-002/anat/sub-002_run-01_T2w.nii.gz,15503396,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-003,,22.7,F,autism,0,ds007182/sub-003/anat/sub-003_run-01_T2w.nii.gz,16807125,"autismo(dx 2023); outro dx: Anxiety, Mood, Personality",312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-004,,20.2,F,autism,0,ds007182/sub-004/anat/sub-004_run-01_T2w.nii.gz,16442000,autismo(dx 2020),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-005,,19.5,F,autism,0,ds007182/sub-005/anat/sub-005_run-01_T2w.nii.gz,18118701,autismo(dx 2021),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-006,,29.3,M,autism,0,ds007182/sub-006/anat/sub-006_run-01_T2w.nii.gz,17340760,autismo(dx 1998),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-007,,21.2,F,autism,0,ds007182/sub-007/anat/sub-007_run-01_T2w.nii.gz,17907419,autismo(dx 2019),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-008,,24.8,M,autism,0,ds007182/sub-008/anat/sub-008_run-01_T2w.nii.gz,18768842,autismo(dx 2017),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-009,,21.6,M,autism,0,ds007182/sub-009/anat/sub-009_run-01_T2w.nii.gz,17716536,autismo(dx 2025),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-010,,23.9,F,autism,0,ds007182/sub-010/anat/sub-010_run-01_T2w.nii.gz,16411099,autismo(dx 2021),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-011,,24.3,F,autism,0,ds007182/sub-011/anat/sub-011_run-01_T2w.nii.gz,17921794,autismo(dx 2021); TDAH,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-012,,20.4,M,autism,0,ds007182/sub-012/anat/sub-012_run-01_T2w.nii.gz,18708567,autismo(dx 2023); TDAH,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-013,,21.6,M,comparison,1,ds007182/sub-013/anat/sub-013_run-01_T2w.nii.gz,20488626,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-014,,23.2,M,autism,0,ds007182/sub-014/anat/sub-014_run-01_T2w.nii.gz,18986219,autismo(dx 2004),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-016,,23.3,M,autism,0,ds007182/sub-016/anat/sub-016_run-01_T2w.nii.gz,18460505,autismo(dx 2024),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-017,,22.4,F,comparison,1,ds007182/sub-017/anat/sub-017_run-01_T2w.nii.gz,16935887,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-018,,18.8,M,comparison,1,ds007182/sub-018/anat/sub-018_run-01_T2w.nii.gz,18930603,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-019,,19.2,F,comparison,1,ds007182/sub-019/anat/sub-019_run-01_T2w.nii.gz,16869534,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-020,,23.1,F,comparison,1,ds007182/sub-020/anat/sub-020_run-01_T2w.nii.gz,16636195,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-021,,20.1,M,autism,0,ds007182/sub-021/anat/sub-021_run-01_T2w.nii.gz,17101231,autismo(dx 2009); TDAH,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-022,,25.9,F,autism,0,ds007182/sub-022/anat/sub-022_run-01_T2w.nii.gz,18678085,autismo(dx 2016); outro dx: Mood,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-023,,29.3,M,comparison,0,ds007182/sub-023/anat/sub-023_run-01_T2w.nii.gz,20251887,TDAH,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-024,,22.3,M,comparison,1,ds007182/sub-024/anat/sub-024_run-01_T2w.nii.gz,18989625,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-025,,19.5,F,comparison,1,ds007182/sub-025/anat/sub-025_run-01_T2w.nii.gz,16566370,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-026,,22.2,M,comparison,1,ds007182/sub-026/anat/sub-026_run-01_T2w.nii.gz,19184322,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-028,,28.8,F,autism,0,ds007182/sub-028/anat/sub-028_run-01_T2w.nii.gz,18468018,autismo(dx 2011),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-029,,28.4,M,autism,0,ds007182/sub-029/anat/sub-029_run-01_T2w.nii.gz,19740951,autismo(dx 2005),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-030,,20.9,F,autism,0,ds007182/sub-030/anat/sub-030_run-01_T2w.nii.gz,17591293,autismo(dx 2019),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-031,,28.7,M,autism,0,ds007182/sub-031/anat/sub-031_run-01_T2w.nii.gz,15272448,autismo(dx 2020),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-032,,30.8,F,autism,0,ds007182/sub-032/anat/sub-032_run-01_T2w.nii.gz,16668898,autismo(dx 2019),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-033,,20.7,M,autism,0,ds007182/sub-033/anat/sub-033_run-01_T2w.nii.gz,18924322,"autismo(dx 2013); TDAH; outro dx: Mood, Gender Dysphoria",312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-034,,27,F,autism,0,ds007182/sub-034/anat/sub-034_run-01_T2w.nii.gz,16816845,"autismo(dx 2021); outro dx: Anxiety, Mood",312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-035,,22.2,M,comparison,1,ds007182/sub-035/anat/sub-035_run-01_T2w.nii.gz,18755191,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-036,,19.1,F,comparison,1,ds007182/sub-036/anat/sub-036_run-01_T2w.nii.gz,17642383,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-037,,23.2,M,comparison,1,ds007182/sub-037/anat/sub-037_run-01_T2w.nii.gz,17801920,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-038,,21.8,F,autism,0,ds007182/sub-038/anat/sub-038_run-01_T2w.nii.gz,17653984,autismo(dx 2023); TDAH,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-039,,19.2,F,comparison,0,ds007182/sub-039/anat/sub-039_run-01_T2w.nii.gz,17165006,outro dx: Personality,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-040,,18.9,M,comparison,0,ds007182/sub-040/anat/sub-040_run-01_T2w.nii.gz,16508038,TDAH; outro dx: Anxiety,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-041,,29.9,M,comparison,0,ds007182/sub-041/anat/sub-041_run-01_T2w.nii.gz,19691348,"TDAH; outro dx: Schizophrenia Spectrum, Substance Use | nota de aquisicao: Titanium implant in lower jaw",312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-042,,20.2,F,autism,0,ds007182/sub-042/anat/sub-042_run-01_T2w.nii.gz,17892926,autismo(dx 2022); TDAH; outro dx: Anxiety | tambem existe run-02 (motivo da repeticao nao documentado); escolhida run-01 pela regra,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-043,,21.2,F,autism,0,ds007182/sub-043/anat/sub-043_run-01_T2w.nii.gz,18150763,autismo(dx 2025); outro dx: Compulsive,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-044,,25.9,M,comparison,0,ds007182/sub-044/anat/sub-044_run-01_T2w.nii.gz,19877089,outro dx: Personality,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-045,,20.5,F,comparison,1,ds007182/sub-045/anat/sub-045_run-01_T2w.nii.gz,17401500,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-046,,21,F,comparison,1,ds007182/sub-046/anat/sub-046_run-01_T2w.nii.gz,18222048,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-047,,24,F,autism,0,ds007182/sub-047/anat/sub-047_run-01_T2w.nii.gz,19361839,autismo(dx 2005),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-048,,21.1,M,comparison,1,ds007182/sub-048/anat/sub-048_run-01_T2w.nii.gz,16640045,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-050,,19.3,F,comparison,1,ds007182/sub-050/anat/sub-050_run-01_T2w.nii.gz,18070406,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-051,,19.5,F,comparison,0,ds007182/sub-051/anat/sub-051_run-01_T2w.nii.gz,17124254,TDAH,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-052,,22.1,F,comparison,1,ds007182/sub-052/anat/sub-052_run-01_T2w.nii.gz,16396602,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-053,,28.5,M,autism,0,ds007182/sub-053/anat/sub-053_run-01_T2w.nii.gz,16294648,autismo(dx 2006); TDAH; outro dx: Mood,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-054,,20.8,M,comparison,1,ds007182/sub-054/anat/sub-054_run-01_T2w.nii.gz,20160548,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-055,,20.5,F,comparison,1,ds007182/sub-055/anat/sub-055_run-01_T2w.nii.gz,14141512,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-056,,24.7,M,comparison,1,ds007182/sub-056/anat/sub-056_run-01_T2w.nii.gz,14045607,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no) | tambem existe run-02 (motivo da repeticao nao documentado); escolhida run-01 pela regra,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-057,,25.1,M,comparison,0,ds007182/sub-057/anat/sub-057_run-01_T2w.nii.gz,16074411,outro dx: Anxiety,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-058,,23.3,F,comparison,0,ds007182/sub-058/anat/sub-058_run-01_T2w.nii.gz,16939823,outro dx: Mood,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-059,,21,M,autism,0,ds007182/sub-059/anat/sub-059_run-01_T2w.nii.gz,18524139,autismo(dx 2011),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-060,,20.2,M,autism,0,ds007182/sub-060/anat/sub-060_run-01_T2w.nii.gz,17631906,autismo(dx 2013); TDAH,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-061,,25.6,M,autism,0,ds007182/sub-061/anat/sub-061_run-01_T2w.nii.gz,20979878,autismo(dx 2010),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-062,,22,F,autism,0,ds007182/sub-062/anat/sub-062_run-01_T2w.nii.gz,17625438,autismo(dx 2022); TDAH,312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-063,,24.9,F,comparison,1,ds007182/sub-063/anat/sub-063_run-01_T2w.nii.gz,17590268,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-064,,24,M,comparison,1,ds007182/sub-064/anat/sub-064_run-01_T2w.nii.gz,18659143,comparacao sem diagnostico (autism/adhd/id/other_diagnosis = no),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-065,,25.2,M,autism,0,ds007182/sub-065/anat/sub-065_run-01_T2w.nii.gz,18259114,autismo(dx 2007),312,320,320,0.8,0.8,0.8,1,1
+ds007182,sub-066,,25.2,F,autism,0,ds007182/sub-066/anat/sub-066_run-01_T2w.nii.gz,17980997,"autismo(dx 2024); outro dx: Anxiety, PTSD",312,320,320,0.8,0.8,0.8,1,1
