@@ -1,0 +1,28 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC01_struct02-run01,ok,ok,duvida,ruido,parcial,imagem ruidosa; contorno direito pequeno e fragmentado e bulbo mal definido
+ds001740_02,ok,ok,ok,ok,ok,
+ds001740_14,ok,ok,ok,ok,ok,
+ds001771_06,ok,ok,ok,ok,ok,
+ds001771_08,ok,ok,ok,ok,ok,
+ds001771_25,ok,ok,ok,ok,ok,
+ds003465_f1027ao,ok,duvida,duvida,ruido,parcial,imagem borrada e de baixo contraste; bulbos mal definidos e bloco zerado logo abaixo da fossa
+ds003701_017,ok,ok,ok,ok,ok,
+ds003701_062,ok,ok,ok,ok,ok,
+ds003701_119,ok,ok,duvida,ok,parcial,contorno direito parece descer abaixo do líquor num corte coronal
+ds003717_28,ok,duvida,duvida,ruido,parcial,imagem ruidosa; contornos fragmentados em vários pedaços nos dois lados
+ds003814_ident01_run02,ok,ok,ok,ok,ok,
+ds004078_02,ok,ok,ok,ok,ok,
+ds004078_07,ok,ok,ok,ok,ok,
+ds004285_34,ok,ok,duvida,ok,parcial,contorno direito muito fino e fragmentado
+ds004285_55,ok,ok,ok,ok,ok,
+ds004466_CISC30946,ok,ok,ok,ok,ok,
+ds005595_036,ok,ok,ok,ok,ok,
+ds005595_042,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado em três pedaços no sagital
+ds005595_072,ok,ausente,duvida,ok,falha,só há contorno direito e ele cruza a linha média; lado esquerdo sem contorno
+ds005595_083,ok,ok,duvida,ok,parcial,contorno direito reduzido a uma faixa muito fina; bulbo direito mal definido
+ds005595_092,ok,duvida,duvida,ok,parcial,contornos fragmentados; o direito é uma faixa muito fina
+ds005595_124,ok,ok,ok,ok,ok,
+ds005595_182,ok,duvida,duvida,ok,parcial,contornos muito pequenos dentro de líquor amplo; bulbos mal definidos
+ds005595_184,ok,ok,ok,ok,ok,
+ds007862_pnr822,ok,ok,ok,ok,ok,
+ds008826_LealOca,ok,duvida,duvida,ruido,parcial,imagem ruidosa; contornos mínimos nos dois lados e bulbos não identificáveis com segurança

@@ -1,0 +1,26 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_02,ok,duvida,sub,ok,parcial,contornos muito pequenos; à direita só pontos isolados sobre a região do bulbo
+ds000224_MSC10_struct02-run01,ok,duvida,duvida,ruido,parcial,imagem ruidosa; limites dos bulbos pouco nítidos
+ds001740_11,ok,ok,ok,ok,ok,
+ds001740_21,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado em vários pedaços
+ds002382_46,ok,sub,sub,ok,parcial,contornos mínimos (um ponto de cada lado); estruturas no sulco olfatório sem cobertura
+ds002382_52,ok,ok,duvida,ok,parcial,contorno direito em pontos isolados
+ds002382_57,ok,ok,ok,ok,ok,
+ds003465_f5094na,ok,ok,ok,outro,parcial,campo de visão cortado logo abaixo da fossa olfatória; bulbos visíveis e contornados
+ds003653_719355,ok,ok,ok,ok,ok,
+ds003653_719364,ok,ok,ok,ok,ok,
+ds003653_720316,ok,ok,ok,ok,ok,
+ds003701_087,ok,ok,duvida,ok,parcial,contorno direito fragmentado no sagital e no axial
+ds003717_60,ok,duvida,ok,ok,parcial,contorno esquerdo em pontos isolados
+ds004078_11,ok,ok,ok,ok,ok,
+ds004285_15,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado em pontos nos cortes posteriores
+ds004285_20,ok,duvida,duvida,ok,parcial,contorno esquerdo mínimo; direito junto à linha média; anatomia pouco nítida
+ds005595_015,ok,ok,ok,ok,ok,
+ds005595_044,ok,duvida,duvida,ok,parcial,contornos mínimos (direito um ponto); bulbos não identificáveis com segurança
+ds005595_067,ok,ok,ok,ok,ok,
+ds005595_114,ok,ok,ok,ok,ok,
+ds005595_134,ok,ok,ok,ok,ok,
+ds005595_181,ok,duvida,ok,ok,parcial,contorno esquerdo pequeno e fragmentado
+ds007182_019,ok,ok,ok,ok,ok,
+ds008826_BossBob,ok,ok,ok,ok,ok,
+ds008826_SafeOar,ok,duvida,duvida,ok,parcial,contornos muito pequenos dos dois lados

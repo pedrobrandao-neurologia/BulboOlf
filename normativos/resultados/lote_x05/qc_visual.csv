@@ -1,0 +1,29 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_05,ok,duvida,ok,ok,parcial,contorno E fragmentado em três pedaços no sagital e no axial
+ds000113_10,ok,ok,ok,ok,ok,
+ds000224_MSC04_struct01-run02,ok,ok,ok,ok,ok,
+ds001740_19,ok,ok,ok,ok,ok,
+ds001771_22,ok,ok,ok,ok,ok,
+ds001771_42,ok,duvida,ok,ok,parcial,"contorno E baixo, na borda inferior do líquor, talvez sobre a lâmina crivosa"
+ds002382_56,ok,duvida,ok,ruido,parcial,"E só com pontos isolados; imagem ruidosa e de baixo contraste, bulbo E não nítido"
+ds002382_60,ok,ok,ok,ok,ok,
+ds003465_f6950qp,ok,ok,ok,ok,ok,
+ds003653_719329,ok,ok,ok,ok,ok,
+ds003653_720319,ok,ok,ok,ok,ok,
+ds003701_032,ok,ok,duvida,ok,parcial,contorno D em três pontos soltos; pouco líquor em torno do bulbo
+ds003701_074,ok,ok,ok,ok,ok,
+ds003701_095,ok,duvida,duvida,ok,parcial,contornos curtos e em dois fragmentos de cada lado
+ds003717_09,ok,ok,ok,ok,ok,
+ds003717_37,ok,ok,ok,ok,ok,
+ds003814_ident05_run02,ok,ok,ok,ok,ok,
+ds004285_12,ok,ok,ok,ok,ok,
+ds004285_41,ok,duvida,ok,ok,parcial,contorno E pequeno e fragmentado
+ds004466_CISC30966,ok,duvida,duvida,outro,parcial,baixo contraste entre líquor e tecido; bulbos pouco nítidos; faixa zerada abaixo da fossa sem alcançá-la
+ds005595_001,ok,duvida,duvida,ok,parcial,D com contorno mínimo e E em pontos soltos; fossa estreita e bulbos pouco nítidos
+ds005595_028,ok,ok,ok,ok,ok,
+ds005595_064,ok,ok,ok,ok,ok,
+ds005595_111,ok,ok,ok,ok,ok,
+ds005595_117,ok,ok,ok,ok,ok,
+ds005595_143,ok,duvida,duvida,ok,parcial,contornos mínimos e em pontos soltos dos dois lados; bulbos pouco nítidos
+ds008826_EyedEgo,ok,duvida,duvida,ok,parcial,contornos mínimos; E sem contorno no sagital; bulbos pouco nítidos dentro do líquor
+ds008826_HeldSou,ok,ok,duvida,ok,parcial,contorno D fragmentado; bloco zerado aparece abaixo nos cortes anteriores sem alcançar a fossa

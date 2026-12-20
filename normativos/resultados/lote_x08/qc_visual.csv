@@ -1,0 +1,28 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC05_struct01-run02,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado em pontos nos cortes coronais anteriores
+ds002382_44,ok,duvida,duvida,ok,parcial,contornos pequenos e fragmentados dos dois lados; bulbo pouco nítido
+ds003653_718321,ok,duvida,ok,ok,parcial,contorno esquerdo pequeno e fragmentado
+ds003653_719322,ok,ok,ok,ok,ok,
+ds003701_050,ok,ok,ok,ok,ok,
+ds003701_103,ok,ok,ok,ok,ok,
+ds003701_131,ok,ok,ok,ok,ok,
+ds003717_17,ok,ok,duvida,ok,parcial,contorno direito muito pequeno e em fragmentos
+ds003717_29,ok,duvida,duvida,ok,parcial,contornos finos e fragmentados no coronal em meio a líquor amplo
+ds003717_49,ok,duvida,duvida,ok,parcial,contornos em vários pedaços separados dos dois lados
+ds003814_ident06_run03,ok,ok,duvida,desfigurada,falha,faixa zerada logo abaixo da fossa olfatória na altura dos bulbos; contorno direito fragmentado
+ds004078_08,ok,ok,ok,ok,ok,
+ds004078_12,ok,ok,ok,ok,ok,
+ds004285_07,ok,ok,duvida,ok,parcial,contorno direito em dois pedaços separados
+ds004285_44,ok,ok,ok,ok,ok,
+ds004285_57,ok,ok,ok,ok,ok,
+ds004466_CISC27619,ok,ok,ok,ok,ok,
+ds004466_CISC30958,ok,ok,duvida,ruido,parcial,imagem ruidosa; contorno direito fragmentado
+ds005595_021,ok,ok,ok,ok,ok,
+ds005595_023,ok,ok,ok,ok,ok,
+ds005595_049,ok,ok,duvida,ok,parcial,contorno direito em pontos soltos
+ds005595_118,ok,ok,ok,ok,ok,
+ds005595_121,ok,ok,ok,ok,ok,
+ds005595_131,ok,ok,ok,ok,ok,
+ds005595_146,ok,ok,duvida,ok,parcial,contorno direito descontínuo (pedaço anterior e pedaço posterior)
+ds008826_EpicOla,ok,duvida,duvida,ok,parcial,contornos pequenos e fragmentados dos dois lados
+ds008826_WanYogi,ok,duvida,duvida,ruido,parcial,contorno de cerca de um voxel de cada lado; imagem ruidosa e bulbo não identificável com segurança

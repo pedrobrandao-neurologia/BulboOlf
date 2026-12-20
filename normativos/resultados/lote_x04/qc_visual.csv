@@ -1,0 +1,29 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_20,ok,ok,ok,ok,ok,
+ds000224_MSC03_struct02-run02,ok,ok,ok,ok,ok,
+ds001771_12,ok,ok,ok,ok,ok,
+ds002382_19,ok,duvida,duvida,ok,parcial,imagem pouco nítida; contornos pequenos e esquerdo fragmentado
+ds003701_072,ok,ok,ok,ok,ok,
+ds003701_112,ok,ok,duvida,ok,parcial,contorno direito fragmentado
+ds003701_137,ok,duvida,duvida,outro,parcial,imagem borrada na região; contornos pequenos; região zerada a ~6 mm sem cobrir os bulbos
+ds003717_22,ok,ok,sub,ok,parcial,bulbo direito visível com contorno de poucos voxels
+ds003717_26,ok,ok,ok,ok,ok,
+ds003717_54,ok,duvida,sub,ok,parcial,contorno direito de poucos voxels com bulbo visível; esquerdo fino
+ds003717_55,ok,duvida,ok,ok,parcial,contorno esquerdo pequeno e fragmentado
+ds003717_59,ok,ok,sub,ok,parcial,bulbo direito visível com contorno em pontos
+ds003814_ident04_run03,ok,ok,ok,ok,ok,
+ds003814_ident10,ok,ok,ok,ok,ok,
+ds004285_25,ok,ok,ok,ok,ok,
+ds004285_32,ok,ok,ok,ok,ok,
+ds004285_66,ok,duvida,duvida,ok,parcial,imagem pouco nítida; contornos fragmentados dos dois lados
+ds004466_CISC28808,ok,ok,ok,ok,ok,
+ds005595_101,ok,ok,ok,ok,ok,
+ds005595_128,ok,ok,ok,ok,ok,
+ds005595_130,ok,duvida,duvida,ruido,parcial,imagem ruidosa; contornos fragmentados dos dois lados
+ds005595_147,ok,ok,ok,ok,ok,
+ds005595_150,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado
+ds005595_157,ok,ok,ok,ok,ok,
+ds007182_048,ok,ok,ok,ok,ok,
+ds007862_pnr352,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado
+ds008826_EvenBox,ok,ok,ok,ok,ok,
+ds008826_LiveRub,ok,duvida,duvida,ok,parcial,pouco líquor em torno dos bulbos; contornos pequenos

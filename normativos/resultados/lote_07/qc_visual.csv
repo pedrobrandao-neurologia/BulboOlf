@@ -1,0 +1,59 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_02,ok,ok,duvida,ok,parcial,contorno direito muito pequeno e em dois fragmentos
+ds000224_MSC10,ok,duvida,duvida,ruido,parcial,imagem ruidosa; contornos irregulares e bulbos mal delimitados
+ds001771_08,ok,ok,ok,ok,ok,
+ds001771_09,ok,duvida,duvida,ok,parcial,contornos alongados lateralmente sob o córtex orbital; limite do bulbo incerto
+ds001771_14,ok,duvida,ok,ok,parcial,contorno esquerdo em fragmentos soltos
+ds001771_15,ok,ok,ok,ok,ok,
+ds002382_01,ok,duvida,ok,ok,parcial,contorno esquerdo em dois fragmentos separados
+ds002382_04,ok,ok,ok,ok,ok,
+ds002382_16,ok,ok,ok,ok,ok,
+ds002382_43,ok,duvida,ok,ok,parcial,contorno esquerdo reduzido a pontos soltos
+ds002382_51,ok,ok,ok,ok,ok,
+ds002382_60,ok,ok,ok,ok,ok,
+ds003404_C29,ok,duvida,duvida,ruido,parcial,imagem ruidosa; direito quase sem contorno (dois pontos) e esquerdo junto à linha média
+ds003404_C50,ok,ok,ok,ok,ok,
+ds003465_f1027ao,ok,ok,ok,ok,ok,
+ds003653_718320,ok,ok,ok,ok,ok,
+ds003653_719312,ok,duvida,duvida,outro,parcial,contraste atípico (líquor escuro); bulbos não identificáveis e contornos mínimos
+ds003653_719322,ok,ok,ok,ok,ok,
+ds003653_719364,ok,ok,ok,ok,ok,
+ds003653_720317,ok,ok,ok,ok,ok,
+ds003701_024,ok,ok,ok,ok,ok,
+ds003701_033,ok,duvida,duvida,ok,parcial,contornos largos nos dois lados; podem incluir tecido vizinho
+ds003701_038,ok,ok,ok,ok,ok,
+ds003701_040,ok,ok,ok,ok,ok,
+ds003701_042,ok,duvida,duvida,ok,parcial,contornos em dois fragmentos separados de cada lado
+ds003701_063,ok,ok,ok,ok,ok,
+ds003701_069,ok,ok,ok,ok,ok,
+ds003701_105,ok,ok,ok,ok,ok,
+ds003701_124,ok,duvida,ok,ok,parcial,contorno esquerdo pequeno e em dois fragmentos
+ds003717_15,ok,duvida,duvida,ok,parcial,contornos mínimos e curtos (cerca de três cortes) nos dois lados
+ds003717_24,ok,ausente,duvida,ok,falha,sem rótulo esquerdo; o contorno azul (direito) aparece dos dois lados da linha média
+ds003717_25,ok,duvida,duvida,ok,parcial,contornos mínimos; direito quase só um ponto
+ds003717_26,ok,ok,ok,ok,ok,
+ds003717_38,ok,ok,ok,ok,ok,
+ds003717_43,ok,duvida,duvida,ok,parcial,contornos pequenos e fragmentados nos dois lados
+ds003717_52,ok,duvida,duvida,ok,parcial,esquerdo quase sem contorno; direito junto à linha média
+ds003814_ident08,ok,duvida,ok,ok,parcial,contorno esquerdo reduzido a pontos
+ds003814_ident10,ok,ok,ok,ok,ok,
+ds004466_CISC27619,ok,ok,ok,ok,ok,
+ds004466_CISC30873,ok,ok,ok,ok,ok,
+ds004466_CISC30903,sem_rotulo,ausente,ausente,outro,falha,sem contorno; recorte centrado na cavidade nasal (abaixo da fossa olfatória) com faixa zerada anterior
+ds004466_CISC31734,ok,duvida,ok,ok,parcial,contorno esquerdo fino e reduzido a pontos no coronal
+ds005595_019,sem_rotulo,ausente,ausente,outro,falha,sem contorno; recorte centrado na cavidade nasal e seios e não na fossa olfatória
+ds005595_068,ok,ok,duvida,ruido,parcial,imagem ruidosa; contorno direito reduzido a pontos
+ds005595_074,ok,ok,ok,ok,ok,
+ds005595_077,ok,ok,ok,ok,ok,
+ds005595_096,ok,duvida,ok,ok,parcial,contorno esquerdo em pontos soltos
+ds005595_100,ok,ok,duvida,ok,parcial,contorno direito reduzido a pontos
+ds005595_112,ok,ok,duvida,ok,parcial,contorno direito em vários fragmentos
+ds005595_123,ok,duvida,duvida,ok,parcial,direito quase sem contorno (um ponto); esquerdo pequeno
+ds005595_140,ok,duvida,duvida,ok,parcial,contornos mínimos nos dois lados
+ds005595_161,ok,ausente,duvida,ok,parcial,sem contorno esquerdo e bulbo esquerdo não claramente visível; direito pequeno junto à linha média
+ds005595_164,ok,duvida,duvida,ok,parcial,direito quase sem contorno (um ponto); esquerdo fino
+ds005595_172,ok,duvida,duvida,ok,parcial,contornos fragmentados nos dois lados
+ds005595_187,ok,duvida,ok,ok,parcial,contorno esquerdo reduzido a pontos
+ds007182_002,ok,ok,ok,ok,ok,
+ds007182_055,ok,ok,ok,ok,ok,
+ds007862_pnr947,ok,duvida,duvida,ok,parcial,direito quase sem contorno (um ponto); esquerdo fragmentado junto à linha média

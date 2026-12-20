@@ -1,0 +1,27 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC01_struct01-run02,ok,duvida,sub,ruido,parcial,imagem granulada; contorno direito de 1-2 voxels e esquerdo fino; bulbos mal delimitados
+ds000224_MSC01_struct02-run02,ok,ok,ok,ok,ok,
+ds000224_MSC02_struct02-run01,ok,duvida,duvida,ok,parcial,contornos fragmentados e irregulares no axial; limite bulbo/líquor pouco nítido
+ds000224_MSC03_struct01-run02,ok,ok,ok,ok,ok,
+ds000224_MSC03_struct02-run02,ok,ok,ok,ok,ok,
+ds000224_MSC04_struct02-run01,ok,ok,ok,ok,ok,
+ds000224_MSC05_struct01-run02,ok,ok,duvida,ok,parcial,contorno direito em três fragmentos pequenos no sagital; pode estar incompleto
+ds000224_MSC05_struct02-run02,ok,ok,ok,ok,ok,
+ds000224_MSC06_struct01-run03,ok,ok,ok,ok,ok,
+ds000224_MSC06_struct02-run02,ok,sub,duvida,ok,parcial,esquerdo fino e curto frente à faixa visível no axial; direito em dois fragmentos
+ds000224_MSC07_struct01-run02,ok,ok,ok,ok,ok,
+ds000224_MSC07_struct02-run02,ok,ok,ok,ok,ok,
+ds000224_MSC08_struct02-run01,ok,ok,ok,ok,ok,
+ds000224_MSC09_struct01-run02,ok,ok,duvida,ok,parcial,bloco zerado chega a cerca de 3 mm abaixo dos bulbos sem atingi-los; direito fragmentado
+ds000224_MSC09_struct02-run02,ok,duvida,duvida,desfigurada,falha,região zerada alcança a fossa olfatória; voxels pretos encostados nos bulbos no coronal e no sagital
+ds000224_MSC10_struct02-run01,ok,ok,ok,ruido,parcial,imagem ruidosa e de baixo contraste na fossa; contornos plausíveis
+ds003814_ident01_run02,ok,ok,sub,ok,parcial,direito fino e em dois fragmentos no axial; faixa do bulbo direito visível em boa parte fora do contorno
+ds003814_ident02_run02,ok,ok,ok,ok,ok,
+ds003814_ident03_run02,ok,duvida,duvida,ok,parcial,direito pequeno e fragmentado; esquerdo largo no axial; pode incluir líquor
+ds003814_ident04_run02,ok,ok,ok,ok,ok,
+ds003814_ident05_run02,ok,ok,ok,ok,ok,
+ds003814_ident06_run02,sem_rotulo,ausente,ausente,outro,falha,nenhum contorno; bulbos não identificáveis no recorte e bloco zerado logo abaixo da base frontal
+ds003814_ident07_run02,ok,sub,sub,ruido,parcial,contornos de 1-3 voxels; faixas dos bulbos visíveis no axial quase todas fora; imagem borrada e granulada
+ds003814_ident08_run02,ok,ok,ok,ok,ok,
+ds003814_ident09_run02,ok,ok,ok,ok,ok,
+ds003814_ident10_run02,ok,ok,duvida,ok,parcial,direito estreito; cobre só parte da faixa visível no axial

@@ -1,0 +1,7 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC02_struct01-run02,ok,ok,ok,ruido,parcial,imagem ruidosa sem impedir a leitura
+ds001740_22,ok,duvida,duvida,ok,parcial,contornos fragmentados em vários pedaços dos dois lados
+ds002382_15,ok,ok,ok,ok,ok,
+ds005595_139,ok,ok,ok,ok,ok,
+ds005595_160,ok,ok,ok,ok,ok,
+ds007182_037,ok,ok,ok,ok,ok,

@@ -1,0 +1,28 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC07,ok,ok,ok,ok,ok,
+ds000224_MSC07_struct02-run02,ok,ok,ok,ok,ok,
+ds001771_37,ok,duvida,ok,ok,parcial,faixa zerada cerca de 8 mm abaixo da fossa e anatomia pouco nítida; contorno esquerdo pode incluir líquor
+ds002382_24,ok,ausente,duvida,ok,parcial,lado esquerdo sem contorno e bulbo esquerdo não claramente visível; contorno direito pequeno e fragmentado
+ds002382_34,ok,ok,ok,ok,ok,
+ds003653_718315,ok,ok,ok,ok,ok,
+ds003653_719335,ok,ok,ok,ok,ok,
+ds003701_043,ok,ok,ok,ok,ok,
+ds003701_126,ok,ok,ok,ok,ok,
+ds003701_135,ok,duvida,ok,ok,parcial,contorno esquerdo largo no coronal e no sagital; possível excesso sobre tecido vizinho
+ds003717_52,ok,sub,ok,ok,parcial,esquerdo com apenas dois fragmentos mínimos; parece haver bulbo esquerdo fora do contorno
+ds004285_05,ok,duvida,duvida,ok,parcial,contornos muito pequenos e fragmentados; bulbos pouco definidos na imagem
+ds004285_48,ok,ok,ok,ok,ok,
+ds004285_62,ok,ok,ok,ok,ok,
+ds004466_CISC27616,ok,ok,ok,ok,ok,
+ds004466_CISC30903,sem_rotulo,ausente,ausente,desfigurada,falha,sem contorno; bloco zerado encosta na base frontal nos cortes anteriores e os bulbos não são identificáveis
+ds005595_034,ok,ok,ok,ok,ok,
+ds005595_075,ok,ok,ok,ok,ok,
+ds005595_097,ok,ok,ok,ok,ok,
+ds005595_165,ok,ok,ok,ok,ok,
+ds005595_169,ok,ok,ok,ok,ok,
+ds005595_186,ok,ok,ok,ok,ok,
+ds005595_192,ok,ok,ok,ok,ok,
+ds005595_193,ok,ok,ok,ok,ok,
+ds007182_017,ok,ok,ok,ok,ok,
+ds008826_CalmJib,ok,ok,ok,ok,ok,
+ds008826_TiedNit,ok,duvida,duvida,ok,parcial,contornos em fragmentos dispersos; bulbos não claramente identificáveis; direito quase sem contorno

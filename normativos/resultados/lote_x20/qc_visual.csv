@@ -1,0 +1,28 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_17,ok,ok,ok,ok,ok,
+ds000224_MSC05,ok,ok,ok,ok,ok,
+ds000224_MSC08_struct02-run01,ok,ok,ok,ok,ok,
+ds001740_13,ok,ok,ok,ok,ok,
+ds001771_21,ok,ok,ok,ok,ok,
+ds001771_28,ok,ok,ok,ok,ok,
+ds001771_33,ok,ok,ok,ok,ok,
+ds001771_36,ok,duvida,duvida,ok,parcial,contornos mínimos dos dois lados; bulbo pouco distinguível do líquor e possível subsegmentação
+ds003404_C32,ok,ok,ok,ok,ok,
+ds003465_f5930vp,ok,ok,ok,ok,ok,
+ds003701_039,ok,ok,ok,ok,ok,
+ds003701_088,ok,duvida,ok,ok,parcial,contorno esquerdo descontínuo (dois fragmentos no axial)
+ds003701_097,ok,ok,ok,ok,ok,
+ds003701_134,ok,ok,ok,ok,ok,
+ds003717_24,ok,duvida,duvida,ruido,parcial,imagem ruidosa; contornos pequenos e fragmentados e esquerdo mínimo
+ds003814_ident08,ok,duvida,ok,ok,parcial,contorno esquerdo mínimo e fragmentado; possível subsegmentação
+ds004285_08,ok,ok,ok,ok,ok,
+ds004285_17,ok,duvida,duvida,ok,parcial,direito mínimo e lateralizado; esquerdo amplo em região de líquor (possível super)
+ds005595_014,ok,duvida,ausente,ok,parcial,lado direito sem contorno e bulbo direito não claramente visível; esquerdo com contorno mínimo
+ds005595_039,ok,ok,ok,ok,ok,
+ds005595_047,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado em vários pedaços
+ds005595_091,ok,ok,ok,ok,ok,
+ds005595_122,ok,ok,ok,ok,ok,
+ds005595_173,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado e com pedaços subindo pelo líquor
+ds005595_175,ok,ok,ok,ok,ok,
+ds008826_EpicAwl,ok,duvida,duvida,ok,parcial,direito mínimo (possível sub); esquerdo fragmentado
+ds008826_RareNit,ok,duvida,duvida,ok,parcial,contornos fragmentados em pontos dos dois lados

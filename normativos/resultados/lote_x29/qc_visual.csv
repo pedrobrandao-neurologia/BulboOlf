@@ -1,0 +1,28 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_19,ok,ok,duvida,ok,parcial,contorno direito irregular com dois pedaços nos coronais y=47 e y=50 e forma de U no axial
+ds000224_MSC01_struct02-run02,ok,ok,ok,ok,ok,
+ds001740_23,ok,duvida,sub,ok,parcial,contornos mínimos e fragmentados e no sagital D a faixa cinza do bulbo cercada de líquor segue além do contorno e o esquerdo não tem contorno em y=54
+ds001771_09,ok,ok,ok,ok,ok,
+ds001771_34,ok,duvida,duvida,movimento,falha,imagem borrada com ondulações de movimento e bulbos não distinguíveis com contornos mínimos e um fragmento vermelho na linha média
+ds002382_08,ok,ok,ok,ok,ok,
+ds003465_f4467ur,ok,ok,duvida,ok,parcial,contorno direito bem menor que o esquerdo com anatomia simétrica e sem contorno em y=54 e bloco zerado a poucos mm sem alcançar a fossa nos cortes dos bulbos
+ds003465_f8194sp,ok,duvida,ok,ok,parcial,contorno esquerdo curto e em degraus no sagital cobrindo só parte da faixa cinza sob o líquor e só dois pontos em y=54
+ds003653_719351,ok,ok,sub,ok,parcial,contorno direito reduzido a pontos e ausente em y=52 com faixa cinza do bulbo visível fora dele e cabeça rodada
+ds003701_070,ok,duvida,duvida,ok,parcial,contornos mínimos nos dois lados e o esquerdo em pontos soltos que não aparece no sagital E nem no axial
+ds003701_093,ok,ok,ok,ok,ok,
+ds003701_125,ok,ok,ok,ok,ok,
+ds003717_15,ok,duvida,duvida,ruido,parcial,imagem granulada e contornos mínimos só em y=47 a 49 com a faixa cinza sob o líquor seguindo além deles nos sagitais
+ds003814_ident01_run03,ok,ok,duvida,ok,parcial,"contorno direito em dois pedaços no axial e no coronal y=56; faixa zerada alguns mm abaixo da fossa, sem alcançá-la"
+ds003814_ident03,ok,ok,ok,ok,ok,
+ds004285_09,ok,duvida,ok,ok,parcial,contorno esquerdo fino e em pontos de 1 voxel no sagital E e em y=55 e menor que o direito sem limite nítido do bulbo para dizer se falta parte e cabeça inclinada
+ds004285_71,ok,duvida,duvida,ruido,parcial,imagem granulada e contornos dos dois lados reduzidos a pontos soltos com bulbos mal delimitados
+ds004285_72,ok,ok,ok,ok,ok,
+ds004466_CISC29407,ok,ok,ok,ok,ok,
+ds004466_CISC31013,ok,ok,ok,ok,ok,
+ds004466_CISC31829,ok,duvida,ok,ok,parcial,contorno esquerdo de 1 a 2 voxels nos coronais e curto no sagital sem limite nítido do bulbo para dizer se falta parte
+ds005595_009,ok,ok,ok,ok,ok,
+ds005595_010,ok,ok,ok,ok,ok,
+ds005595_040,ok,ok,ok,ok,ok,
+ds005595_062,ok,ok,duvida,ok,parcial,contorno direito curto no sagital e no axial com faixa cinza seguindo adiante sem contorno e cabeça inclinada
+ds005595_185,ok,ok,sub,ok,parcial,contorno direito fragmentado em pontos nos três planos com faixa cinza do bulbo visível fora dele enquanto o esquerdo é contínuo
+ds008826_WavyErg,ok,ok,ok,ok,ok,

@@ -1,0 +1,227 @@
+{
+  "formato": 2,
+  "gerado_em": "2026-12-19",
+  "criterio": {
+    "cv_max": 0.25,
+    "pose_versao": 2,
+    "modelos": 12,
+    "texto": "O exame só é comparado com as normas se foi processado com a correção de inclinação (mesma versão), com 12 modelos, e se o CV do volume total entre os modelos não passa de cv_max."
+  },
+  "descricao": "Dados normativos do volume do bulbo olfatório medido pelo BulboOlf (12 modelos, grade de 0,8 mm) em adultos saudáveis de conjuntos públicos de T2 3D de 0,7–0,8 mm.",
+  "formula": "esperado = b0 + idade*(a - c_idade) + idade2*(a - c_idade)^2 + [sexo M]*(sexoM + idade_sexoM*(a - c_idade)) + vic_por_100mL*(VIC - c_vic)/100; z = (medido - esperado)/dp",
+  "centro": {
+    "idade": 50,
+    "vic_ml": 1403
+  },
+  "amostra": {
+    "n": 577,
+    "n_com_vic": 514,
+    "mulheres": 353,
+    "homens": 224,
+    "idade_min": 18,
+    "idade_max": 89.8,
+    "conjuntos": {
+      "ds000113": 16,
+      "ds000224": 9,
+      "ds001740": 18,
+      "ds001771": 35,
+      "ds002382": 38,
+      "ds003404": 5,
+      "ds003452": 1,
+      "ds003465": 9,
+      "ds003653": 43,
+      "ds003701": 59,
+      "ds003717": 26,
+      "ds003814": 7,
+      "ds004078": 12,
+      "ds004285": 52,
+      "ds004466": 20,
+      "ds005595": 177,
+      "ds007182": 21,
+      "ds007862": 5,
+      "ds008826": 24
+    },
+    "vic_ml": {
+      "media_F": 1359,
+      "media_M": 1475,
+      "dp": 140
+    }
+  },
+  "validade": {
+    "idade": [18, 89],
+    "vic_ml": [1092, 1799]
+  },
+  "medidas": {
+    "total": {
+      "com_vic": {
+        "b0": 39.4926,
+        "idade": -0.119541,
+        "idade2": 0,
+        "sexoM": 0.214895,
+        "idade_sexoM": 0,
+        "vic_por_100mL": 2.64517,
+        "dp": 13.491,
+        "dp_residual": 12.249,
+        "dp_entre_conjuntos": 5.654,
+        "n": 514,
+        "forma": "linear"
+      },
+      "sem_vic": {
+        "b0": 38.7382,
+        "idade": -0.126276,
+        "idade2": 0,
+        "sexoM": 3.88291,
+        "idade_sexoM": 0,
+        "vic_por_100mL": 0,
+        "dp": 14.092,
+        "dp_residual": 12.81,
+        "dp_entre_conjuntos": 5.8732,
+        "n": 577,
+        "forma": "linear"
+      }
+    },
+    "esquerdo": {
+      "com_vic": {
+        "b0": 19.58,
+        "idade": -0.0758418,
+        "idade2": 0,
+        "sexoM": -0.221122,
+        "idade_sexoM": 0,
+        "vic_por_100mL": 1.12347,
+        "dp": 7.1082,
+        "dp_residual": 6.7012,
+        "dp_entre_conjuntos": 2.3706,
+        "n": 514,
+        "forma": "linear"
+      },
+      "sem_vic": {
+        "b0": 19.2172,
+        "idade": -0.0753828,
+        "idade2": 0,
+        "sexoM": 1.45887,
+        "idade_sexoM": 0,
+        "vic_por_100mL": 0,
+        "dp": 7.3681,
+        "dp_residual": 6.9156,
+        "dp_entre_conjuntos": 2.5423,
+        "n": 577,
+        "forma": "linear"
+      }
+    },
+    "direito": {
+      "com_vic": {
+        "b0": 19.7169,
+        "idade": -0.0481786,
+        "idade2": 0,
+        "sexoM": 0.468825,
+        "idade_sexoM": 0,
+        "vic_por_100mL": 1.52543,
+        "dp": 7.6299,
+        "dp_residual": 6.9067,
+        "dp_entre_conjuntos": 3.2422,
+        "n": 514,
+        "forma": "linear"
+      },
+      "sem_vic": {
+        "b0": 19.2965,
+        "idade": -0.05534,
+        "idade2": 0,
+        "sexoM": 2.45606,
+        "idade_sexoM": 0,
+        "vic_por_100mL": 0,
+        "dp": 7.8712,
+        "dp_residual": 7.1753,
+        "dp_entre_conjuntos": 3.2359,
+        "n": 577,
+        "forma": "linear"
+      }
+    }
+  },
+  "repetibilidade": {
+    "mesmo_estudo": {
+      "total": {
+        "icc": 0.715,
+        "epm": 5.569,
+        "dmd95": 15.436,
+        "cv_pct": 13.453,
+        "pessoas": 16,
+        "exames": 52
+      },
+      "esquerdo": {
+        "icc": 0.8,
+        "epm": 2.807,
+        "dmd95": 7.781,
+        "cv_pct": 13.429,
+        "pessoas": 16,
+        "exames": 52
+      },
+      "direito": {
+        "icc": 0.545,
+        "epm": 3.874,
+        "dmd95": 10.737,
+        "cv_pct": 18.905,
+        "pessoas": 16,
+        "exames": 52
+      },
+      "vic_ml": {
+        "icc": 1,
+        "epm": 3.154,
+        "dmd95": 8.742,
+        "cv_pct": 0.219,
+        "pessoas": 16,
+        "exames": 51
+      }
+    },
+    "entre_estudos": {
+      "total": {
+        "icc": 0.538,
+        "epm": 8.39,
+        "dmd95": 23.256,
+        "cv_pct": 21.417,
+        "pessoas": 19,
+        "exames": 39
+      },
+      "esquerdo": {
+        "icc": 0.631,
+        "epm": 3.965,
+        "dmd95": 10.989,
+        "cv_pct": 19.973,
+        "pessoas": 19,
+        "exames": 39
+      },
+      "direito": {
+        "icc": 0.4,
+        "epm": 6.04,
+        "dmd95": 16.741,
+        "cv_pct": 31.254,
+        "pessoas": 19,
+        "exames": 39
+      },
+      "vic_ml": {
+        "icc": 0.99,
+        "epm": 16.37,
+        "dmd95": 45.375,
+        "cv_pct": 1.165,
+        "pessoas": 19,
+        "exames": 39
+      }
+    }
+  },
+  "validacao_vic": {
+    "n": 59,
+    "r_mascara_freesurfer": 0.986,
+    "ic95": [0.976, 0.991],
+    "vies_medio_ml": -36.7,
+    "dp_diferenca_ml": 20.9,
+    "vies_pct": -2.62,
+    "r_etiv_freesurfer": 0.828,
+    "r_mascara_etiv": 0.849
+  },
+  "referencia_externa": {
+    "fonte": "Rhineland Study (Estrada 2021; Zeng 2026), código original",
+    "n": 5605,
+    "media": 52.3,
+    "dp": 15
+  },
+  "aviso": "Uso em pesquisa. Vale para T2 3D isotrópico de 0,7–0,8 mm processado pelo BulboOlf com 12 modelos e com a correção de inclinação da cabeça; não vale para outros métodos de medida, para o código original sem a correção, nem para imagens desfiguradas na fossa olfatória."
+}

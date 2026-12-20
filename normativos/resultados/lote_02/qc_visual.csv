@@ -1,0 +1,60 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_14,ok,ok,ok,ok,ok,
+ds000224_MSC06,ok,duvida,ok,ok,parcial,contorno E fragmentado e deslocado lateralmente nos cortes anteriores
+ds001771_06,ok,ok,ok,ok,ok,
+ds001771_33,ok,ok,duvida,ok,parcial,contorno D largo nos cortes posteriores; bloco zerado chega a cerca de 3 mm abaixo dos bulbos sem tocá-los
+ds001771_41,ok,ok,ok,ok,ok,
+ds002382_30,ok,ok,duvida,ok,parcial,contorno D fino e fragmentado
+ds002382_37,ok,duvida,duvida,ok,parcial,contornos fragmentados nos dois lados; bulbos pouco distintos do líquor
+ds002382_40,ok,ok,duvida,ok,parcial,contorno D fragmentado em pontos nos cortes médios
+ds002382_47,ok,duvida,duvida,ok,parcial,contornos reduzidos a pontos isolados nos dois lados; bulbos mal definidos
+ds002382_50,ok,ok,ok,ok,ok,
+ds002382_54,ok,ok,ok,ok,ok,
+ds003465_f1550bc,ok,duvida,ok,ok,parcial,contorno E sobe pela parede lateral do sulco em direção ao líquor
+ds003653_719326,ok,duvida,ok,ok,parcial,contorno E fino e vertical junto à parede lateral do sulco
+ds003653_719339,ok,ok,ok,ok,ok,
+ds003653_719349,ok,ok,ok,ok,ok,
+ds003653_720314,ok,duvida,ok,ok,parcial,contorno E fino e fragmentado
+ds003701_032,ok,duvida,duvida,ruido,parcial,imagem ruidosa e de baixo contraste; bulbos mal visíveis e contornos mínimos
+ds003701_034,ok,duvida,duvida,ok,parcial,contornos fragmentados; E reduzido a pequenos traços
+ds003701_039,ok,ok,ok,ok,ok,
+ds003701_049,ok,ok,duvida,ok,parcial,contorno D em pontos isolados
+ds003701_092,ok,ok,ok,ok,ok,
+ds003701_093,ok,ok,ok,ok,ok,
+ds003701_115,ok,ok,ok,ok,ok,
+ds003701_123,ok,ok,ok,ok,ok,
+ds003701_126,ok,ok,duvida,ok,parcial,contorno D fragmentado no axial; bloco zerado a cerca de 5 mm abaixo dos bulbos
+ds003717_27,ok,duvida,sub,ok,parcial,D quase sem contorno apesar de faixa cinza visível no sagital; E pequeno e fragmentado
+ds003717_49,ok,duvida,ok,ok,parcial,contorno E fragmentado
+ds003717_55,ok,duvida,duvida,ruido,parcial,imagem ruidosa; contornos pequenos e fragmentados
+ds004078_04,ok,ok,ok,ok,ok,
+ds004078_05,ok,ok,ok,ok,ok,
+ds004466_CISC29407,ok,ok,ok,ok,ok,
+ds004466_CISC30130,ok,ok,duvida,ok,parcial,contorno D fragmentado; bloco zerado a cerca de 8 mm abaixo dos bulbos
+ds004466_CISC30966,ok,duvida,duvida,ruido,parcial,imagem ruidosa e borrada; limites dos bulbos pouco nítidos
+ds004466_CISC31382,ok,ok,ok,ok,ok,
+ds004466_CISC31838,ok,duvida,duvida,ok,parcial,sulcos estreitos; contornos reduzidos a pequenos fragmentos
+ds005595_013,ok,ok,ok,ok,ok,
+ds005595_015,ok,ok,ok,ok,ok,
+ds005595_023,ok,ok,duvida,ok,parcial,contorno D fragmentado em dois traços
+ds005595_024,ok,ok,ok,ok,ok,
+ds005595_036,ok,duvida,duvida,ok,parcial,D reduzido a pontos; E fragmentado ao longo do sulco
+ds005595_048,ok,sub,sub,ok,parcial,só pontos isolados; no axial há faixas cinzas (bulbos) quase todas fora do contorno
+ds005595_051,sem_rotulo,ausente,ausente,ok,falha,sem contorno; o recorte não mostra a fossa olfatória típica
+ds005595_078,sem_rotulo,ausente,ausente,ok,falha,sem contorno; recorte fora da fossa olfatória (anatomia assimétrica)
+ds005595_093,ok,duvida,duvida,ok,parcial,contornos em pontos isolados nos dois lados
+ds005595_105,ok,duvida,duvida,ok,parcial,contornos pequenos e fragmentados nos dois lados
+ds005595_108,ok,duvida,duvida,ok,parcial,só pontos isolados; bulbos mal distinguíveis no líquor
+ds005595_114,ok,duvida,duvida,ok,parcial,só pontos isolados nos dois lados
+ds005595_147,errado,ausente,duvida,ok,falha,E sem contorno e D com um único ponto; recorte não centrado na fossa olfatória
+ds005595_149,ok,duvida,ok,ok,parcial,contorno E fino e vertical; D fragmentado
+ds005595_152,ok,ok,ok,ok,ok,
+ds005595_162,ok,duvida,ok,ok,parcial,E com um único ponto; anatomia assimétrica da fossa
+ds005595_178,ok,duvida,duvida,ok,parcial,contornos em pontos isolados nos dois lados
+ds005595_198,ok,duvida,duvida,ok,parcial,só pontos isolados; bulbos não distinguíveis com clareza
+ds007182_017,ok,ok,ok,ok,ok,
+ds007182_025,ok,ok,ok,ok,ok,
+ds007182_056,ok,duvida,ok,ok,parcial,contorno E fino e fragmentado nos cortes posteriores
+ds007182_064,ok,ok,ok,ok,ok,
+ds007862_pnr102,ok,duvida,duvida,ok,parcial,contornos em fragmentos pequenos nos dois lados
+ds007862_pnr161,ok,duvida,duvida,ok,parcial,contornos pequenos e fragmentados

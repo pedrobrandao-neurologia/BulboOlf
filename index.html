@@ -55,6 +55,12 @@
             <option value="manual">Manual (clique no centro dos bulbos)</option>
           </select>
         </label>
+        <label title="O volume medido pelas redes depende da inclinação da cabeça na imagem. O aplicativo mede a inclinação e gira a imagem para uma posição padrão antes de segmentar, a mesma usada nos dados normativos. Sem a correção o resultado é idêntico ao do código original, mas não é comparável com as normas.">Inclinação da cabeça
+          <select id="optPose">
+            <option value="sim" selected>Corrigir (padrão, igual ao das normas)</option>
+            <option value="nao">Não corrigir (código original)</option>
+          </select>
+        </label>
         <label>Motor
           <select id="optEngine">
             <option value="auto" selected>Automático (GPU se houver)</option>

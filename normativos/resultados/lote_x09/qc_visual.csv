@@ -1,0 +1,29 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC05_struct02-run01,ok,ok,ok,ok,ok,
+ds001771_17,ok,ok,ok,ok,ok,
+ds001771_31,ok,ok,ok,ok,ok,
+ds002382_12,ok,ok,duvida,ok,parcial,contorno D pequeno
+ds002382_51,ok,ok,ok,ok,ok,
+ds003404_C36,ok,duvida,ausente,ruido,falha,lado D sem contorno com estrutura simétrica visível; E reduzido a um ponto; imagem borrada
+ds003465_f3680fb,ok,duvida,duvida,ok,parcial,contornos reduzidos a um ponto por lado; bulbos pouco definidos
+ds003653_719332,ok,duvida,ok,ok,parcial,cabeça ainda inclinada no coronal; contorno E sobe pela fissura nos cortes anteriores
+ds003653_719354,ok,ok,ok,ok,ok,
+ds003701_018,ok,ok,duvida,ok,parcial,contorno D pequeno e em poucos cortes
+ds003701_120,ok,ok,ok,ok,ok,
+ds003701_123,ok,ok,ok,ok,ok,
+ds003717_40,ok,ok,duvida,ok,parcial,contorno D fragmentado em pontos; região zerada a poucos mm abaixo
+ds003717_41,ok,duvida,ausente,ok,parcial,lado D sem contorno e bulbo D não identificável; E pequeno; bloco zerado próximo
+ds003717_53,ok,ausente,duvida,ok,parcial,lado E sem contorno e bulbo E não identificável; D pequeno em recorte descentrado
+ds003814_ident06,ok,duvida,ok,desfigurada,falha,faixa zerada chega logo abaixo da fossa olfatória na altura dos bulbos
+ds003814_ident07_run02,ok,duvida,duvida,ruido,parcial,imagem ruidosa; contornos pontuais; bloco zerado próximo
+ds004285_16,ok,ok,ok,ok,ok,
+ds004285_19,ok,ok,ok,ok,ok,
+ds004285_26,ok,ok,ok,ok,ok,
+ds004466_CISC31287,ok,ok,ok,ok,ok,
+ds005595_032,ok,ok,ok,ok,ok,
+ds005595_108,ok,duvida,duvida,ok,parcial,contornos pequenos e fragmentados
+ds005595_140,ok,duvida,ok,ok,parcial,contorno E fragmentado em pontos
+ds007182_052,ok,ok,ok,ok,ok,
+ds007182_063,ok,ok,ok,ok,ok,
+ds008826_AuldEve,ok,ausente,duvida,ruido,parcial,sem contorno E; contorno azul pontual aparece dos dois lados da linha média; baixo contraste
+ds008826_SoldGet,sem_rotulo,ausente,ausente,outro,falha,sem contorno; bulbos não identificáveis no recorte e bloco zerado abaixo

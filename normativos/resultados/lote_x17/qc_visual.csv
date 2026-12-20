@@ -1,0 +1,27 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_01,ok,ok,ok,ok,ok,
+ds000224_MSC07_struct02-run01,ok,ok,ok,ok,ok,
+ds000224_MSC10,ok,ok,ok,ruido,parcial,imagem ruidosa sem impedir a leitura
+ds001771_05,ok,duvida,ok,ok,parcial,contorno esquerdo irregular e fragmentado dentro do líquor
+ds002382_30,ok,ok,ok,ok,ok,
+ds002382_33,ok,ok,ok,ok,ok,
+ds002382_55,ok,ok,ok,ok,ok,
+ds003404_C41,ok,duvida,duvida,ok,parcial,só pontos isolados nos coronais; bulbos finos
+ds003653_719330,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado
+ds003701_104,ok,ok,ok,ok,ok,
+ds003701_138,ok,duvida,duvida,ok,parcial,contornos em alturas diferentes (cabeça assimétrica no coronal); direito só pontos; esquerdo em área de sinal alto
+ds003717_04,ok,super,ausente,ok,falha,os dois bulbos foram contornados mas ambos rotulados como esquerdo; lado direito sem rótulo com bulbo visível
+ds003717_19,sem_rotulo,ausente,ausente,movimento,falha,nenhum contorno; recorte borrado e com ondulações sem bulbos identificáveis
+ds003717_39,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado em área de líquor; máscara zerada irregular cerca de 7 mm abaixo sem tocar a fossa
+ds004078_04,ok,ok,ok,ok,ok,
+ds004285_47,ok,ok,ok,ok,ok,
+ds004285_65,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado em pontos
+ds004285_68,ok,ok,ok,ok,ok,
+ds005595_033,ok,ok,ok,ok,ok,
+ds005595_071,ok,ok,ok,ok,ok,
+ds005595_084,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado
+ds005595_116,ok,ok,ok,ok,ok,
+ds005595_159,ok,ok,ok,ok,ok,
+ds007182_002,ok,ok,ok,ok,ok,
+ds008826_FirmPhi,ok,ok,ok,ok,ok,
+ds008826_MidiHob,ok,duvida,duvida,ok,parcial,esquerdo só um ponto em área de líquor; direito fragmentado; cabeça ainda inclinada no coronal; bloco zerado cerca de 7 mm abaixo da fossa sem tocá-la

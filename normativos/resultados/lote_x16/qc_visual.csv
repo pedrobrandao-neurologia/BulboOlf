@@ -1,0 +1,28 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000113_14,ok,ok,ok,ok,ok,
+ds000224_MSC04,ok,ok,ok,ok,ok,
+ds000224_MSC07_struct01-run02,ok,ok,ok,ok,ok,
+ds001740_07,ok,ok,ok,ok,ok,
+ds001771_23,ok,duvida,ok,ok,parcial,contorno esquerdo alto e lateral em y=49-54 (cabeça inclinada no coronal) e pode pegar a borda do córtex
+ds002382_02,ok,ok,ok,ok,ok,
+ds002382_09,ok,ok,ok,ok,ok,
+ds002382_10,ok,ok,ok,ok,ok,
+ds003465_f9271ex,ok,duvida,ok,ruido,parcial,imagem granulada; contorno esquerdo em quatro fragmentos no sagital
+ds003653_719315,ok,ok,ok,ok,ok,
+ds003653_719356,ok,ok,ok,ok,ok,
+ds003653_720320,ok,ok,ok,ok,ok,
+ds003701_101,ok,ok,ok,ok,ok,
+ds003701_115,ok,ok,ok,ok,ok,
+ds003717_05,ok,ausente,duvida,ok,parcial,esquerdo sem contorno e direito pequeno; anatomia da fossa pouco nítida e não se vê bulbo esquerdo claro
+ds003814_ident04,ok,ok,ok,ok,ok,
+ds003814_ident10_run03,ok,ok,ok,ok,ok,
+ds004285_18,ok,ausente,duvida,movimento,falha,imagem borrada e granulada em todos os cortes; só um ponto à direita e bulbos não identificáveis
+ds004285_67,ok,ok,duvida,ok,parcial,voxel zerado isolado dentro do contorno direito em y=52; máscara zerada abaixo da fossa sem tocar os bulbos
+ds005595_019,ok,ok,duvida,ok,parcial,contorno direito em três fragmentos separados no sagital e no axial
+ds005595_054,ok,ok,ok,ok,ok,
+ds005595_106,ok,ok,duvida,ok,parcial,contorno direito só em pontos soltos nos coronais e no axial
+ds005595_115,ok,ok,ok,ok,ok,
+ds005595_120,ok,ok,ok,ok,ok,
+ds005595_145,ok,ok,ok,ok,ok,
+ds008826_OffCode,ok,ok,ok,ok,ok,
+ds008826_ShyStag,ok,ok,ok,ok,ok,

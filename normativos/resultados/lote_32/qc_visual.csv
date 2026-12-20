@@ -1,0 +1,20 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds008826_AridWar,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado em vários pedaços
+ds008826_BoneSip,ok,ok,ok,ok,ok,
+ds008826_BossBob,ok,ok,ok,ok,ok,
+ds008826_EpicAwl,ok,duvida,duvida,ok,parcial,contornos fragmentados; o direito reduzido a pontos isolados
+ds008826_EpicOla,ok,ok,duvida,ok,parcial,contorno direito reduzido a pontos isolados
+ds008826_EyedEgo,ok,duvida,duvida,ok,parcial,só pontos isolados dos dois lados; bulbo pouco distinguível do líquor
+ds008826_FitHame,ok,duvida,duvida,ok,parcial,esquerdo em área de sinal alto (líquor?); direito só pontos; bloco zerado cerca de 10 mm abaixo sem tocar a fossa
+ds008826_FivePly,ok,duvida,duvida,desfigurada,falha,região zerada de borda reta logo abaixo e à frente da fossa olfatória (cerca de 4 mm dos bulbos) nos coronais posteriores e nos sagitais
+ds008826_HepBleu,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado
+ds008826_KindVow,ok,ok,ok,ok,ok,
+ds008826_ManyPug,ok,duvida,ok,ok,parcial,esquerdo só pontos isolados; bloco zerado cerca de 12 mm abaixo sem tocar a fossa
+ds008826_MidiHob,ok,ausente,ok,ok,parcial,lado esquerdo sem contorno e bulbo esquerdo não claramente visível; cabeça inclinada; bloco zerado cerca de 8 mm abaixo da fossa à esquerda sem tocá-la
+ds008826_ModCurd,ok,duvida,ok,ok,parcial,esquerdo só pontos isolados
+ds008826_NeeStop,ok,ok,ok,ok,ok,
+ds008826_NewTone,ok,duvida,duvida,ok,parcial,direito só dois pontos; esquerdo em área de sinal alto; faixa zerada cerca de 11 mm abaixo sem tocar a fossa
+ds008826_SoldGet,errado,ausente,duvida,desfigurada,falha,região zerada de borda reta encosta na fossa olfatória; único ponto de contorno em posição anterior sem bulbo identificável
+ds008826_TenWays,ok,duvida,ok,ok,parcial,contorno esquerdo fragmentado
+ds008826_TiedNit,ok,duvida,duvida,ok,parcial,esquerdo fragmentado ao longo de extensão longa; direito só um ponto
+ds008826_TornEra,ok,ok,ok,ok,ok,

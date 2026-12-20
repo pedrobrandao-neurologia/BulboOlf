@@ -10,6 +10,11 @@ Aplicativo web progressivo (PWA) que roda **no navegador, sem enviar imagens a s
 3. **Profundidade do sulco olfatório** no plano tangente posterior aos globos oculares (3 cliques por lado).
 4. Tabela de sujeitos (grupo AF/Controle, idade, sexo, escore olfativo, QC, notas) com exportação **CSV**,
    sessão em **JSON** e segmentações em **NIfTI**. Script R incluído (`R/analise_bulbo_olfatorio.R`).
+5. **Comparação com dados normativos**: volume esperado, escore z e percentil por **idade, sexo e tamanho da cabeça**
+   (volume intracraniano medido no próprio T2), a partir de exames públicos de 577 adultos saudáveis de 18 a 89 anos
+   (19 conjuntos do OpenNeuro) processados por este mesmo aplicativo. O exame só é comparado se foi medido como a
+   amostra normativa (12 modelos, correção de inclinação, CV entre os modelos até 0,25) — ver
+   [`normativos/README.md`](normativos/README.md), que traz também as limitações.
 
 ## Entrada exigida pelo método automático
 
@@ -47,14 +52,29 @@ O PWA precisa ser servido por HTTP (não abre por `file://`).
 4. *Exportar CSV* → `Rscript R/analise_bulbo_olfatorio.R bulbo_olfatorio_AAAA-MM-DD.csv`.
 5. Recomendado: planimetria manual cega de um subconjunto por 2 avaliadores para relatar concordância local.
 
+## Inclinação da cabeça (etapa que o código original não tem)
+
+O volume medido pelas redes depende da inclinação da cabeça na imagem: o mesmo exame, girado 20° com a frente para
+baixo, cai de 60 para 6 mm³. O código original só realinha a imagem quando precisa mudar a resolução, de modo que um
+exame de 0,8 mm entra na rede na grade em que foi adquirido. O aplicativo mede a inclinação (eixo maior da cavidade
+craniana no plano sagital) e reamostra todo exame, uma única vez, para a mesma posição de referência (26°) antes de
+segmentar. Os dados normativos foram gerados assim. A opção *Inclinação da cabeça → Não corrigir* devolve o
+comportamento do código original, mas o resultado deixa de ser comparável com as normas. Os experimentos que
+levaram a essa etapa estão em [`normativos/README.md`](normativos/README.md#inclinação-da-cabeça).
+
 ## Saídas (iguais às do pipeline original)
 
 `OB_E/D/total_vol_mm3` (volume = nº de voxels × volume do voxel da grade do pipeline), `nvox`, intensidade média
 normalizada, **entropia** e **CV entre os modelos do ensemble** (incerteza), distância localização–segmentação e
 alertas (`OB esquerdo/direito não encontrado`, `Nenhum OB aparente`). Os autores do método recomendam inspeção visual
-quando o volume total < 20 mm³.
+quando o volume total < 20 mm³. O CSV traz ainda a inclinação medida e se foi corrigida, o volume intracraniano e a
+comparação com as normas (esperado, z, percentil).
 
 ## Fidelidade ao original — o que foi verificado
+
+As verificações abaixo valem para o pipeline **sem** a correção de inclinação (opção *Não corrigir*), que é o porte
+exato do código original. Com a correção (padrão), a única diferença é a reamostragem da imagem para a posição de
+referência antes das redes; todo o resto é o mesmo código.
 
 - As 15 redes PyTorch foram exportadas para ONNX trocando MaxPool/MaxUnpool por operações equivalentes (argmax por
   janela 2×2, primeira ocorrência) e a autoatenção por blocos (mesmo resultado, menos memória).

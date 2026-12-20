@@ -1,0 +1,28 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC08_struct02-run02,ok,duvida,ok,ruido,parcial,Imagem ruidosa com bloco zerado logo abaixo da fossa; contorno esquerdo reduzido a pontos e traço curto.
+ds001771_03,ok,ok,ok,ok,ok,
+ds001771_07,ok,duvida,ok,ok,parcial,Contorno esquerdo fino e fragmentado em vários pedaços no sagital.
+ds001771_38,ok,ok,ok,ok,ok,
+ds001771_41,ok,ok,ok,ok,ok,
+ds002382_54,ok,ok,duvida,ok,parcial,Contorno direito fino e em dois segmentos no sagital; não dá para afirmar se há bulbo fora dele.
+ds003465_f8113do,ok,ok,ok,ok,ok,
+ds003653_719337,ok,ok,ok,ok,ok,
+ds003653_719345,ok,ok,ok,ok,ok,
+ds003701_035,ok,ok,ok,ok,ok,
+ds003701_042,ok,duvida,duvida,ok,parcial,Contornos dos dois lados em dois segmentos separados no sagital e reduzidos a pontos em alguns coronais.
+ds003701_056,ok,ok,ok,ok,ok,
+ds003701_108,ok,duvida,duvida,ok,parcial,Contornos finos e fragmentados dos dois lados (cadeia de pequenos pedaços no sagital).
+ds003717_18,ok,duvida,duvida,ruido,parcial,Imagem ruidosa e pouco nítida; direito reduzido a um ponto e esquerdo fragmentado; não dá para afirmar se há bulbo visível fora deles.
+ds003717_23,ok,ok,ok,ok,ok,
+ds004285_13,ok,duvida,duvida,ok,parcial,Contornos pequenos e fragmentados dos dois lados; pontos isolados em vários coronais.
+ds004285_35,ok,ok,ok,ok,ok,
+ds004285_74,ok,duvida,duvida,ok,parcial,Direito reduzido a dois pontos; esquerdo em pontos agrupados; fossa estreita e não dá para delimitar o bulbo a olho.
+ds004466_CISC30614,ok,ok,ok,ok,ok,
+ds005595_004,ok,ok,ok,ok,ok,
+ds005595_045,ok,duvida,ok,ok,parcial,Contorno esquerdo reduzido a um ponto; direito presente mas fragmentado.
+ds005595_077,ok,duvida,ok,ok,parcial,Contorno esquerdo em três pedaços separados no sagital.
+ds005595_135,ok,ok,ok,ok,ok,
+ds007862_pnr510,ok,duvida,duvida,ok,parcial,Contornos pequenos dos dois lados; pontos isolados nos coronais e esquerdo curto no sagital.
+ds007862_pnr685,ok,ok,ok,ok,ok,
+ds008826_FourSpy,ok,duvida,ok,ok,parcial,Contorno esquerdo em dois pedaços e reduzido a pontos em vários coronais.
+ds008826_TornEra,ok,duvida,duvida,outro,parcial,Imagem pouco nítida e de baixo contraste na fossa; contornos curtos dos dois lados (pose não corrigida neste exame).

@@ -1,0 +1,108 @@
+{
+ "arquivo": "t2.nii.gz",
+ "dims_entrada": [
+  208,
+  300,
+  320
+ ],
+ "voxel_entrada_mm": [
+  0.83,
+  0.8,
+  0.8
+ ],
+ "reamostrado": true,
+ "dims_08": [
+  216,
+  360,
+  375
+ ],
+ "eixos_grade": "LAS",
+ "n_modelos": 12,
+ "modo": "all",
+ "OB_E_vol_mm3": 23.04,
+ "OB_D_vol_mm3": 24.064,
+ "OB_total_vol_mm3": 47.104,
+ "OB_E_nvox": 45,
+ "OB_D_nvox": 47,
+ "OB_E_int": 80.2881,
+ "OB_D_int": 83.4232,
+ "OB_E_entropia": 0.0556,
+ "OB_D_entropia": 0.0495,
+ "OB_total_entropia": 0.0528,
+ "OB_E_cv": 0.1859,
+ "OB_D_cv": 0.2311,
+ "OB_total_cv": 0.1989,
+ "OB_total_vol_por_modelo": [
+  47.616,
+  30.72,
+  33.792,
+  46.08,
+  45.568,
+  54.272,
+  58.88,
+  58.368,
+  34.304,
+  47.104,
+  56.832,
+  44.544
+ ],
+ "dist_loc_seg": 3.5777,
+ "alerta": "",
+ "loc_xyz_08": [
+  105,
+  256,
+  178
+ ],
+ "loc_ras": [
+  2.36,
+  79.42,
+  -57.88
+ ],
+ "loc_roi_nvox": 347,
+ "recorte_fora_fov_nvox": 0,
+ "recorte_frac_zero": 0.25221,
+ "bulbo_viz_frac_zero": 0.09095,
+ "bulbo_dist_bloco_zero_mm": 7.55,
+ "bulbo_toca_borda": false,
+ "loc_dist_bloco_zero_mm": 13.24,
+ "loc_zero_abaixo_frac": 0.29299,
+ "pose_arfagem_graus": 14.1,
+ "pose_giro_graus": 11.9,
+ "pose_corrigida": true,
+ "pose_motivo": "",
+ "pose_alvo_graus": 26,
+ "pose_versao": 2,
+ "cabeca": {
+  "vic_ml": 1607.2,
+  "limiar": 23.5,
+  "limiar_1a_passada": 23.5,
+  "otsu": 47,
+  "p5_encefalo": 39,
+  "raio_vox": 5,
+  "arfagem_cavidade_graus": 14.1,
+  "razao_eixos_sagital": 1.44,
+  "centro_cavidade_vox": [
+   103,
+   137,
+   171
+  ],
+  "largura_mm": 151.1,
+  "comprimento_mm": 176,
+  "altura_mm": 133.6,
+  "corte_k": 87,
+  "centro_k": 174,
+  "nucleo_ml": 1120.9,
+  "queda_limiar_pct": 7.49,
+  "vic_limiar_alto_ml": 1486.9,
+  "alertas": [
+   "medida instável: o volume cai 7,5% quando o limiar sobe 25% (máscara vazando para fora do crânio, ou imagem com movimento ou ruído)"
+  ],
+  "versao": 2
+ },
+ "tempos": {
+  "pre": 17.2,
+  "loc": 93.2,
+  "seg": 311.5
+ },
+ "segundos": 422.6
+}

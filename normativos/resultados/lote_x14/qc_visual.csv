@@ -1,0 +1,28 @@
+id,local,bulbo_E,bulbo_D,imagem,nota,obs
+ds000224_MSC06_struct02-run02,ok,ok,duvida,ok,parcial,contorno direito em pontos isolados
+ds001740_18,ok,ok,ok,ok,ok,
+ds001771_27,ok,ok,ok,ok,ok,
+ds003404_C34,ok,ok,duvida,ok,parcial,contorno direito fragmentado em pontos e três pedaços
+ds003465_f7688lh,ok,ok,ok,ok,ok,
+ds003653_719319,ok,ok,ok,ok,ok,
+ds003653_719360,ok,duvida,duvida,ruido,parcial,contornos de poucos voxels dos dois lados em imagem ruidosa; bulbos mal definidos
+ds003653_720317,ok,ok,ok,ok,ok,
+ds003701_038,ok,ok,ok,ok,ok,
+ds003701_058,ok,ok,ok,ok,ok,
+ds003717_01,ok,duvida,ok,ok,parcial,contorno esquerdo em dois pedaços separados
+ds003717_06,ok,duvida,duvida,ok,parcial,contorno esquerdo de poucos voxels e direito fragmentado
+ds003814_ident09_run03,ok,ok,ok,ok,ok,
+ds004285_21,ok,ok,ok,ok,ok,
+ds004285_77,ok,ok,duvida,ok,parcial,contorno direito reduzido a um ou dois voxels
+ds004466_CISC31965,ok,ok,ok,ok,ok,
+ds005595_053,ok,ok,ok,ok,ok,
+ds005595_055,ok,ok,duvida,ok,parcial,contorno direito em cadeia de pontos nos cortes posteriores
+ds005595_066,ok,duvida,duvida,ok,parcial,contornos fragmentados dos dois lados; sulcos assimétricos
+ds005595_069,ok,duvida,ok,ok,parcial,contorno esquerdo de poucos voxels em dois pedaços
+ds005595_089,ok,duvida,ok,ok,parcial,contorno esquerdo em pontos dispersos
+ds005595_154,ok,duvida,duvida,ok,parcial,contornos mínimos dos dois lados; bulbo pouco distinto do líquor
+ds005595_189,ok,ok,duvida,ok,parcial,contorno direito fino e curto
+ds007182_025,ok,ok,ok,ok,ok,
+ds007182_064,ok,ok,ok,ok,ok,
+ds008826_NewTone,ok,duvida,duvida,ok,parcial,contorno direito de um ou dois voxels e esquerdo pequeno
+ds008826_ZeroBud,ok,duvida,duvida,ruido,parcial,só alguns voxels de contorno por lado; imagem borrada e ruidosa

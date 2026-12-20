@@ -1,0 +1,15 @@
+"tipo","criterio","medida","icc","icc_ic_inf","icc_ic_sup","dp_entre_pessoas","epm","dmd95","cv_pct","pessoas","exames"
+"mesmo_estudo","com_limite_cv","total",0.7153,0.4815,0.8727,8.8274,5.5687,15.4356,13.4531,16,52
+"mesmo_estudo","com_limite_cv","esquerdo",0.8002,0.6167,0.9152,5.6186,2.8071,7.781,13.4291,16,52
+"mesmo_estudo","com_limite_cv","direito",0.5448,0.256,0.7763,4.2377,3.8737,10.7373,18.9055,16,52
+"mesmo_estudo","com_limite_cv","vic_ml",0.9995,0.9989,0.9998,145.6101,3.1539,8.7421,0.2192,16,51
+"mesmo_estudo","sem_limite_cv","total",0.4105,0.1583,0.6625,8.3091,9.9568,27.5989,26.2379,19,68
+"mesmo_estudo","sem_limite_cv","esquerdo",0.4695,0.2178,0.7056,5.155,5.4795,15.1884,29.0285,19,68
+"mesmo_estudo","sem_limite_cv","direito",0.3926,0.1408,0.6488,4.2648,5.305,14.7048,27.8158,19,68
+"entre_estudos","com_limite_cv","total",0.5381,0.1468,0.7888,9.0563,8.3901,23.2562,21.4172,19,39
+"entre_estudos","com_limite_cv","esquerdo",0.6309,0.2793,0.8364,5.1839,3.9646,10.9894,19.9732,19,39
+"entre_estudos","com_limite_cv","direito",0.4003,0,0.7119,4.9348,6.0398,16.7414,31.2541,19,39
+"entre_estudos","com_limite_cv","vic_ml",0.9899,0.9748,0.996,162.2449,16.3697,45.3745,1.1651,19,39
+"entre_estudos","sem_limite_cv","total",0.471,0.1633,0.7005,10.1772,10.7852,29.895,31.484,31,64
+"entre_estudos","sem_limite_cv","esquerdo",0.4599,0.1484,0.6926,5.3894,5.8408,16.1898,33.277,31,64
+"entre_estudos","sem_limite_cv","direito",0.4809,0.1769,0.7077,5.8826,6.1116,16.9404,36.5874,31,64
