@@ -510,6 +510,7 @@ University e entre os dois de Marselha. De cada pessoa fica um exame só nas nor
 - **Escore z**: usa os efeitos fixos e o desvio-padrão **total** (entre conjuntos + residual), porque um exame novo
   vem de um aparelho que não participou do ajuste.
 - **Dois modelos por medida** (total, esquerdo, direito): com VIC e sem VIC.
+- **Conferência bayesiana** do mesmo modelo, sem pacotes extras (`R/bayes_conferencia.R`).
 - **Diagnósticos**: normalidade e heterocedasticidade do z, proporção abaixo do percentil 5, regressão quantílica
   como conferência não paramétrica, sensibilidade à escolha da amostra, validação deixando um conjunto de fora
   por vez (as normas servem para um aparelho que não participou do ajuste?), com a calibração por faixa de idade, e
@@ -642,6 +643,23 @@ curva. Com o conjunto como efeito fixo, isto é, só com comparações dentro de
 ano (erro-padrão 0,037). Parte do efeito da idade estimado pelo modelo vem, portanto, de diferenças entre conjuntos: idade
 e conjunto se confundem nesta amostra.
 
+### Conferência bayesiana
+
+`R/bayes_conferencia.R` ajusta o mesmo modelo por amostrador de Gibbs (prioris pouco informativas; saídas em
+`normas/bayes/`). Os coeficientes saem praticamente iguais aos do modelo das normas (idade −0,119 × −0,120 mm³ por
+ano; tamanho da cabeça 2,66 × 2,65 por 100 mL). O desvio-padrão entre conjuntos fica um pouco maior (6,0 mm³; IC 95%
+3,8 a 9,1, contra 5,7 no ajuste por REML), e o desvio-padrão total, 13,7 contra 13,5 mm³. O percentil 5 para um
+aparelho novo, que na conta bayesiana inclui a incerteza dos parâmetros, fica em média 0,6 mm³ (até 1,2) mais baixo que o das
+normas. A incerteza do valor esperado (desvio-padrão posterior de 1,7 a 2,4 mm³) é pequena perto da variação entre
+pessoas (13,5 mm³): **com 514 exames, a abordagem bayesiana não reduz a dispersão das normas**, porque essa dispersão
+é a diferença real entre pessoas somada ao erro de medida e à diferença entre aparelhos, e não incerteza de estimação.
+
+Onde ela ajuda é na **calibração local**. Com alguns controles saudáveis no aparelho do estudo, o desvio daquele
+aparelho pode ser estimado com encolhimento em direção a zero (média posterior do intercepto do conjunto) e descontado
+do z. Na validação deixando um conjunto de fora (12 conjuntos com 12 exames ou mais; 20 sorteios de controles por
+conjunto), o desvio médio do z em relação a zero caiu de 0,44 sem controles para 0,30 com 3, 0,24 com 5 e 0,17 com 10
+controles (`normas/bayes/bayes_calibracao_local.csv`). Essa calibração não está no aplicativo.
+
 ## Repetibilidade
 
 Dois tipos de repetição (`normas/repetibilidade.csv`, `normas/reteste_exames.csv`): **mesmo estudo**, com exames repetidos da
@@ -768,6 +786,9 @@ python3 normativos/monta_dados.py normativos/resultados normativos/dados \
 Rscript normativos/R/normas_bulbo.R normativos/dados/bulbo_normativo.csv normativos/normas \
   normativos/dados/reteste.csv normativos/resultados/vic_validacao_ds006736.csv
 ```
+
+A conferência bayesiana: `Rscript normativos/R/bayes_conferencia.R normativos/dados/bulbo_normativo.csv
+normativos/normas/normas_bulbo.json normativos/normas/bayes` (cerca de 1 minuto).
 
 Pacotes R: `lme4`, `mgcv`, `quantreg`, `nlme`, `ggplot2`, `jsonlite`. Cada exame leva de 4 a 8 minutos em 4 CPUs.
 

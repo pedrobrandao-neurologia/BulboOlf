@@ -1,0 +1,47 @@
+n = 514 exames, 18 conjuntos; 5000 iterações guardadas
+
+Parâmetro | bayesiano: média posterior (intervalo de 95%) | modelo das normas (REML)
+b0                   39.485 (IC 95% 35.983 a 43.141) | 39.493
+idade                -0.119 (IC 95% -0.189 a -0.049) | -0.120
+sexoM                0.206 (IC 95% -2.263 a 2.631) | 0.215
+vic_por_100mL        2.657 (IC 95% 1.803 a 3.494) | 2.645
+dp_residual          12.279 (IC 95% 11.535 a 13.062) | 12.249
+dp_entre_conjuntos   5.977 (IC 95% 3.810 a 9.092) | 5.654
+dp_total             13.711 (IC 95% 12.545 a 15.401) | 13.491
+
+Percentis para um exame de aparelho novo (mm³), mulher e homem com VIC médio do sexo:
+ idade sexo p5_normas p5_bayes p50_normas p50_bayes ep_do_esperado_bayes
+    20    F     19.72    18.95      41.91     41.84                 1.79
+    35    F     17.93    17.07      40.12     39.84                 1.71
+    50    F     16.14    15.51      38.33     38.50                 1.79
+    65    F     14.34    13.55      36.54     36.34                 2.01
+    80    F     12.55    12.02      34.74     34.58                 2.35
+    20    M     23.01    23.10      45.20     44.77                 1.92
+    35    M     21.21    20.47      43.41     43.78                 1.83
+    50    M     19.42    19.20      41.61     41.72                 1.90
+    65    M     17.63    17.40      39.82     39.93                 2.11
+    80    M     15.83    14.59      38.03     37.85                 2.43
+
+Incerteza do valor esperado (desvio-padrão posterior) 1.7 a 2.4 mm³, contra 13.5 mm³ de desvio-padrão entre pessoas.
+
+== Calibração local: k controles do aparelho novo estimam o desvio dele, com encolhimento ==
+ conjunto  z_media.0   z_media.3   z_media.5  z_media.10
+ ds000113  0.1270948  0.09329925  0.07095450  0.02151285
+ ds001740  0.3175202  0.14078034  0.04998108  0.18014205
+ ds001771  0.3190810  0.18440509  0.06057795  0.04739670
+ ds002382 -0.3841747 -0.35379488 -0.21442004 -0.10835191
+ ds003653 -0.3070035 -0.11225781 -0.20042129 -0.11629353
+ ds003717 -0.3981915 -0.32496526 -0.29692910 -0.17667001
+ ds004078  1.3851647  0.91151834  0.84981912  0.62042263
+ ds004285 -0.2394895 -0.23327830 -0.05184067 -0.16122364
+ ds004466  0.1419851  0.05675629  0.09495391  0.06839527
+ ds005595 -0.2362042 -0.16779598 -0.20185598 -0.12748954
+ ds007182  0.4360925  0.37890551  0.12841358  0.02241094
+ ds008826 -1.0034260 -0.67424936 -0.60977063 -0.41381970
+
+Média entre conjuntos do |z médio| e da % abaixo do P5, por número de controles locais:
+  k abs_z_media pct_abaixo_p5
+  0        0.44          5.61
+  3        0.30          5.16
+  5        0.24          5.06
+ 10        0.17          4.40
